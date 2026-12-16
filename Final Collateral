@@ -1,0 +1,341 @@
+var currentUser = fullNameCalc();
+
+async function form_load() { 
+  var ln = await elli.script.getObject("loan");
+  var pstate = await ln.getField("14");
+
+  var [gb1, gb2] = await Promise.all([
+    elli.script.getObject("aom_GroupBox"),
+    elli.script.getObject("aom2_GroupBox")
+  ]);
+
+  if (pstate != "ME") { 
+    await Promise.all ([
+      Toggle_Visible(gb1),
+      Toggle_Visible(gb2)
+      ]);
+  }
+  
+  await ln.setFields({
+    "CX.TRAIL.DOTSTATUS.SET":"SET",
+    "CX.TRAIL.AOMSTATUS.SET":"SET",
+    "CX.TRAIL.FTPSTATUS.SET":"SET"
+  });
+}
+
+async function emailTitleDOT_button_click() { 
+  var ln = await elli.script.getObject("loan");
+  await ln.setFields({"CX.TRAIL.DOT.EMAILTRIG": "SET"});
+  var [addr, titleNo, bfName, blName] = await Promise.all ([
+    ln.getField("88"),
+    ln.getField("187"),
+    ln.getField("4000"),
+    ln.getField("4002")
+    ]);
+
+  var borr = await blName.concat(", ",bfName);
+  var subj = "Important Request for Recorded Security Instrument on Policy #".concat(titleNo, " for ", borr);
+  var body = await ln.getField("CX.TRAIL.DOT.EMAILBODY");
+  
+  if (addr === "") {
+    alert("There is no email address input for the Title Company. Add that before proceeding.");
+  } else {
+    window.open("mailto:" + addr + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body));
+  }
+}
+
+async function emailTitleAOM_button_click(ctrl) { 
+  var ln = await elli.script.getObject("loan");
+  await ln.setFields({"CX.TRAIL.AOM.EMAILTRIG": "SET"});
+  var [addr, titleNo, bfName, blName] = await Promise.all ([
+    ln.getField("88"),
+    ln.getField("187"),
+    ln.getField("4000"),
+    ln.getField("4002")
+    ]);
+
+  var borr = await blName.concat(", ",bfName);
+  var subj = "Important Request for Recorded Assignment of Mortgage on Policy #".concat(titleNo," for ",borr);
+  var body = await ln.getField("CX.TRAIL.AOM.EMAILBODY");
+  
+  if (addr === "") {
+    alert("There is no email address input for the Title Company. Add that before proceeding.");
+  } else {
+    window.open("mailto:" + addr + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body));
+  }
+}
+
+async function emailTitleFTP_button_click(ctrl) { 
+  var ln = await elli.script.getObject("loan");
+  await ln.setFields({"CX.TRAIL.FTP.EMAILTRIG": "SET"});
+  var [addr, titleNo, bfName, blName] = await Promise.all ([
+    ln.getField("88"),
+    ln.getField("187"),
+    ln.getField("4000"),
+    ln.getField("4002")
+    ]);
+  var borr = await blName.concat(", ",bfName);
+  var subj = "Important Request for Final Title Policy on Policy #".concat(titleNo," for ",borr);
+  var body = await ln.getField("CX.TRAIL.FTP.EMAILBODY");
+  
+  if (addr === "") {
+    alert("There is no email address input for the Title Company. Add that before proceeding.");
+  } else {
+    window.open("mailto:" + addr + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body));
+  }
+}
+
+async function dot4SetClear_button_click() { 
+  await set_clear_all("dotCorrReqd_Calendar", "dotCorrReqd_TextBox", "CX.TRAIL.DOT.CORRREQD.BY", "CX.TRAIL.DOT.CORRREQD.DT",1);
+}
+
+async function dot5SetClear_button_click() { 
+  await set_clear_all("dotCorrReqst_Calendar", "dotCorrReqst_TextBox", "CX.TRAIL.DOT.CORRREQST.BY", "CX.TRAIL.DOT.CORRREQST.DT",1);
+}
+
+async function dot6SetClear_button_click() { 
+  await set_clear_all("dotCorrRecvd_Calendar", "dotCorrRecvd_TextBox", "CX.TRAIL.DOT.CORRRECV.BY", "CX.TRAIL.DOT.CORRRECV.DT",1);
+}
+
+async function dot7SetClear_button_click() { 
+  await set_clear_all("dotCorrShpd_Calendar", "dotCorrShpd_TextBox", "CX.TRAIL.DOT.CORRSHPD.BY", "CX.TRAIL.DOT.CORRSHPD.DT",1);
+}
+
+async function dotCorrReqd_change() { 
+  await set_clear_all("dotCorrReqd_Calendar", "dotCorrReqd_TextBox", "CX.TRAIL.DOT.CORRREQD.BY", "CX.TRAIL.DOT.CORRREQD.DT",2);
+  await dotStatus_Trigger(1);
+}
+
+async function dotCorrReqst_change() { 
+  await set_clear_all("dotCorrReqst_Calendar", "dotCorrReqst_TextBox", "CX.TRAIL.DOT.CORRREQST.BY", "CX.TRAIL.DOT.CORRREQST.DT",2);
+  await dotStatus_Trigger(1);
+}
+
+async function dotCorrRecvd_change() { 
+  await set_clear_all("dotCorrRecvd_Calendar", "dotCorrRecvd_TextBox", "CX.TRAIL.DOT.CORRRECV.BY", "CX.TRAIL.DOT.CORRRECV.DT",2);
+  await dotStatus_Trigger(1);
+}
+
+async function dotCorrShpd_change() { 
+  await set_clear_all("dotCorrShpd_Calendar", "dotCorrShpd_TextBox", "CX.TRAIL.DOT.CORRSHPD.BY", "CX.TRAIL.DOT.CORRSHPD.DT",2);
+  await dotStatus_Trigger(1);
+}
+
+async function recFee_TextBox_change() { 
+  var noFeeCB = await elli.script.getObject("noFees_CheckBox");
+  var val1 = await noFeeCB.value();
+  var recFeeTB = await elli.script.getObject("recFee_TextBox");
+  var val2 = await recFeeTB.value();
+  
+  if (val2 > 0 && val1) {
+    await noFeeCB.value("");
+  }
+  
+  if (val2 > 0 || val1) {
+    await setRecFeeAuditStatus(1);
+  } else {
+    await setRecFeeAuditStatus(2);
+  }
+}
+
+async function noFees_change() { 
+  var noFeeCB = await elli.script.getObject("noFees_CheckBox");
+  var val1 = await noFeeCB.value();
+  var recFeeTB = await elli.script.getObject("recFee_TextBox");
+  var val2 = await recFeeTB.value();
+  
+  if (val2 > "0" && val1) {
+    if (confirm("This will clear the Fee Verified on Instrument value input.  Click OK to proceed or cancel.")) {
+      await recFeeTB.value(0);
+    } else {
+      await noFeeCB.value("");
+    }
+  }
+  
+  if (val2 > 0 || val1) {
+    await setRecFeeAuditStatus(1);
+  } else {
+    await setRecFeeAuditStatus(2);
+  }
+}
+
+async function setRecFeeAuditStatus(option) {
+  var ln = await elli.script.getObject("loan");
+  
+  switch (option) {
+  case 1: 
+  await ln.setFields({"CX.RECORDINGFEEAUDITSTATUS": "Instrument Validation Compare"});
+  break;
+  
+  case 2: 
+  await ln.setFields({"CX.RECORDINGFEEAUDITSTATUS": ""});
+  break;
+  }
+}
+
+async function aom3SetClear_button_click() { 
+  await set_clear_all("aomCorrReqd_Calendar", "aomCorrReqd_TextBox", "CX.TRAIL.AOM.CORRREQD.BY", "CX.TRAIL.AOM.CORRREQD.DT",1);
+}
+
+async function aom4SetClear_button_click() { 
+  await set_clear_all("aomCorrReqst_Calendar", "aomCorrReqst_TextBox", "CX.TRAIL.AOM.CORRREQST.BY", "CX.TRAIL.AOM.CORRREQST.DT",1);
+}
+
+async function aom5SetClear_button_click() { 
+  await set_clear_all("aomCorrRecvd_Calendar", "aomCorrRecvd_TextBox", "CX.TRAIL.AOM.CORRRECV.BY", "CX.TRAIL.AOM.CORRRECV.DT",1);
+}
+
+async function aom6SetClear_button_click() { 
+  await set_clear_all("aomCorrShpd_Calendar", "aomCorrShpd_TextBox", "CX.TRAIL.AOM.CORRSHPD.BY", "CX.TRAIL.AOM.CORRSHPD.DT",1);
+}
+
+async function aomCorrReqd_Calendar_change() { 
+  await set_clear_all("aomCorrReqd_Calendar", "aomCorrReqd_TextBox", "CX.TRAIL.AOM.CORRREQD.BY", "CX.TRAIL.AOM.CORRREQD.DT",2);
+  await dotStatus_Trigger(2);
+}
+
+async function aomCorrReqst_Calendar_change() { 
+  await set_clear_all("aomCorrReqst_Calendar", "aomCorrReqst_TextBox", "CX.TRAIL.AOM.CORRREQST.BY", "CX.TRAIL.AOM.CORRREQST.DT",2);
+  await dotStatus_Trigger(2);
+}
+
+async function aomCorrRecvd_Calendar_change() { 
+  await set_clear_all("aomCorrRecvd_Calendar", "aomCorrRecvd_TextBox", "CX.TRAIL.AOM.CORRRECV.BY", "CX.TRAIL.AOM.CORRRECV.DT",2);
+  await dotStatus_Trigger(2);
+}
+
+async function aomCorrShpd_Calendar_change() { 
+  await set_clear_all("aomCorrShpd_Calendar", "aomCorrShpd_TextBox", "CX.TRAIL.AOM.CORRSHPD.BY", "CX.TRAIL.AOM.CORRSHPD.DT",2);
+  await dotStatus_Trigger(2);
+}
+
+async function ftp4SetClear_button_click() { 
+  await set_clear_all("ftpCorrReqd_Calendar", "ftpCorrReqd_TextBox", "CX.TRAIL.FTP.CORRREQD.BY", "CX.TRAIL.FTP.CORRREQD.DT",1);
+}
+
+async function ftp5SetClear_button_click() { 
+  await set_clear_all("ftpCorrReqst_Calendar", "ftpCorrReqst_TextBox", "CX.TRAIL.FTP.CORRREQST.BY", "CX.TRAIL.FTP.CORRREQST.DT",1);
+}
+
+async function ftp6SetClear_button_click() { 
+  await set_clear_all("ftpCorrRecvd_Calendar", "ftpCorrRecvd_TextBox", "CX.TRAIL.FTP.CORRRECV.BY", "CX.TRAIL.FTP.CORRRECV.DT",1);
+}
+
+async function ftp7SetClear_button_click() { 
+  await set_clear_all("ftpCorrShpd_Calendar", "ftpCorrShpd_TextBox", "CX.TRAIL.FTP.CORRSHPD.BY", "CX.TRAIL.FTP.CORRSHPD.DT",1);
+}
+
+async function ftpCorrReqd_Calendar_change() { 
+  await set_clear_all("ftpCorrReqd_Calendar", "ftpCorrReqd_TextBox", "CX.TRAIL.FTP.CORRREQD.BY", "CX.TRAIL.FTP.CORRREQD.DT",2);
+  await dotStatus_Trigger(3);
+}
+
+async function ftpCorrReqst_Calendar_change() { 
+  await set_clear_all("ftpCorrReqst_Calendar", "ftpCorrReqst_TextBox", "CX.TRAIL.FTP.CORRREQST.BY", "CX.TRAIL.FTP.CORRREQST.DT",2);
+  await dotStatus_Trigger(3);
+}
+
+async function ftpCorrRecvd_Calendar_change() { 
+  await set_clear_all("ftpCorrRecvd_Calendar", "ftpCorrRecvd_TextBox", "CX.TRAIL.FTP.CORRRECV.BY", "CX.TRAIL.FTP.CORRRECV.DT",2);
+  await dotStatus_Trigger(3);
+}
+
+async function ftpCorrShpd_Calendar_change() { 
+  await set_clear_all("ftpCorrShpd_Calendar", "ftpCorrShpd_TextBox", "CX.TRAIL.FTP.CORRSHPD.BY", "CX.TRAIL.FTP.CORRSHPD.DT",2);
+  await dotStatus_Trigger(3);
+}
+
+async function SecLevel_Req_button_click() { 
+  SecondLevelReviewLog("SecLevel_Req_TextBox");
+}
+
+async function SecLevel_Esc_button_click() { 
+  SecondLevelReviewLog("SecLevel_Esc_TextBox");
+}
+
+function SecLevel_Comp_button_click() { 
+  SecondLevelReviewLog("SecLevel_Comp_TextBox");
+}
+
+async function Toggle_Visible(handle) {
+  var visible = await handle.visible();
+  handle.visible(!visible);
+}
+
+async function fullNameCalc(handle) {
+  var user = await elli.script.getObject('auth');
+  var userObj = await user.getUser();
+  var fName = await userObj.firstName;
+  var lName = await userObj.lastName;
+  var fullName = await fName.concat(" ",lName);
+  
+  result = fullName;
+  
+  return result;
+}
+
+async function dotStatus_Trigger(option) { 
+  var ln = await elli.script.getObject("loan");
+  
+  switch (option) {
+  case 1: 
+  await ln.setFields({"CX.TRAIL.DOTSTATUS.SET":"SET"});
+  break;
+  
+  case 2: 
+  await ln.setFields({"CX.TRAIL.AOMSTATUS.SET":"SET"});
+  break;
+  
+  case 3: 
+  await ln.setFields({"CX.TRAIL.FTPSTATUS.SET":"SET"});
+  break;
+  }
+}
+
+function formatDate(inputDate) {
+  var dateObj = new Date(inputDate);
+  return dateObj.toISOString().slice(0, 10);
+}
+
+async function set_clear_all(handle1, handle2, field1, field2, increment) {
+  var ln = await elli.script.getObject("loan");
+  var currUser = await ln.getField(field1);
+  var currDt = await ln.getField(field2);
+  var calDt = await elli.script.getObject(handle1);
+  var tbBy = await elli.script.getObject(handle2);
+  var setBy = await fullNameCalc();
+  var dtTm = formatDate(Date());
+  
+  switch (increment) {
+  case 1: 
+    if (!currUser && !currDt) {
+      await tbBy.value(setBy);
+      await calDt.value(dtTm);
+    } 
+    else if ((currDt != "" && !currUser) || (currDt < dtTm && (currUser != setBy || !currUser))) {
+      await tbBy.value(setBy);
+    } 
+    else {
+      await tbBy.value("");
+      await calDt.value("");
+    }
+    break;
+  
+  case 2: 
+    if (!currUser && !currDt) {
+     //do nothing 
+    } 
+    else if (currUser != setBy) {
+      await tbBy.value(setBy);
+    }
+    break;
+  }
+}
+
+async function SecondLevelReviewLog(handle) {
+  var reqTB = await elli.script.getObject(handle);
+  var dtNow = new Date();
+  var currDateTime = dtNow.toLocaleString();
+
+  await reqTB.value(currDateTime);
+}

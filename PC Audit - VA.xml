@@ -1,0 +1,375 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<taskTemplates>
+  <taskTemplate id="b1fc087f-5041-48ed-940b-be0554707932" name="PC Audit - VA" description="Post Closing - Pre-Investor (VA)" comments="" type="PC_VA" required="true" priority="5" rank="15" created="2026-07-22T17:50:16.782Z" createdBy="paleman" lastModified="2026-10-02T21:43:37.098Z" lastModifiedBy="paleman" createdVia="API" taskGroupTemplateId="2f81a181-09c4-47bf-beaa-5c8d346138d2" taskGroupTemplateName="PC Audits" autocomplete="false" calendar="" autoCreate="false" duration="15" durationFormat="Day" taskTypeId="69c4e563-dcc5-4caf-9e01-20dc0b6ae400" taskTypeName="Post Closing Audits">
+    <associations>
+      <association entityId="f06093e7-0fe8-43c0-a3de-3e514196478e" entityType="urn:elli:encompass:workspace" entityUID="Two Pane Default - SubTask Overrides Post-Closing" relationship="workspace"/>
+      <association entityId="31" entityType="urn:elli:encompass:role" entityUID="Pre-Investor Auditor" relationship="Assignee"/>
+    </associations>
+    <subTaskTemplates>
+      <subTaskTemplate id="a14a4913-906a-4511-872e-6ece931b9500" name="Sub-Task Name" description="Lender's Cover or Transmittal --> Ensure the Document is Present" type="PCVA_0001" required="true" priority="1" rank="1" created="2026-10-02T20:56:44.999Z" createdBy="paleman" lastModified="2026-10-02T20:57:19.968Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular"/>
+      <subTaskTemplate id="86a779c2-a31c-4c02-8cf2-2f98f3d90162" name="Sub-Task Name" description="Lender's Cover or Transmittal --> Use a screen shot from WEBLGY as your cover letter. This is only needed if the loan is pulled for a FFLR Audit." type="PCVA_0001a" required="false" priority="2" rank="2" created="2026-07-22T18:08:58.412Z" createdBy="paleman" lastModified="2026-10-02T20:57:19.816Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Informational"/>
+      <subTaskTemplate id="3b41c37a-aa99-47b3-afae-82cb6deaabca" name="Sub-Task Name" description="VA Late Letter - Late Submission Letter / Payment History --> Ensure the Document is Present" type="PCVA_0002" required="false" priority="3" rank="3" created="2026-07-22T18:14:09.971Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.636Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Informational">
+        <associations>
+          <association entityId="db7c073e-99b5-46f7-a4c8-c14364e11463" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="FHA Late Letter Submission" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="f61372b0-5d7e-4155-85c1-636c3f00a1b3" name="Sub-Task Name" description="VA Late Letter - Late Submission Letter / Payment History --> 1. The late letter must be signed for the current month. 2. The loan is current by verifying the payment history from the Servicing System. 3. Borrowers name and current residence is accurate. 4. A payment history is required if there was a previous delinquency status or if loan has a principal reduction as part of the loan settlement. The principal reduction needs to be reflected in payment history and CD." type="PCVA_0002a" required="true" priority="4" rank="4" created="2026-07-22T18:14:40.092Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.653Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="db7c073e-99b5-46f7-a4c8-c14364e11463" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="FHA Late Letter Submission" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="ec895d8a-fb8e-4ab3-a92e-5dc88f0c9b0e" name="Sub-Task Name" description="VA 26-8937 - Verification of VA Benefits --> Ensure the Document is Present" type="PCVA_0003" required="true" priority="5" rank="5" created="2026-07-22T18:28:46.165Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.658Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="2049c36a-3e03-4036-b471-0f1096b53a9d" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - 26-8937 Verfication of VA Benefits" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="e32bba6a-cba7-4ca9-b189-7d46c642b5e6" name="Sub-Task Name" description="VA 26-8937 - Verification of VA Benefits --> 1 . Case Number Assignment can be provided. 2. If a surviving spouse loan, must be completed by VA." type="PCVA_0003a" required="true" priority="6" rank="6" created="2026-07-22T18:29:30.353Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.694Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="2049c36a-3e03-4036-b471-0f1096b53a9d" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - 26-8937 Verfication of VA Benefits" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="1ca7a667-e218-4165-b226-0060d2e9e536" name="Sub-Task Name" description="Net Tangible Benefits Test (NTB) Disclosures --> Ensure the Documents are Present" type="PCVA_0004" required="true" priority="7" rank="7" created="2026-07-23T14:15:05.178Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.871Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="c16800f1-8df3-4a1b-b38f-c4847a068f50" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - Cash-Out Loan Comparison (Initial Signed)" relationship="document-workspaceoverride-0"/>
+          <association entityId="0856d0be-e74f-4005-b214-85898391c66f" entityType="urn:elli:encompass:document-workspaceoverride-1" entityUID="VA - Cash-Out Loan Comparison (Final Signed)" relationship="document-workspaceoverride-1"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="602f9608-c5a1-4a0e-afb4-7a75fead481a" name="Sub-Task Name" description="Net Tangible Benefits Test (NTB) Disclosures --> Provide evidence that the lender provided the disclosures to the Veteran within three business days of application and closing" type="PCVA_0004a" required="true" priority="8" rank="8" created="2026-07-23T14:17:09.392Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.817Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="c16800f1-8df3-4a1b-b38f-c4847a068f50" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - Cash-Out Loan Comparison (Initial Signed)" relationship="document-workspaceoverride-0"/>
+          <association entityId="0856d0be-e74f-4005-b214-85898391c66f" entityType="urn:elli:encompass:document-workspaceoverride-1" entityUID="VA - Cash-Out Loan Comparison (Final Signed)" relationship="document-workspaceoverride-1"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="42abe545-325a-4130-bc00-07e952c25e26" name="Sub-Task Name" description="VA Notice of Value (NOV) --> Ensure the Document is Present" type="PCVA_0005" required="true" priority="9" rank="9" created="2026-07-23T14:21:39.521Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.669Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="ea319b51-b570-45d6-b7a7-2140362a5d53" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - Notice of Value LAPP" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="723bd137-3537-4ad8-87db-e20c8e50dbd1" name="Sub-Task Name" description="VA Notice of Value (NOV) --> 1. Verify all required conditions are in file and complete. 2. Wood-Destroying Insect Report/Clearance – Must be signed by Borrower (by Seller if applicable). 3. If New Build, all Builder Docs – signed by borrower." type="PCVA_0005a" required="true" priority="10" rank="10" created="2026-07-23T14:22:10.710Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.660Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="ea319b51-b570-45d6-b7a7-2140362a5d53" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - Notice of Value LAPP" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="7f5ab8ac-4326-47d3-9055-147e5ef4d623" name="Sub-Task Name" description="Initial Loan Application - URLA / 1003 --> Ensure the Document is Present" type="PCVA_0006" required="true" priority="11" rank="11" created="2026-07-23T14:38:29.882Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.667Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="e9343a84-1c15-413d-b0a2-b2566e852cb6" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Application - Initial" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="08076530-0503-46ff-b1a6-e359e7c6b9bb" name="Sub-Task Name" description="Initial Loan Application - URLA / 1003 --> 1. Is not dated before the actual application date. 2. Is complete and signed and dated by the borrower. 3. Signed and dated by the Loan Officer." type="PCVA_0006a" required="true" priority="12" rank="12" created="2026-07-23T14:39:02.261Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.704Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="e9343a84-1c15-413d-b0a2-b2566e852cb6" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Application - Initial" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="0943bf8e-04e1-46ab-9632-9d502ec90be4" name="Sub-Task Name" description="Final Loan Application - URLA / 1003 --> Ensure the Document is Present" type="PCVA_0007" required="true" priority="13" rank="13" created="2026-07-23T14:40:58.108Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.773Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="0e6633a5-e59c-4381-93b7-2d8a91f61762" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Application - Final" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="0ed9ad54-380e-4d31-bd65-874b007d0d84" name="Sub-Task Name" description="Final Loan Application - URLA / 1003 --> Is complete and signed and dated by the borrower." type="PCVA_0007a" required="true" priority="14" rank="14" created="2026-07-23T14:41:30.599Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.688Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="0e6633a5-e59c-4381-93b7-2d8a91f61762" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Application - Final" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="05437846-76eb-4173-a86e-ed6eecb28cb5" name="Sub-Task Name" description="Final Loan Application - URLA / 1003 --> Ensure LO signed 1003" type="PCVA_0007b" required="true" priority="15" rank="15" created="2026-07-23T14:41:39.920Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.684Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="0e6633a5-e59c-4381-93b7-2d8a91f61762" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Application - Final" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="1b710fbd-c667-4df3-9bd8-17a4ecccf03f" name="Sub-Task Name" description="Final Loan Application - URLA / 1003 --> All pages must be signed by the borrower(s)" type="PCVA_0007c" required="true" priority="16" rank="16" created="2026-07-28T14:39:59.384Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.700Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="0e6633a5-e59c-4381-93b7-2d8a91f61762" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Application - Final" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="c5da2dde-7f61-4158-bf87-03d020ece38a" name="Sub-Task Name" description="Supplemental Consumer Information Form (SCIF) --> Ensure the Document is Present" type="PCVA_0008" required="true" priority="17" rank="17" created="2026-07-23T14:49:32.361Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.681Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="683c4477-904b-4c42-81f2-c19fcec4f007" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Supplemental Consumer Information Form (SCIF)" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="d8675e31-2819-4bb2-8ac4-8aab7636d2a1" name="Sub-Task Name" description="Supplemental Consumer Information Form (SCIF) --> 1. Is for Purchase and Refinance Transactions. 2. Verify all applicable information is contained in the document." type="PCVA_0008a" required="true" priority="18" rank="18" created="2026-07-23T14:49:51.899Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.691Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="683c4477-904b-4c42-81f2-c19fcec4f007" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Supplemental Consumer Information Form (SCIF)" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="332b3278-a001-4db2-a75b-b6229216966b" name="Sub-Task Name" description="Purchase Agreement --> Ensure the Document is Present" type="PCVA_0009" required="true" priority="19" rank="19" created="2026-07-23T14:58:23.485Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.866Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="c7191d69-2a9b-447d-b50d-1842dc1049b2" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Property - Purchase Agreement" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="27a69483-04d6-4224-bacc-ad4a9a576392" name="Sub-Task Name" description="Purchase Agreement --> All contract addendums and the signed VA Escape Clause are included." type="PCVA_0009a" required="true" priority="20" rank="20" created="2026-07-23T14:58:53.246Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.693Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="c7191d69-2a9b-447d-b50d-1842dc1049b2" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Property - Purchase Agreement" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="1e5c43f8-c152-45a2-beae-b43a78b43284" name="Sub-Task Name" description="Closing Disclosure Statement (CD) --> Ensure the Document is Present" type="PCVA_0010" required="true" priority="21" rank="21" created="2026-07-23T15:07:40.996Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.945Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="9ce3c3ac-54c5-4b1b-a887-2b965e4f222e" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Closing Disclosure" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="7c9ed6ce-88ae-404c-8132-5633065add2f" name="Sub-Task Name" description="Closing Disclosure Statement (CD) -->  1. Refer to Disclosure Tracking for CD's issued. 2. Contains a CD signed at Consummation. 3. Closing Date / Disbursement date must be present and correct. 4. Verify Borrower was not charged any fees prohibited by VA. 5. Itemization of lender and seller credits. 6. Include copy of any cure checks, shipping labels or Servicing System payment history as proof of principal reduction posted." type="PCVA_0010a" required="true" priority="22" rank="22" created="2026-07-23T15:08:04.293Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.958Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="9ce3c3ac-54c5-4b1b-a887-2b965e4f222e" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Closing Disclosure" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="6e659ccc-1af7-4fc9-93a2-c53e791f052e" name="Sub-Task Name" description="NOTE: If the Vet is Funding Fee Exempt or the Funding Fee was overcharged, treasury will have to be notified in order requested refund from VA, to apply to principal balance." type="PCVA_0010b" required="false" priority="23" rank="23" created="2026-07-23T15:10:10.355Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.955Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Informational">
+        <associations>
+          <association entityId="9ce3c3ac-54c5-4b1b-a887-2b965e4f222e" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Closing Disclosure" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="27bbe30f-156e-4335-bed6-15bb7eafdbf7" name="Sub-Task Name" description="Discount Points: Discount points cannot exceed more than 2% of the loan amount. If more than 2% is charged, Borrower is required to bring in own funds" type="PCVA_0010c" required="false" priority="24" rank="24" created="2026-07-23T15:10:35.632Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.861Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Informational">
+        <associations>
+          <association entityId="9ce3c3ac-54c5-4b1b-a887-2b965e4f222e" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Closing Disclosure" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="3be414b8-c90d-4da2-bd31-1c813b9cabae" name="Sub-Task Name" description="Closing Disclosure Statement (CD) --> 1. If there are no discount points, there is no max LTV, and an appraisal is not required. 2. For discount point amounts that are less than or equal to one discount point, the max LTV is 100% and an appraisal is required (see bulletin W18-0103). 3. For discount point amounts that are greater than one discount point, the max LTV is 90% and an appraisal is required (see bulletin W18-0103)." type="PCVA_0010d" required="false" priority="25" rank="25" created="2026-07-23T15:15:53.218Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.816Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Informational">
+        <associations>
+          <association entityId="9ce3c3ac-54c5-4b1b-a887-2b965e4f222e" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Closing Disclosure" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="03defb3e-a5cb-49ec-95db-6ae08b696cf9" name="Sub-Task Name" description="3rd Party Invoices --> Ensure the Document is Present" type="PCVA_0011" required="true" priority="26" rank="26" created="2026-07-23T15:23:11.572Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.669Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="b01aa51c-6c3d-4e70-8a74-9cd73d35ba8e" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Invoices - 3rd Party" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="b45696bc-b9e2-428b-aec1-139749bdcf1d" name="Sub-Task Name" description="3rd Party Invoices --> Includes All: Credit Reports, Appraisals/1004D, Disaster Inspections, Pest Inspections, Written VOE Fee, Title Fees, Subordination Fee, Recording Charges and All Other 3rd Party Services" type="PCVA_0011a" required="false" priority="27" rank="27" created="2026-07-23T15:25:38.037Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.773Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Informational">
+        <associations>
+          <association entityId="b01aa51c-6c3d-4e70-8a74-9cd73d35ba8e" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Invoices - 3rd Party" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="cfd896d8-38c0-40ff-b38d-bd7653f4a11a" name="Sub-Task Name" description="3rd Party Invoices --> 1. Invoices must include Name of 3rd Party Vendor, the Invoice amount that matches the charge on the Closing Disclosure and the date. 2. Required when the Veteran, Surviving Spouse or Assumer are charged fees and are reflecting as paid by the borrower on the Closing Disclosure. 3. The invoice requirement does not apply to fees included in the Lender's 1%, OR fees in the Seller-Paid or Paid by Others columns on the Closing Disclosure. 4. VA Funding Fee does not require an invoice." type="PCVA_0011b" required="false" priority="28" rank="28" created="2026-07-23T15:26:03.572Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.878Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Informational">
+        <associations>
+          <association entityId="b01aa51c-6c3d-4e70-8a74-9cd73d35ba8e" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Invoices - 3rd Party" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="ceefa5a0-5f76-467e-ab2b-fc36f383091b" name="Sub-Task Name" description="Lock Confirmation / Pricing Sheet --> Ensure the Document is Present" type="PCVA_0012" required="true" priority="29" rank="29" created="2026-07-23T15:59:22.858Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.855Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="d67a7b57-3ac7-4bf9-aa31-7c372d0ac352" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Lock Confirmation" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="9deec521-1998-4c76-887c-285246a5407f" name="Sub-Task Name" description="VA Form 26-8497, Request for Verification of Employment --> Ensure the Document is Present" type="PCVA_0013" required="true" priority="30" rank="30" created="2026-07-23T16:00:21.812Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.889Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="fa04f5dd-f9ff-45f0-aa75-88dbd280fee2" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Income - VOE Written/Verbal" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="20f6283d-3eec-46bf-b373-958adb66f629" name="Sub-Task Name" description="Verbal Verification of Employment (VVOE) -->  1. To be completed within 10 business days of the Note date. 2. VVOE must include the name, title and phone number of the person processing the VVOE. 3. VVOE must include the name, position and phone number of the person providing the verification. " type="PCVA_0013a" required="true" priority="31" rank="31" created="2026-07-23T17:00:45.895Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.774Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="fa04f5dd-f9ff-45f0-aa75-88dbd280fee2" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Income - VOE Written/Verbal" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="485af7d1-47da-4288-ae9d-1577557397de" name="Sub-Task Name" description="For Self-Employed borrowers: 1. Verification of the existence of the Borrower's business from a third party, such as a CPA, regulatory agency, or the applicable licensing bureau. 2. For Self-Employed borrowers: Verification of the listing and address for the Borrower's business using a telephone book, the internet, or directory assistance. 3. For Self-Employed borrowers: If contact is made verbally with a third party, document the source of the information obtained and the name and title of associate" type="PCVA_0013b" required="true" priority="32" rank="32" created="2026-07-23T17:01:05.691Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.868Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="9ea3d03f-7880-4d3c-89dd-f87e5d7f47dc" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Income - Letter of Explanation" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="99d9f460-eeea-4777-bcde-c8b4b4f5f63b" name="Sub-Task Name" description="Paystubs (if applicable) --> Ensure the document is present; must be typed or computer generated with YTD earnings covering 30 days consecutive period" type="PCVA_0013c" required="true" priority="33" rank="33" created="2026-07-23T17:00:21.938Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.782Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="45c6b309-bab1-4306-9dba-f7fb49cced33" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Income - Paystubs" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="f1ae07ad-df79-47c9-b1f2-4d3c221e326d" name="Sub-Task Name" description="W-2 / 1099 (if applicable) --> Ensure the document is present and includes last 2 years" type="PCVA_0013d" required="true" priority="34" rank="34" created="2026-07-29T21:01:31.223Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.801Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="1f622b19-4977-4a6a-9fa5-f9d80dbbc81c" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Income - W-2/1099 Income Forms" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="07a718ac-21b0-4233-ac69-a922c24f60dc" name="Sub-Task Name" description="Personal or Business 1040 Tax Returns (if applicable) --> Ensure the document is present and includes last 2 years" type="PCVA_0013e" required="true" priority="35" rank="35" created="2026-07-29T21:02:31.278Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.922Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="dcb1261a-5d38-45ed-8628-afb0a87af73a" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Income - Tax Returns Personal" relationship="document-workspaceoverride-0"/>
+          <association entityId="47cf4912-26c9-4568-8657-36ff89d9f2e8" entityType="urn:elli:encompass:document-workspaceoverride-1" entityUID="Income - Tax Returns Business" relationship="document-workspaceoverride-1"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="1ed3a9bf-3234-4066-b559-a0e81a233dbb" name="Sub-Task Name" description="YTD Profit &amp; Loss Statement, Balance Sheet (if applicable) --> Ensure the document is present" type="PCVA_0013f" required="true" priority="36" rank="36" created="2026-07-29T21:03:05.869Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.950Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="703a33ec-5205-4515-9e83-1c0904fcbd72" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Income - Current P&amp;L / BalanceSheet" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="63ab5d1a-a40b-4b50-901a-480297130fdb" name="Sub-Task Name" description="Personal or Business Bank Statements (if applicable) --> Ensure the document is present" type="PCVA_0013g" required="true" priority="37" rank="37" created="2026-07-29T21:04:29.193Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.801Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="52c4f546-8f47-4e55-a796-f5fc55c64d42" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Income - Bank Statements" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="c1d8efca-70d2-4b85-8d87-a3269ccb0002" name="Sub-Task Name" description="Award letters (if applicable) --> Ensure the document is present (if applicable)" type="PCVA_0013h" required="true" priority="38" rank="38" created="2026-07-29T21:05:25.488Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.879Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="9b2a0a7b-1ae6-4c1e-b94f-836ea427c086" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Income - Award Letter" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="8e9d395a-0760-4491-bf7c-42308dcba22c" name="Sub-Task Name" description="Disability Income Statement (if applicable) --> Ensure the document is present" type="PCVA_0013i" required="true" priority="39" rank="39" created="2026-07-29T21:06:24.259Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.922Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="c0a6931e-a116-4603-ae0a-1796ed5a1197" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Income - Disability Documents" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="f341c705-a087-4f18-a19d-b5836de1315d" name="Sub-Task Name" description="CAIVRS (Borrower/Co-Borrower) --> Ensure the Document is Present" type="PCVA_0014" required="true" priority="40" rank="40" created="2026-07-23T17:02:43.367Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.814Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="22087f34-6f78-46d1-ac61-c5ce6f7f653d" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="HUD CAIVRS Authorization" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="9e477753-5a4b-4f65-8153-4843774d3353" name="Sub-Task Name" description="CAIVRS (Borrower/Co-Borrower) --> All borrower's social security numbers are accurate." type="PCVA_0014a" required="true" priority="41" rank="41" created="2026-07-23T17:03:13.593Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.810Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="22087f34-6f78-46d1-ac61-c5ce6f7f653d" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="HUD CAIVRS Authorization" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="80176761-edee-4f86-a956-8e4022f75067" name="Sub-Task Name" description="Credit Report(s) --> Ensure the Document is Present" type="PCVA_0015" required="true" priority="42" rank="42" created="2026-07-23T17:04:13.775Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.807Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="962b6436-b3cf-4da7-af62-7e0eeef51eb2" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Credit Report" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="f9a9b5e3-47b6-415f-9737-d08824359c99" name="Sub-Task Name" description="Credit Report(s) --> 1. All borrower credit reports are included. 2. Soft pulls are required if the Credit Report is >60 days from the note date and must be prepared within 14 days of the note date. 3. A credit supplement is present (if applicable)." type="PCVA_0015a" required="true" priority="43" rank="43" created="2026-07-23T17:04:34.814Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.812Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="962b6436-b3cf-4da7-af62-7e0eeef51eb2" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Credit Report" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="fd5b2793-5ad3-40b4-a926-d8d7d7aad94e" name="Sub-Task Name" description="VA 26-8497a - Request for Verification of Deposit (or Alternative VOD) --> Ensure the Document is Present" type="PCVA_0016" required="true" priority="44" rank="44" created="2026-07-23T17:11:49.864Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.869Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="24fbdc3b-b10d-4f09-b777-a34de0097fd3" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Assets - VOD (Verification of Deposits)" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="5ea52d04-804c-4178-9ea7-a1e45e6fa8f3" name="Sub-Task Name" description="VA 26-8497a - Request for Verification of Deposit (or Alternative VOD) --> 1. Contain the last 2 months Bank Statements. 2. Must match amount verified on AUS. 3. Any large deposits or transfers, must be documented. 4. Any fees for insufficient funds or negative balances must be explained." type="PCVA_0016a" required="true" priority="45" rank="45" created="2026-07-23T17:12:08.993Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.812Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="24fbdc3b-b10d-4f09-b777-a34de0097fd3" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Assets - VOD (Verification of Deposits)" relationship="document-workspaceoverride-0"/>
+          <association entityId="534237bc-8d52-47da-8183-b98d369396b7" entityType="urn:elli:encompass:document-workspaceoverride-1" entityUID="Assets - Bank Statements" relationship="document-workspaceoverride-1"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="462035a8-80a4-4c6c-ae53-8219a3ecc39d" name="Sub-Task Name" description="Gift Letters --> 5a. Source of Funds present. 5b. Gift Donor Bank Statement present. 5c. Contains all applicable pages." type="PCVA_0016b" required="true" priority="46" rank="46" created="2026-07-29T21:29:00.446Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.848Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="db39cde3-f12b-4b9b-a260-6a166f250d8b" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Assets - Gift Letter" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="8f8967b2-bbb8-474c-862f-23881a3707c3" name="Sub-Task Name" description="Automated Underwriting Feedback Certificate/Findings Report (DU/LP) --> Ensure the Document is Present" type="PCVA_0017" required="true" priority="47" rank="47" created="2026-07-23T17:12:55.036Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.807Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="695f7f5f-d09e-4d72-a15b-6865a8e1dce2" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Underwriting (Final)" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="82e0f6d9-e532-4538-9db3-247f8bf22a52" name="Sub-Task Name" description="Automated Underwriting Feedback Certificate/Findings Report (DU/LP) --> 1. For Automated Underwriting (AUS) Cases: AUS Feedback Certificate and Underwriter's certification. 2. Files that are refer/manual underwrite, will need verification of rent." type="PCVA_0017a" required="true" priority="48" rank="48" created="2026-07-23T17:13:17.310Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.828Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="695f7f5f-d09e-4d72-a15b-6865a8e1dce2" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Underwriting (Final)" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="022c707c-789f-49cb-9e77-b9e2f3761f26" name="Sub-Task Name" description="VA 26-1820 - Report and Certification of Loan Disbursement --> Ensure the Document is Present" type="PCVA_0018" required="true" priority="49" rank="49" created="2026-07-23T17:16:03.712Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.856Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="41ee2eac-24ed-4443-930d-8f9d90a043c7" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - 26-1820 Report and Certification of Loan Disbursement" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="e34bc5af-8b04-43b4-afa2-3da3c6e22c08" name="Sub-Task Name" description="VA 26-1820 - Report and Certification of Loan Disbursement --> 1. Appropriate box to be checked (Automatic Procedure or Prior Approval Procedure). 2. If there are multiple unmarried borrower(s) or both veterans (using entitlement), you must have separate forms signed." type="PCVA_0018a" required="true" priority="50" rank="50" created="2026-07-23T17:16:47.477Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.804Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="41ee2eac-24ed-4443-930d-8f9d90a043c7" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - 26-1820 Report and Certification of Loan Disbursement" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="a622d847-7165-4308-aafb-41a3c737e8bc" name="Sub-Task Name" description="VA 26-1820 - Report and Certification of Loan Disbursement --> 3. Page 1 – All items 1-13 A-K are complete, and figures matches Note. 4. Page 1 – #6 First Name – Middle Name – Last Name of Any Co-Obligor must be filled out. 5. Page 1 – Box for Guaranty should be checked. 6. Page 1 – Check 9H (disbursement date) against Final CD / Final Settlement Statement." type="PCVA_0018b" required="true" priority="51" rank="51" created="2026-07-29T21:38:50.571Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.853Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="41ee2eac-24ed-4443-930d-8f9d90a043c7" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - 26-1820 Report and Certification of Loan Disbursement" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="a06a75e4-a7c3-4bf1-80b5-84829af5347a" name="Sub-Task Name" description="VA 26-1820 - Report and Certification of Loan Disbursement --> 7. Page 2 – 32 &amp; 33 Must be filled out with Carrington’s Information. 8. Page 2 – 34 &amp; 35 – Signature of Officer of Lender (Any representative from Carrington may sign/date). 9. Page 2 Section 36 – Occupancy – Type of Occupancy must be selected. 10. Page 2 in the Reasonable Value Section – Must be completed and one box checked. 11. Page 3 – If borrower is on Active Duty, certification of COE must be marked. 12. Page 3 – Government Monitoring is voluntary and does not need to be filled out. If veteran and co-obligor do not wish to complete, they must initial 37A and 38A. 13. Page 3 – Borrower(s) signature(s) and dates are all present." type="PCVA_0018c" required="true" priority="52" rank="52" created="2026-07-29T21:39:15.380Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.868Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="41ee2eac-24ed-4443-930d-8f9d90a043c7" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - 26-1820 Report and Certification of Loan Disbursement" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="b0811012-ba1b-4e8d-b1c9-48667fb1821e" name="Sub-Task Name" description="VA 26-1820 - Report and Certification of Loan Disbursement --> 11. Page 3 – If borrower is on Active Duty, certification of COE must be marked. 12. Page 3 – Government Monitoring is voluntary and does not need to be filled out. If veteran and co-obligor do not wish to complete, they must initial 37A and 38A. 13. Page 3 – Borrower(s) signature(s) and dates are all present." type="PCVA_0018d" required="true" priority="53" rank="53" created="2026-07-29T21:39:47.363Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.849Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="41ee2eac-24ed-4443-930d-8f9d90a043c7" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - 26-1820 Report and Certification of Loan Disbursement" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="065f21cd-049c-441f-891c-3889eaa69bec" name="Sub-Task Name" description="VA 26-6393 Loan Analysis --> Ensure the Document is Present" type="PCVA_0019" required="true" priority="54" rank="54" created="2026-07-23T17:52:18.298Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.838Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="8ff58bdf-c5d3-4cb0-a0b4-fd1e4ba6510f" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - 26-6393 Loan Analysis" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="0a8bcd66-9945-4be4-9841-7824973e895a" name="Sub-Task Name" description="VA 26-6393 Loan Analysis --> 1. Sections 1-44 should match information in AUS. 2. Sections 45(a-c) – 52 Must be Complete by Underwriter. 3. " type="PCVA_0019a" required="true" priority="55" rank="55" created="2026-07-23T17:54:49.916Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.859Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="8ff58bdf-c5d3-4cb0-a0b4-fd1e4ba6510f" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - 26-6393 Loan Analysis" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="65903143-4d04-49f8-ad7f-0ed96e9a21b0" name="Sub-Task Name" description="NOTE: If the file is a refer/manual underwrite, the comment section should have justification/compensating factors. Example: is the payment shock addressed, excellent residual income. This is the UW’s opportunity to explain why they feel the file meets VA guidelines." type="PCVA_0019b" required="false" priority="56" rank="56" created="2026-07-23T17:55:37.280Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.846Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Informational">
+        <associations>
+          <association entityId="8ff58bdf-c5d3-4cb0-a0b4-fd1e4ba6510f" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - 26-6393 Loan Analysis" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="5d932d98-70bc-4e77-96b7-8e46f582dec2" name="Sub-Task Name" description="VA 26-6393 Loan Analysis --> Sections 54 &amp; 55 Must be signed and dated by UW (refer/manual only)" type="PCVA_0019c" required="true" priority="57" rank="57" created="2026-07-23T17:56:16.529Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.859Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="8ff58bdf-c5d3-4cb0-a0b4-fd1e4ba6510f" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - 26-6393 Loan Analysis" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="cc6ff6e2-205c-4458-94fc-866d7ed45a34" name="Sub-Task Name" description="VA Form 26-0592 Counseling Checklist for Military Homebuyers --> Ensure the Document is Present" type="PCVA_0020" required="true" priority="58" rank="58" created="2026-07-23T18:19:18.437Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.887Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="e524bc93-9384-4f7a-9d21-5e4b828d38d2" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - 26-0592 Counseling Checklist" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="4bfc7359-0d54-42be-9496-9613eca6fba7" name="Sub-Task Name" description="All Loan Estimate(s) --> Ensure the Document is Present" type="PCVA_0021" required="true" priority="59" rank="59" created="2026-07-23T18:21:35.444Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.863Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="8292e852-4ebe-4c47-81ba-623e172e3709" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Loan Estimate" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="93ceb522-6414-4abf-93dd-1e6c6c011aa0" name="Sub-Task Name" description="All Loan Estimate(s) -->  If there are multiple borrowers on the transaction, the disclosures may be made to the primary Borrower" type="PCVA_0021a" required="true" priority="60" rank="60" created="2026-07-23T18:27:03.704Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.888Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="8292e852-4ebe-4c47-81ba-623e172e3709" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Loan Estimate" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="4c26fcef-4029-4ea7-b656-7ad65c6eff79" name="Sub-Task Name" description="Note and Addenda --> Ensure the Document is Present" type="PCVA_0022" required="true" priority="61" rank="61" created="2026-07-23T18:57:14.096Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.933Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="c5102933-f93b-47de-8503-d5cfa414ae77" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Final Collateral - Note" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="8a14274a-68c2-4d0f-8d20-6d3eb817022d" name="Sub-Task Name" description="Mortgage, and all Riders --> Ensure the Document is Present" type="PCVA_0022b" required="true" priority="62" rank="62" created="2026-10-02T21:26:11.807Z" createdBy="paleman" lastModified="2026-10-02T21:26:22.008Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="83c78035-3a49-462f-a189-8bdc0587d8e3" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Closing - Deed of Trust Mortgage (certified copy)" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="b7652826-07f0-4d13-882c-890179fbbfe8" name="Sub-Task Name" description="Note and Addenda, Mortgage, and all Riders --> 1. VA Case # and Carrington Loan # matches LOS. 2. Property Address – correct and matches Appraisal and LOS. 3. Loan Amount – matches LOS, Final HUD. 4. Rate – matches LOS. 5. 1st Payment and Maturity Date are accurate. 6. P&amp;I – matches LOS. 7. Borrower(s) signature (date if required)." type="PCVA_0022a" required="true" priority="63" rank="63" created="2026-07-23T18:57:43.726Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.864Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="c5102933-f93b-47de-8503-d5cfa414ae77" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Final Collateral - Note" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="93cc7782-aaaa-4219-867c-4ab4fbff1571" name="Sub-Task Name" description="Evidence that the Loan Meets the Seasoning &amp; Recoupment for No Cash-out Loans Requirements (IRRRL) --> Ensure the Document is Present" type="PCVA_0023" required="true" priority="64" rank="64" created="2026-07-23T18:59:07.476Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.925Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="45945afd-7c9d-4547-9d7f-c47b96515b83" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - IRRRL Loan Comparison Statement Initial" relationship="document-workspaceoverride-0"/>
+          <association entityId="767dc9f1-d5d4-4ed1-b9b7-f355823da347" entityType="urn:elli:encompass:document-workspaceoverride-1" entityUID="VA - IRRRL Loan Comparison Statement Final" relationship="document-workspaceoverride-1"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="361e08e0-cdd1-4474-83c7-78719f325756" name="Sub-Task Name" description="Evidence that the Loan Meets the Seasoning &amp; Recoupment for No Cash-out Loans Requirements (IRRRL) --> 1. Validating within the payment seasoning section via the VA IRRRL Comparison Statement Screen in LOS. 2. Validating against the original Note or Loan Modification. 3. Interest rate. 4. P&amp;I. 5. Term Reduction is greater than 6 months. 6. Rate reduction is greater than .50% and qualifies states Yes." type="PCVA_0023a" required="true" priority="65" rank="65" created="2026-07-23T18:59:26.356Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.923Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="45945afd-7c9d-4547-9d7f-c47b96515b83" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - IRRRL Loan Comparison Statement Initial" relationship="document-workspaceoverride-0"/>
+          <association entityId="767dc9f1-d5d4-4ed1-b9b7-f355823da347" entityType="urn:elli:encompass:document-workspaceoverride-1" entityUID="VA - IRRRL Loan Comparison Statement Final" relationship="document-workspaceoverride-1"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="cc0026ee-3bdb-49a2-9045-47fa7e267de0" name="Sub-Task Name" description="For Cash-Out Refinances Only – If the loan being refinanced is a VA loan originated less than 12 months from the date of closing, a ledger balance or servicing statement to show at least six consecutive payments were made" type="PCVA_0024" required="true" priority="66" rank="66" created="2026-07-23T21:12:45.115Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.920Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="15d69371-6c67-4f3b-9910-dc45262f2bbd" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Credit - Mortgage Statement" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="77d8b8ab-e0a6-4d26-8b38-eb0237ee953a" name="Sub-Task Name" description="Evidence that any principal reductions were applied to the loan. This includes principal reductions for overcharges or those required to cure. Examples: recoupment" type="PCVA_0025" required="true" priority="67" rank="67" created="2026-07-23T21:13:21.869Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.887Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular"/>
+      <subTaskTemplate id="bcf8ca42-a5a4-4a1c-8d20-a4541993b459" name="Sub-Task Name" description="Evidence the Loan meets the Seasoning/NTB --> Ensure the Document is Present" type="PCVA_0026" required="true" priority="68" rank="68" created="2026-07-23T21:15:11.217Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.927Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="49c9195a-3b8c-46d6-9759-c0e67f197293" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Net Tangible Benefits (Signed by Borrower and LO)" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="e88a6527-d032-4a9e-a3be-cb238570d51f" name="Sub-Task Name" description="Evidence the Loan meets the Seasoning/NTB --> 1. On the NTB form check to make sure the UW certified the data. 2. Check the NTB Screen against the previous Note or Loan Modification document and 1st Payment date using the # of payments made (Refi) radio button. 3. If any data does not match, make the revisions in Payment Seasoning screen. 4. Refresh Calcs. 5. If you receive a 'fail' return the file to the UW for review. 6. If pass print NTB form for bundle. 7. For a cash out refinance, if the loan being refinanced is a VA loan originated less than 12 months from the date of closing, a ledger balance or servicing statement to show at least six consecutive payments were made. 38 C.F.R. § 36.4306(b) and (c)" type="PCVA_0026a" required="true" priority="69" rank="69" created="2026-07-23T21:15:42.316Z" createdBy="paleman" lastModified="2026-10-02T21:26:21.935Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="49c9195a-3b8c-46d6-9759-c0e67f197293" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Net Tangible Benefits (Signed by Borrower and LO)" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="6c2758a0-c906-48ca-a128-6deec92eff54" name="Sub-Task Name" description="Power of Attorney (if applicable) --> Ensure the Document is Present" type="PCVA_0027" required="true" priority="70" rank="70" created="2026-07-23T21:17:51.551Z" createdBy="paleman" lastModified="2026-10-02T21:33:49.919Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="bba84dbf-4acc-4f9d-95b1-4ee32de99352" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Power Of Attorney" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="99afa72d-371c-468e-8399-8b578aaa946c" name="Sub-Task Name" description="Power of Attorney (if applicable) --> 1. Has been executed by the borrowers. 2. Include the LOE for POA - signed by the Borrower." type="PCVA_0027a" required="true" priority="71" rank="71" created="2026-07-23T21:18:25.928Z" createdBy="paleman" lastModified="2026-10-02T21:34:12.933Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="bba84dbf-4acc-4f9d-95b1-4ee32de99352" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Power Of Attorney" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="0b4527af-0ec6-44f6-97bd-67a9bac8dfdd" name="Sub-Task Name" description="Subordination Agreement (if applicable) --> Ensure the Document is Present" type="PCVA_0028" required="true" priority="72" rank="72" created="2026-07-29T22:01:29.286Z" createdBy="paleman" lastModified="2026-10-02T21:34:52.973Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="5beb5dfe-d79d-407d-9f48-775dc94a8e5a" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Title - Subordination Agreement" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="4a9c4dee-fabb-4f83-a7d6-94d4a8e81c9d" name="Sub-Task Name" description="Subordination Agreement (if applicable) --> 1. Has been executed by the borrowers. 2. Need to include copy of previous Note and DOT/Mortgage" type="PCVA_0028a" required="true" priority="73" rank="73" created="2026-07-23T21:19:57.889Z" createdBy="paleman" lastModified="2026-10-02T21:35:12.544Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Regular">
+        <associations>
+          <association entityId="5beb5dfe-d79d-407d-9f48-775dc94a8e5a" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="Title - Subordination Agreement" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+      <subTaskTemplate id="c984db23-cbee-4179-b97d-1f7cc17334d0" name="Sub-Task Name" description="VA Lender Certification --> Signed and dated by PC Auditor. " type="PCVA_0029" required="false" priority="74" rank="74" created="2026-10-02T21:37:58.373Z" createdBy="paleman" lastModified="2026-10-02T21:37:58.388Z" lastModifiedBy="paleman" taskTemplateId="b1fc087f-5041-48ed-940b-be0554707932" autoCreate="false" category="Informational">
+        <associations>
+          <association entityId="e742f618-15e1-4010-af19-a75539775f20" entityType="urn:elli:encompass:document-workspaceoverride-0" entityUID="VA - Lender Certification" relationship="document-workspaceoverride-0"/>
+        </associations>
+      </subTaskTemplate>
+    </subTaskTemplates>
+  </taskTemplate>
+</taskTemplates>

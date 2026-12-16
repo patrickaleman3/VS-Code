@@ -1,0 +1,603 @@
+'Investor Advantage M-AUS logic for all investment property type version 4.6
+ignorevalidationerrors
+Dim MaxLoan As Decimal = 0
+Dim MinLoan As Decimal = 0
+Dim MaxLTV As Decimal = 0
+Dim MaxCLTV As Decimal = 0
+Dim MaxHRatio As Decimal = 0
+Dim MaxTRatio As Decimal = 0
+Dim MinReserves As Integer = 0
+Dim MinResidual As Decimal = 0
+Dim MaxCash As Decimal = 0
+Dim MaxGift As Decimal = 0
+Dim Value As Decimal = 0
+Dim CreditGrade As String = ""
+Dim CreditGradeBK As Integer
+Dim CreditGradeFC As Integer
+Dim CreditGradeSS As Integer
+Dim CreditGradeDIL As Integer
+Dim CreditGradeLates As Integer
+Dim CreditGradeFICO As Integer
+Dim Exception As String = ""
+Dim Eligibility As String = ""
+Dim Message As String = ""
+Dim Ineligible As String = ""
+Dim History As String = ""
+Dim Properties As Integer = 0
+Dim IneligibleDTI As Integer = 0
+Dim IneligibleLTV As Integer = 0
+Dim IneligibleCredit As Integer = 0
+Dim IneligibleCollateral As Integer = 0
+Dim IneligibleOther As Integer = 0
+Dim State As String = [14]
+Dim Purpose As String = [19]
+
+ignorevalidationerrors
+'Set MAUS Guideline Version Number
+[CX.MUS.VERSION] = "4.6"
+[CX.MATRIX.VERSION] = "7.0"
+[CX.GUIDELINE.VERSION] = "5.3"
+
+'Clear MAUS Status and set to Manual UW
+[CX.MUS.ELIGIBILITY] = ""
+[1543] = "Manual Underwriting"
+
+'Set Income Doc Types -- reset any other non-standard entries
+'[MORNET.X67] = "StreamlineRefinance"
+[CX.MUS.INCTYPE] = "Investor - DSCR"
+
+'Calculate Residual Income
+Fields.Lock("1325")
+[1325] = [#1389] - [#1742]
+
+'Calculate Debt Service Ratio -- use QM screen for qualifying PITIA with exception for Int Only
+If [#1177] > 0 And [#CX.INTONLYPMT] > 0 Then
+    [CX.MUS.DSR] = [#CX.MUS.GROSSRENTS]/(Round(Pmt([#1014]/12/100,240,-[#2]),2) + [#229] + [#230] + [#1405] + [#232] + [#233] + [#234] + [#URLA.X144])
+Else If [#QM.X114] > 0  'ARM Loans Non I/O
+    [CX.MUS.DSR] = [#CX.MUS.GROSSRENTS]/(Round(Pmt([#1014]/12/100,[4],-[#2]),2) + [#229] + [#230] + [#1405] + [#232] + [#233] + [#234] + [#URLA.X144])
+Else If [#912] > 0  'Fixed Rate Loans, non I/O
+    [CX.MUS.DSR] = [#CX.MUS.GROSSRENTS]/[#912]
+Else
+    [CX.MUS.DSR] = 0
+End If
+
+'Calc Cashout Plus Debt Consolidation Amount
+If Purpose <> "Purchase" And [#142] <= 0 Then
+    [ULDD.RefinanceCashOutAmount] = -[#142]+[#PREQUAL.X250]
+End If
+'Set Housing Event Seasoning Method (use end date of Appl, Closing, or Note)
+[CX.MUS.SEASONINGEND] = "Closing"
+
+'MLD-8489 PJA - Reduction of housing event seasoning from 48 to 36 months
+'Calc BK Eligibility
+If Not isempty([2568]) And [2568] <> "None" And isempty([2569]) Then
+    Ineligible = Ineligible & "Ineligible Credit: Bankruptcy indicated with no Finalized date." & CHR(13)
+    IneligibleCredit = IneligibleCredit + 1
+Else If [#CX.MUS.BKMONTHS] < 36 And Not isempty([2569]) Then
+    Ineligible = Ineligible & "Ineligible Credit: Bankruptcy discharged/dismissed within 36 months." & CHR(13)
+    IneligibleCredit = IneligibleCredit + 1
+End If
+
+'Calc FC Eligibility
+If [2339]="Y" And isempty([2571]) Then
+    Ineligible = Ineligible & "Ineligible Credit: Foreclosure indicated with no Satisfied date." & CHR(13)
+    IneligibleCredit = IneligibleCredit + 1
+Else If [#CX.MUS.FCMONTHS] < 36 And Not isempty([2571]) Then
+    Ineligible = Ineligible & "Ineligible Credit: Foreclosure satisfied within 36 months." & CHR(13)
+    IneligibleCredit = IneligibleCredit + 1
+End If
+
+'Calc SS/Mod Eligibility
+If [#CX.MUS.SSMONTHS] < 36 And Not isempty([CX.UW.SHORTSALE]) Then
+    Ineligible = Ineligible & "Ineligible Credit: Short Sale/Mod completed within 36 months." & CHR(13)
+    IneligibleCredit = IneligibleCredit + 1
+End If
+
+'Calc DIL Eligibility
+If [#CX.MUS.DILMONTHS] < 36 And Not isempty([CX.UW.DEEDINLIEU]) Then
+    Ineligible = Ineligible & "Ineligible Credit: 120-day/Deed-in-Lieu completed within 36 months." & CHR(13)
+    IneligibleCredit = IneligibleCredit + 1
+End If
+
+'Mortgage Late Eligibility
+If [#2558] > 1 Or [#2559]+[#2560]+[#2561]>0 Then
+    Ineligible = Ineligible & "Ineligible Credit: Mortgage lates exceed program requirements." & CHR(13)
+    IneligibleCredit = IneligibleCredit + 1
+End If
+
+'Calc FICO Eligibility
+If [#CX.MUS.DSR] < 0.75 Then
+    If Purpose <> "Cash-Out Refinance" Then
+        If [#VASUMM.X23] < 680 Then
+            Ineligible = Ineligible & "Ineligible Credit: FICO below minimum 680 for DSCR below 0.75 on Purchases & Rate/Term Refinances." & CHR(13)
+            IneligibleCredit = IneligibleCredit + 1
+        End If
+    Else If Purpose = "Cash-Out Refinance" Then
+        If [#VASUMM.X23] < 700 Then
+            Ineligible = Ineligible & "Ineligible Credit: FICO below minimum 700 for DSCR below 0.75 on Cash-Out Refinance." & CHR(13)
+            IneligibleCredit = IneligibleCredit + 1
+        End If
+    End If
+Else
+    If [#VASUMM.X23] < 620 Then
+        Ineligible = Ineligible & "Ineligible Credit: FICO below minimum 620." & CHR(13)
+        IneligibleCredit = IneligibleCredit + 1
+    End If
+End If
+
+'No Credit Grade
+[2343] = "N/A"
+
+'Set Thresholds
+'Max Loan Amount is $3M; Max Loan Amount is $1.5M for R/T & Purchase with DSCR < .75; Max Loan Amount is $1M for Cash Out with DSCR < .75
+If [#CX.MUS.DSR] < 0.75 Then
+    If Purpose <> "Cash-Out Refinance" Then
+        MaxLoan = 1500000
+    Else If Purpose = "Cash-Out Refinance" Then
+        MaxLoan = 1000000
+    End If
+Else
+    MaxLoan = 3000000
+End If
+[PREQUAL.X202] = MaxLoan
+If [#2] > MaxLoan Then
+    Ineligible = Ineligible & "Ineligible Credit: Loan Amount exceeds maximum loan amount." & CHR(13)
+    IneligibleCredit = IneligibleCredit + 1
+End If
+
+'Min Loan is $100k for all
+MinLoan = 100000
+[CX.MUS.MINLOAN] = MinLoan
+If [#2] < MinLoan Then
+    Ineligible = Ineligible & "Ineligible Credit: Loan Amount below minimum loan amount." & CHR(13)
+    IneligibleCredit = IneligibleCredit + 1
+End If
+
+'ITIN Eligibility Updates
+If [CX.ITININDICATOR] = "Y" And Purpose = "Cash-Out Refinance" Then
+    Ineligible = Ineligible & "Ineligible Other: Cash-Out Refinances are not permissible on ITIN Loans" & vbcRLF
+    IneligibleOther = IneligibleOther + 1
+End If
+
+If [CX.ITININDICATOR] = "Y" And Purpose <> "Cash-Out Refinance" And [#VASUMM.X23] < 670 And [#2] <= 1000000 Then
+    Ineligible = Ineligible & "Ineligible Credit: FICO below minimum 670." & vbcRLF
+    IneligibleCredit = IneligibleCredit + 1
+End If
+
+If [CX.ITININDICATOR] = "Y" And Purpose <> "Cash-Out Refinance" And [#VASUMM.X23] < 710 And [#2] > 1000000 And [#2] <= 2000000 Then
+    Ineligible = Ineligible & "Ineligible Credit: FICO below minimum 710." & vbcRLF
+    IneligibleCredit = IneligibleCredit + 1
+End If
+
+'ITIN Max LTV Updates
+
+If [CX.ITININDICATOR] = "Y" And Purpose <> "Cash-Out Refinance" Then
+    
+    If [#2] <= 1000000 Then
+        If [#vasumm.x23] >= 750 Then
+            MaxLTV = 80
+        Else If [#vasumm.x23] >= 730 Then
+            MaxLTV = 75
+        Else If [#vasumm.x23] < 730 Then
+            MaxLTV = 70
+        End If
+    Else If [#2] > 1000000 And [#2] <= 2000000 Then
+        If [#vasumm.x23] >= 750 Then
+            MaxLTV = 70
+        Else If [#vasumm.x23] >= 730 Then
+            MaxLTV = 65
+        Else If [#vasumm.x23] >= 710 Then
+            MaxLTV = 60
+        End If
+    End If
+    
+    
+    'MaxLTV is based on Loan Size, FICO, Purpose, and Debt Service Ratio
+    
+Else If [#2] <= 1000000 Then
+    'Start loan size
+    If Purpose = "Cash-Out Refinance" Then
+        If [#vasumm.x23] >= 720 Then
+            MaxLTV = 75
+        Else If [#vasumm.x23] >= 700 Then
+            MaxLTV = 75
+        Else If [#vasumm.x23] >= 680 Then
+            MaxLTV = 75
+        Else If [#vasumm.x23] >= 660 Then
+            MaxLTV = 70
+        Else If [#vasumm.x23] >= 640 Then
+            MaxLTV = 65
+        Else If [#vasumm.x23] >= 620 Then
+            MaxLTV = 65
+        Else
+            MaxLTV = 0
+        End If
+    Else If Purpose <> "Cash-Out Refinance" Then
+        If [#vasumm.x23] >= 720 Then
+            MaxLTV = 85
+        Else If [#vasumm.x23] >= 700 Then
+            MaxLTV = 85
+        Else If [#vasumm.x23] >= 680 Then
+            MaxLTV = 80
+        Else If [#vasumm.x23] >= 660 Then
+            MaxLTV = 75
+        Else If [#vasumm.x23] >= 640 Then
+            MaxLTV = 75
+        Else If [#vasumm.x23] >= 620 Then
+            MaxLTV = 75
+        Else
+            MaxLTV = 0
+        End If
+    End If
+    
+    'Start LTV Max for Loan Size > $1M
+Else If [#2] <= 2000000 Then
+    If Purpose = "Cash-Out Refinance" Then
+        If [#vasumm.x23] >= 720 Then
+            MaxLTV = 70
+        Else If [#vasumm.x23] >= 700 Then
+            MaxLTV = 70
+        Else If [#vasumm.x23] >= 680 Then
+            MaxLTV = 65
+        Else If [#vasumm.x23] >= 660 Then
+            MaxLTV = 60
+        Else
+            MaxLTV = 0
+        End If
+    Else If Purpose <> "Cash-Out Refinance" Then
+        If [#vasumm.x23] >= 720 Then
+            MaxLTV = 75
+        Else If [#vasumm.x23] >= 700 Then
+            MaxLTV = 75
+        Else If [#vasumm.x23] >= 680 Then
+            MaxLTV = 70
+        Else If [#vasumm.x23] >= 660 Then
+            MaxLTV = 65
+        Else
+            MaxLTV = 0
+        End If
+    End If
+Else If [#2] <= 3000000 Then
+    If Purpose <> "Purchase" Then
+        MaxLTV = 0
+    Else
+        If [#vasumm.x23] >= 720 Then
+            MaxLTV = 65
+        Else If [#vasumm.x23] >= 700 Then
+            MaxLTV = 65
+        Else If [#vasumm.x23] >= 680 Then
+            MaxLTV = 60
+        Else
+            MaxLTV = 0
+        End If
+    End If
+End If
+'End Max LTV
+
+'Max LTV 70% for DSR < 1.0 and >= 0.75; LTV 65% for Purchases, Rate/Term Refinance DSCR < 0.75; LTV 60% for Cash-Out Refinance DSCR < 0.75
+If MaxLTV > 70 And [#CX.MUS.DSR] >= 0.75 And [#CX.MUS.DSR] < 1.0 Then
+    MaxLTV = 70
+    Eligibility = Eligibility & "Max LTV capped at 70% for Debt Coverage Ratio between 0.75 and 0.99. " & CHR(13)
+Else If MaxLTV > 65 And [#CX.MUS.DSR] < 0.75 And Purpose <> "Cash-Out Refinance" Then
+    MaxLTV = 65
+    Eligibility = Eligibility & "Max LTV capped at 65% for Purchases, Rate/Term Refinance with Debt Coverage Ratio less than 0.75. " & CHR(13)
+Else If MaxLTV > 60 And [#CX.MUS.DSR] < 0.75 And Purpose = "Cash-Out Refinance" Then
+    MaxLTV = 60
+    Eligibility = Eligibility & "Max LTV capped at 60% for Cash-Out Refinance with Debt Coverage Ratio less than 0.75. " & CHR(13)
+End If
+
+'Prop Type caps  -- Unleased prop refi is 65%; Units is 75%
+'MLD-8489 PJA - Increase MaxLTV for Unleased Property from 65% to 70% for R/T Refi (remains at 65% for Cash Out Refi)
+If MaxLTV > 75 And [CX.MUS.Unleased] <> "Y" And Purpose <> "Purchase" And [CX.MUS.ISSHORTTERMRENTAL] = "Y" And [#CX.MUS.STRMONTHSVERIF] >= 12 Then
+    MaxLTV = 75
+    Eligibility = Eligibility & "Max LTV capped at 75% for Short Term Rentals with 12 months rental income verified." & vbCRLF
+ElseIf MaxLTV > 70 And ([CX.MUS.UNLEASED] = "Y" And Purpose <> "Purchase" And Purpose <> "Cash-Out Refinance") Then
+    MaxLTV = 70
+    Eligibility = Eligibility & "Max LTV capped at 70% for unleased subject property being refinanced with no cash out." & CHR(13)
+ElseIf MaxLTV > 65 And ([CX.MUS.UNLEASED] = "Y" And Purpose = "Cash-Out Refinance") Then
+    MaxLTV = 65
+    Eligibility = Eligibility & "Max LTV capped at 65% for unleased subject property being refinanced with cash out." & CHR(13)
+ElseIf MaxLTV > 75 And [#16] > 1 Then
+    MaxLTV = 75
+    Eligibility = Eligibility & "Max LTV capped at 75% for 2-4 Units." & CHR(13)
+End If
+
+'First Time Inv caps at 75 or 65 depending on FICO and DSCR
+If MaxLTV > 80.00 And ([CX.MUS.1STINVEST] = "Y" And [#VASUMM.X23] >= 700) Then
+    MaxLTV = 80
+    Eligibility = Eligibility & "Max LTV capped at 80% for 1st time Investor with FICO 700 or greater" & CHR(13)
+ElseIf MaxLTV > 75 And ([CX.MUS.1STINVEST] = "Y" And [#VASUMM.X23] >= 680) Then
+    MaxLTV = 75
+    Eligibility = Eligibility & "Max LTV Capped at 75% for 1st time Investor with FICO between 680 and 699" & vbCRLF
+ElseIf MaxLTV > 65 And ([CX.MUS.1STINVEST] = "Y" And (([#CX.MUS.DSR] < 1.00) Or [#VASUMM.X23] < 680)) Then
+    MaxLTV = 65
+    Eligibility = Eligibility & "Max LTV capped at 65% for 1st time Investor with FICO below 680 or DSCR below 1.00." & CHR(13)
+End If
+
+'----------Start Max LTV/CLTV adjustments-----------
+'For Refi Cashout Listed in last 6 months, reduce Max LTV by 10%
+If [CX.MUS.LISTED1] = "Y" And Purpose = "Cash-Out Refinance" And ([2964] = "None" Or [2964] = "1 Year") Then
+    MaxLTV = MaxLTV - 10
+    Eligibility = Eligibility & "Max LTV reduced by 10% due to Cashout Refi listed in last 6 months with prepay penalty listed less than 2 years." & CHR(13)
+End If
+
+'Max LTV is reduced by 10% due to Tier 3 Rural Property; Rural properties not eligible.
+If [3314] = "Y" Then
+    Ineligible = Ineligible & "Ineligible Collateral: Rural properties not eligible." & CHR(13)
+    IneligibleCollateral = IneligibleCollateral + 1
+ElseIf [3314] <> "Y" Then
+    If [#CX.MUS.RURALTIER] = 3 Then
+        MaxLTV = MaxLTV - 10
+        Eligibility = Eligibility & "Eligible: Max LTV is reduced by 10% due to Tier 3 Rural Property." & CHR(13)
+    End If
+End If
+
+'Max CLTV -- subord financing not allowed so Max CLTV = Max LTV
+MaxCLTV = MaxLTV
+
+'Set Max LTV and CLTV
+[PREQUAL.X209] = MaxLTV
+[PREQUAL.X210] = MaxCLTV
+If [#353] > MaxLTV Then
+    Ineligible = Ineligible & "Ineligible LTV: LTV exceeds maximum." & CHR(13)
+    IneligibleLTV = IneligibleLTV + 1
+End If
+If [#976] > MaxCLTV Then
+    Ineligible = Ineligible & "Ineligible CLTV: CLTV exceeds maximum." & CHR(13)
+    IneligibleLTV = IneligibleLTV + 1
+End If
+
+' If [#CX.MUS.DSR] < 0.75 Then
+' Ineligible = Ineligible & "Ineligible DTI: Debt Coverage Ratio is below 0.75 for Investor Advantage." & CHR(13)
+' IneligibleDTI = IneligibleDTI + 1
+' End If
+
+'No Ratios on this product
+[1791] = 0
+[1790] = 0
+'No Income on this product
+If [#1389] - [#906#1] - [#906#2] - [#906#3] > 0 Then
+    Ineligible = Ineligible & "Ineligible Other: Investor Advantage does not require income documentation, so any income non-rental input must be removed and income documents discarded." & CHR(13)
+    IneligibleOther = IneligibleOther + 1
+End If
+
+'Reserves Min is 3 month
+MinReserves = 3
+[CX.MUS.MINRESERVES] = MinReserves
+If [#1548] < MinReserves Then
+    Ineligible = Ineligible & "Ineligible Credit: # Months Reserves below Min Reserve Months." & CHR(13)
+    IneligibleCredit = IneligibleCredit + 1
+End If
+
+'Cash-out proceeds are permitted for reserves with a FICO score greater than or equal to 620. Gift funds may not be considered
+If Purpose = "Cash-Out Refinance" And [#VASUMM.X23]<620 Then
+    Ineligible = Ineligible & "Ineligible Credit: Cash-out proceeds are permitted for reserves with a FICO score greater than or equal to 620. Excess gift funds verified in the borrower's bank account prior to closing are permitted for reserves. Gift funds provided at closing may not be considered toward reserves." & CHR(13)
+    IneligibleCredit = IneligibleCredit + 1
+End If
+
+'Max Cashout is $500k for Cash Out OR lower of 2% or $2k for no cashout refi
+If Purpose = "Cash-Out Refinance" Then
+    If [353] > 65 Then
+        MaxCash = 500000
+    Else
+        MaxCash = 1000000
+    End If
+Else If Purpose = "NoCash-Out Refinance" Then
+    MaxCash = Min(.02*[#2],2000)
+End If
+[CX.MUS.MAXCASH] = MaxCash
+If [#ULDD.RefinanceCashOutAmount] > MaxCash Then
+    Ineligible = Ineligible & "Ineligible Credit: Cash Out and Consolidation Payoffs exceed Max Cash Out." & CHR(13)
+    IneligibleCredit = IneligibleCredit + 1
+End If
+
+'Min Residual Income is not relevant
+[CX.MUS.MINRESIDUAL] = 0
+
+'Gift Funds not allowed
+'MaxGift = 0
+'[CX.MUS.MAXGIFT] = MaxGift
+'If [#CX.MUS.GIFTPERC] > MaxGift Then
+'Ineligible = Ineligible & "Ineligible Credit: Gift Funds not allowed for Investor Advantage product." & CHR(13)
+'IneligibleCredit = IneligibleCredit + 1
+'End If
+'No Coop, Manuf, or non-warrantable condos
+If [1553] = "Cooperative" Or [1041] = "Cooperative" Or [1553].contains("Manuf") Or [1041].contains("Manuf") Or [3316] = "Y" Then
+    Ineligible = Ineligible & "Ineligible Collateral: Property type not allowed." & CHR(13)
+    IneligibleCollateral = IneligibleCollateral + 1
+End If
+
+'Appraisal Review Rules
+'2nd Appraisal required for HPML flips (no effective date) or loan > $1.5M for Retail with 6/17/19 appl date
+If [2626] = "Banked - Retail" And (([3856] = "Does" And [#CX.APPRAISERVAL2ND]=0) Or ([#2] > 1500000 And [#CX.APPRAISERVAL2ND]=0 And [@3142] >= #6/17/2019#)) Then
+    Eligibility = Eligibility & "Eligible: HPML Flip transactions and loan amount > $1.5M require 2nd appraisal.  Input 2nd Appraised value on Underwriting Summary when appraisal is received." & CHR(13)
+End If
+'2nd Appraisal required for HPML flips (no effective date) or loan > $1.5M for Wholesale/Corr with effective date based on submittal >= 6/17/19
+If [2626] <> "Banked - Retail" And (([3856] = "Does" And [#CX.APPRAISERVAL2ND]=0) Or ([#2] > 1500000 And [#CX.APPRAISERVAL2ND]=0 And [@TPO.X4] >= #6/17/2019#)) Then
+    Eligibility = Eligibility & "Eligible: HPML Flip transactions and loan amount > $1.5M require 2nd appraisal.  Input 2nd Appraised value on Underwriting Summary when appraisal is received." & CHR(13)
+End If
+'Set Eligibility Notation if appraised value >= $1.5M and no CCM Appraisal Review completed
+If [#356] >= 1500000 And [2358] <> "CCM" And isempty([2360]) Then
+    Eligibility = Eligibility & "Eligible: For appraised value >= $1.5M, a Carrington Capital Management (CCM) appraisal required.  Underwriter must submit appraisal to CCM and once a satisfactory review has been completed by CCM, input the Review Type and Review Completion date on the Underwriter Summary form." & CHR(13)
+End If
+'Set Eligibility Notation if Desk Review or 2nd appraisal is required and not yet input -- required if CU Score > 2.5; LTV > 80% or Loan Amt >= $1.5M (Non-Investment property)
+If (isempty([MORNET.X92]) Or [#MORNET.X92] > 2.5 Or [#2] >=1500000 Or [#353] > 80) And [#2361]=0 And [#CX.APPRAISERVAL2ND]=0 And [1811]<>"Investor" Then
+    Eligibility = Eligibility & "Eligible: Desk Review required if Collateral Underwriter score > 2.5 or LTV > 80% or Loan Amount >= $1.5M.  Input Desk Review value on Underwriting Summary when report is received.  Value must be within 10% of appraised value." & CHR(13)
+End If
+'Set Eligibility Notation if Desk Review or 2nd appraisal is required and not yet input -- required if LTV > 80% or Loan Amt >= $1.5M (Investment property)
+If ([#2] >= 1500000 Or [#353] > 80) And [#2361]=0 And [#CX.APPRAISERVAL2ND]=0 And [1811]="Investor" Then
+    Eligibility = Eligibility & "Eligible: Desk Review required if LTV > 80% or Loan Amount >= $1.5M.  Input Desk Review value on Underwriting Summary when report is received.  Value must be within 10% of appraised value." & CHR(13)
+End If
+'If Desk/Field Review Value is not within 10% of original value
+If [#2361]> 0 And ([#CX.AR.REVVARIANCE] < -10 Or [#CX.AR.REVVARIANCE] > 10) And [1401].startswith("N") Then
+    Ineligible = Ineligible & "Ineligible Collateral:  Desk or Field Review input is outside of the 10% tolerance (plus or minus).  See Guidelines and UW Manager for direction." & CHR(13)
+    IneligibleCollateral = IneligibleCollateral + 1
+End If
+
+'Other Ineligibility Rules
+If [CX.ALT.PASS] <> "Y" Then
+    Ineligible = Ineligible & "Ineligible Other: Investor Advantage product required to Pass the Alternate Product Evaluation.  Evaluation must have at least one reason noted for why the borrower does not qualify for a Conforming loan." & CHR(13)
+    IneligibleOther = IneligibleOther + 1
+End If
+
+If [CUST100FV] <> "N" And State = "NY" Then
+    Ineligible = Ineligible & "Ineligible Other: NY CEMA is not permitted for Investor Advantage." & CHR(13)
+    IneligibleOther = IneligibleOther + 1
+End If
+
+'Require Mortgage lates to be entered when unverified housing expenses = N
+If [CX.MUS.UNVERIF.HOUSING] <> "Y" And (isempty([2558]) Or isempty([2559]) Or isempty([2560]) Or isempty([2561]))
+    Ineligible = Ineligible & "Ineligible Other: Please complete # of Mortgage/rental lates. If no lates, enter 0" & CHR(13)
+    IneligibleOther = IneligibleOther + 1
+End If
+
+'Impound Waiver Ineligibility
+If [@761] = DateTime.MinValue Or [@761] > #11/18/2024# Then
+    If [2294] = "No Impounds" And [3135] = "does" Then
+        Ineligible = Ineligible & "Ineligible Other: This is an HPML Loan therefore escrows cannot be waived and no Escrow Exception is allowed" & CHR(13)
+        IneligibleOther = IneligibleOther + 1
+    Else If (([2294] = "No Impounds" And [#vasumm.x23] < 700) Or ([2294] = "No Impounds" And [#353] > 80)) And State <> "DC"  Then
+        Ineligible = Ineligible & "Ineligible Other: Loan Doesn't Meet the Investor Advantage Escrow Waiver Requirements" & CHR(13)
+        IneligibleOther = IneligibleOther + 1
+    Else If [2294] = "No Impounds" And [#353] > 80 And State = "DC" Then
+        Ineligible = Ineligible & "Ineligible Other: Loan Doesn't Meet the Investor Advantage Escrow Waiver Requirements" & CHR(13)
+        IneligibleOther = IneligibleOther + 1
+    Else If [2294] = "No Impounds" Then
+        Eligibility = Eligibility & "Eligible: Loan Qualifies For Investor Advantage Escrow Waiver" & CHR(13)
+    End If
+End If  
+
+'Tradelines -- Min 2 required
+If [#2564] < 2 Then
+    Ineligible = Ineligible & "Ineligible Credit: Investor Advantage loans do not qualify for Limited Tradelines and require minimum of 2 tradelines.  See guidelines for details." & CHR(13)
+    IneligibleCredit = IneligibleCredit + 1
+Else If [#2564] = 2 Then
+    Eligibility = Eligibility & "Eligible: Loan has only 2 tradelines -- they must be reporting for 24+ months with 0x60 payments in last 12 months for both tradelines.  See guidelines for details." & CHR(13)
+End If
+
+'State Restrictions
+If [2626] = "Correspondent" Then
+    If State = "NH" And [1811] = "PrimaryResidence" Then
+        Ineligible = Ineligible & "Ineligible Collateral: product not allowed in Primary Residence properties in NH." & CHR(13)
+        IneligibleCollateral = IneligibleCollateral + 1
+    End If
+Else
+    If State = "MA" Or (State = "NH" And [1811] = "PrimaryResidence") Then
+        Ineligible = Ineligible & "Ineligible Collateral: product not allowed in MA, and Primary Residence properties in NH." & CHR(13)
+        IneligibleCollateral = IneligibleCollateral + 1
+    End If
+End If
+
+'No Int Only in WV and TX50a6
+If [#1177] > 0 And (State = "WV" Or [1401].Contains("TX") Or [CX.TXHOMEEQUITY] = "Y" Or [CX.TX50F2] = "Y") Then
+    Ineligible = Ineligible & "Ineligible Collateral: Interest Only product not allowed on TX50a6 and WV." & CHR(13)
+    IneligibleCollateral = IneligibleCollateral + 1
+End If
+
+'Product Code mismatch rules
+If Not [1401].contains("INVADV") Then
+    Ineligible = Ineligible & "Ineligible Other: Property is Investor Advantage and Product code doesn't contain INVADV.  Update product code and refresh evaluation." & CHR(13)
+    IneligibleOther = IneligibleOther + 1
+End If
+
+'Seller Concessions exceed 6% for primary/2nd home or 4% for investment -- use lower of appraised value or purchase price
+'PJA // Deprecated Seller Concessions Alerts per MLD-8646
+' If Purpose = "Purchase" And [#136] < [#356] And [#356] > 0 Then
+'     Value = [#136]
+' Else If Purpose = "Purchase" And [#356] < [#136] And [#356] > 0 Then
+'     Value = [#356]
+' End If
+' If Value > 0 And Purpose = "Purchase" Then
+'     If [1811] <> "Investor" And [#CX.CREDITS.SELLER.TOTAL]/Value*100 > 6 Then
+'         Ineligible = Ineligible & "Ineligible Other: Max seller concessions limited to 6% of loan amount." & CHR(13)
+'         IneligibleOther = IneligibleOther + 1
+'     Else If [1811] = "Investor" And [#CX.CREDITS.SELLER.TOTAL]/Value*100 > 4 Then
+'         Ineligible = Ineligible & "Ineligible Other: Max seller concessions limited to 4% of loan amount on Investment property." & CHR(13)
+'         IneligibleOther = IneligibleOther + 1
+'     End If
+' End If
+
+If [#CX.AD.INCOMEUSED] > 0 Then
+    Ineligible = Ineligible & "Ineligible Other: Asset Depletion Income not eligible for Investor Advantage." & CHR(13)
+    IneligibleOther = IneligibleOther + 1
+End If
+'Investment must have housing history
+If [1811] = "Investor" And [CX.MUS.UNVERIF.HOUSING] = "Y" Then
+    Ineligible = Ineligible & "Ineligible Credit: Investment properties cannot have unverifiable housing history." & CHR(13)
+    IneligibleCredit = IneligibleCredit + 1
+End If
+
+'Messages/Conditions
+If isempty([CX.ALT.CERTDATE]) Then
+    Message = Message & "Message: Underwriter must certify that the Alternate Product Evaluation has been completed with at least one reason why the loan did not qualify for a Conforming product" & CHR(13)
+End If
+If isempty([Document.DateReceived.CMS - Tangible Net Benefit Form]) And Purpose <> "Purchase" Then
+    Message = Message & "Condition: Refinance must have CMS - Tangible Net Benefit form completed and in the eFolder prior to Approval." & CHR(13)
+End If
+If isempty([CX.NTB.CERTDATE]) And Purpose <> "Purchase" Then
+    Message = Message & "Condition: Underwriter must certify Net Tangible Benefit before Clear to Close.  Go to Net Tangible Benefit form and complete Underwriter Certification." & CHR(13)
+End If
+If [CX.RENTFREE]="Y" Then
+    Message = Message & "Condition: Borrowers living rent-free are acceptable if (1) A married borrower whose primary residence is titled or leased to their spouse's name only, documentation must be provided to support the borrower occupies the spouse's residence and the mortgage or rent rating on the primary residence complies with Mortgage and Rental Payment Verification; or (2) Borrowers living rent-free at other than at their spouse's residence are acceptable with a minimum 660 FICO and must not be a first-time investor. A signed rent-free letter must be provided from the person providing the borrower's free housing identifying their relationship to the borrower and the location and time period of the borrower's residence." & CHR(13)
+End If
+If [#2564] < 10 Then
+    Message = Message & "Message: Review tradelines to confirm they meet Tradeline requirements per guidelines.  3 reporting for 12+ months with activity in last 12 months; or 2 reporting for 24+ months with activity in last 12 months; 0x60 last 12 months.  Exclude credit lines without obligation to pay." & CHR(13)
+End If
+
+If [#ULDD.X139] > 5 Then
+    Message = Message & "Message: Max financed CMS properties is 5, so confirm that this limit is not exceeded." & CHR(13)
+End If
+'Message if not first time homebuyer but 1003 indicating that all borrowers have not owned in last 3 years
+If [CX.MUS.1STINVEST] <> "Y" And [403] = "No" And [1108] <> "Yes" Then
+    Message = Message & "Message: 1003 Declarations for borrower(s) indicate no property ownership in last 3 years and First Time Homebuyer indicator is No.  Please confirm that borrower(s) are not First Time Homebuyers or update First Time Homebuyer indicator to Yes." & CHR(13)
+End If
+'Message if "no primary housing expense" = Y and "unverifiable housing history" = N
+If [FR0115] = "NoPrimaryHousingExpense" And [CX.MUS.UNVERIF.HOUSING] <> "Y" Or [FR0215] = "NoPrimaryHousingExpense" And [CX.MUS.UNVERIF.HOUSING] <> "Y" Then
+    Message = Message & "Message: Borrower(s) have indicated No Primary Housing Expense, please confirm that the loan has some verifiable housing history or check the Unverifiable Housing History indicator." & CHR(13)
+End If
+
+'Set M-AUS Result -- and exception override if authorized based on exception categories
+'If exception needs re-approval, add to exception messages
+If Not isempty([CX.UWX.CHANGES]) Then
+    Exception = Exception & "IMPORTANT: " & [CX.UWX.CHANGES]
+End If
+
+'Test LTV and CLTV for valid exception
+If IneligibleLTV > 0 And [CX.UWEXCEPTLTVCLTVDECISION] = "Approved" Then
+    [CX.MUS.ELIGIBILITY] = "Manual Eligible"
+    Exception = Exception & "*** Eligibility Exception Authorized for LTV/CLTV and LTV/CLTV Ineligibility Reasons will be ignored by M-AUS.  See UW Exception details on Underwriting Additional Authorization form. ***" & CHR(13)
+End If
+'Test Total Debt Ratio for valid exception
+If IneligibleDTI > 0 And [CX.UWEXCEPTDEBTRATIODECISION] = "Approved" Then
+    [CX.MUS.ELIGIBILITY] = "Manual Eligible"
+    Exception = Exception & "*** Eligibility Exception Authorized for Total Debt Ratio and Total Debt Ratio Ineligibility Reasons will be ignored by M-AUS.  See UW Exception details on Underwriting Additional Authorization form. ***" & CHR(13)
+End If
+If IneligibleCollateral > 0 And [CX.UWEXCEPTCOLLATERALDECISIO] = "Approved" Then
+    [CX.MUS.ELIGIBILITY] = "Manual Eligible"
+    Exception = Exception & "*** Eligibility Exception Authorized for Collateral and Collateral Ineligibility Reasons will be ignored by M-AUS.  See UW Exception details on Underwriting Additional Authorization form. ***" & CHR(13)
+End If
+If IneligibleCredit + IneligibleOther > 0 And [CX.UWEXCEPTCREDITDECISION] = "Approved" Then
+    [CX.MUS.ELIGIBILITY] = "Manual Eligible"
+    Exception = Exception & "*** Eligibility Exception Authorized for Credit/Other and Credit/Other Ineligibility Reasons will be ignored by M-AUS.  See UW Exception details on Underwriting Additional Authorization form. ***" & CHR(13)
+End If
+'If appropriate exception type is not approved, make loan ineligible
+If (IneligibleCredit + IneligibleOther > 0 And [CX.UWEXCEPTCREDITDECISION] <> "Approved") Or (IneligibleCollateral > 0 And [CX.UWEXCEPTCOLLATERALDECISIO] <> "Approved") Or (IneligibleDTI > 0 And [CX.UWEXCEPTDEBTRATIODECISION] <> "Approved") Or (IneligibleLTV > 0 And [CX.UWEXCEPTLTVCLTVDECISION] <> "Approved") Then
+    [CX.MUS.ELIGIBILITY] = "Manual Ineligible"
+Else If Ineligible = "" Then
+    [CX.MUS.ELIGIBILITY] = "Manual Eligible"
+End If
+'Show Ineligibility Counts
+If Ineligible > "" Then
+    Ineligible = Ineligible & "Ineligibility Summary -- LTV/CLTV Errors: " & IneligibleLTV & " ; DTI Errors: " & IneligibleDTI & " ; Credit Errors: " & IneligibleCredit & " ; Collateral Errors: " & IneligibleCollateral & " ; Other Errors: " & IneligibleOther & CHR(13)
+End If
+
+'Set Risk/Eligibility messages
+[CX.MUS.RESULTS] = Exception & Ineligible & Eligibility
+[CX.MUS.MESSAGES] = Message
+
+'Set Last Updated DateTime; Updated By; and Snapshot History
+[CX.MUS.UPDATED] = Now
+[CX.MUS.UPDATEDBY] = UserName
+History = "Updated on: " & [CX.MUS.UPDATED] & "  Updated by: " & [CX.MUS.UPDATEDBY] & "   Program Type: " & [CX.MUS.PROGRAMTYPE] & "   Eligibility: " & [CX.MUS.ELIGIBILITY] & "   Credit Grade: "& [2343] & "   Mtg Lates (30, 60, 90, 120): " & [#2558] & "," & [#2559] & "," & [#2560] & "," & [#2561] & "    Seasoning (BK, FC, ShortSale/Mod, DIL): " & [#CX.MUS.BKMONTHS] & "," & [#CX.MUS.FCMONTHS] & "," & [#CX.MUS.SSMONTHS] & "," & [#CX.MUS.DILMONTHS] & "  LTV: " & [#353] & "   Debt Service Ratio: " & [#CX.MUS.DSR] & CHR(13) & CHR(13)
+[CX.MUS.HISTORY] = History & [CX.MUS.HISTORY]
+'End Code

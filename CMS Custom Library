@@ -1,0 +1,56 @@
+async function setByUser(recBy,recOn) {
+    var [pprRcvdBy, pprRcvdDt] = await Promise.all([
+    elli.script.getObject(recBy),
+    elli.script.getObject(recOn)
+    ]);
+
+    var valDt = await pprRcvdDt.value();
+    if (valDt === "" || valDt === null || valDt === undefined) {
+    await pprRcvdBy.value("");
+    } else {
+    await pprRcvdBy.value(currentUser);
+    }
+}
+
+async function fullNameCalc() {
+    var user = await elli.script.getObject('auth');
+    var userObj = await user.getUser();
+    var fullName = await userObj.firstName.concat(" ",userObj.lastName);
+
+    var result = fullName;
+
+    return result;
+}
+
+async function fileContactsModal() {
+    var app = await elli.script.getObject("application");
+
+    var modalOptions = await {
+    'type': 'form',
+    'size': 'lg',
+    'name': 'File Contacts',
+    'showFooter': true,
+    'formType': 'STANDARD_FORM'
+    };
+
+    var navResp = await app.openModal(modalOptions);
+}
+
+async function convoLogModal() {
+    var app = await elli.script.getObject("application");
+
+    var logOptions = {
+    'type': 'STANDARD_TOOL',
+    'target': 'Conversation Log'
+    };
+
+    var navResp = await app.navigate(logOptions);
+}
+
+async function eFormsModal() {
+    var ln = await elli.script.getObject("loan");
+    var lnNum = await ln.getField("364");
+    var lnk = "https://qa.empower.eforms.corp.int/PostClosing/LoanDelivery/";
+    var eform = lnk.concat(lnNum);
+    window.open(eform);
+}

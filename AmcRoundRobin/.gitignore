@@ -1,0 +1,9 @@
+# Build output
+bin/
+obj/
+.vs/
+*.user
+
+# NEVER commit real settings or secrets
+local.settings.json
+*.secrets.*

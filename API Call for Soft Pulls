@@ -1,0 +1,75 @@
+{
+  "customFields": 
+    [
+        
+    {
+    "fieldName": "CX.CR.AUTH.2",
+    "value": true
+    },
+    {
+    "fieldName": "CX.CR.AUTH.1.1",
+    "value": true
+    },
+    {
+    "fieldName": "CX.CR.AUTH.CONSENTOBTBY1",
+    "value": "Patrick Aleman"
+    },
+    {
+    "fieldName": "CX.CR.AUTH.CONSENTOBTDATE1",
+    "value": "{{Todays_DateTime}}"
+    },
+    {
+    "fieldName": "CX.CR.AUTH.1.2",
+    "value": true
+    },
+    {
+    "fieldName": "CX.CR.AUTH.CONSENTOBTBY2",
+    "value": "Patrick Aleman"
+    },
+    {
+    "fieldName": "CX.CR.AUTH.CONSENTOBTDATE2",
+    "value": "{{Todays_DateTime}}"
+    },
+    {
+    "fieldName": "CX.CR.AUTH.1.NAME",
+    "value": "Patrick Aleman"
+    },
+    {
+    "fieldName": "CX.CR.AUTH.1.DATE",
+    "value": "{{Todays_DateTime}}"       
+    }
+
+    ]
+}
+
+{
+  "customFields": 
+    [
+        
+    {
+    "fieldName": "CX.CR.AUTH.2",
+    "value": false
+    },
+    {
+    "fieldName": "CX.CR.AUTH.1.1",
+    "value": false
+    },
+    {
+    "fieldName": "CX.CR.AUTH.CONSENTOBTBY1",
+    "value": ""
+    },
+    {
+    "fieldName": "CX.CR.AUTH.CONSENTOBTDATE1",
+    "value": ""
+    },
+    {
+    "fieldName": "CX.CR.AUTH.1.NAME",
+    "value": ""
+    },
+    {
+    "fieldName": "CX.CR.AUTH.1.DATE",
+    "value": ""       
+    }
+
+    ]
+}

@@ -1,0 +1,46 @@
+Dim product = Macro.GetField("1401")
+Dim penalty = Macro.GetField("2964")
+Dim occupancy = Macro.GetField("1811")
+Dim username = EncompassApplication.CurrentUser.FullName
+
+If Macro.GetField("CX.CLDOCVALID.USERCERTIFY") = "Y" Then
+
+	If Macro.GetField("CX.CLDOCVALID.LASTACTION") <> "Validate" Then
+		Macro.Alert("User Certification requires that the validation must be performed.")
+		Macro.SetField("CX.CLDOCVALID.USERCERTIFY", "")
+
+	ElseIf Macro.GetField("CX.CLDOCVALID.REALTIMERESULT") <> "PASS" Then
+		Macro.Alert("User Certification requires that the validation must first PASS or be updated.")
+		Macro.SetField("CX.CLDOCVALID.USERCERTIFY", "")
+
+	ElseIf (product.Contains("INVADV") Or (product.Contains("SR") And Macro.GetField("3659") = "Non-Credit QualIfying") Or product.Contains("IRRRL") Or product = "U30FP") = FALSE _
+		And Macro.GetField("CX.CLDOCVALID.ADDTLDEBT") = "" Then
+		Macro.Alert("Please answer the question: Has the Signed Undisclosed Debt Acknowledgment been completed with additional debt?")
+		Macro.SetField("CX.CLDOCVALID.USERCERTIFY", "")
+
+	ElseIf (product.Contains("INVADV") Or (product.Contains("SR") And Macro.GetField("3659") = "Non-Credit QualIfying") Or product.Contains("IRRRL") Or product = "U30FP") = FALSE _
+        And Macro.GetField("CX.CLDOCVALID.ADDTLDEBT") = "Y" And Macro.GetField("CX.AUS.UNDISCLOSEDDEBT") <> "Y" Then
+		    Macro.Alert("Undisclosed Debt requires Underwriter review and approval to proceed")
+		    Macro.SetField("CX.CLDOCVALID.USERCERTIFY", "")
+
+    ElseIf (product.StartsWith("N") And occupancy = "Investor" And (penalty = "1 Year" Or penalty = "2 Years" Or penalty = "3 Years")) Or product.Contains("INVADV") Then
+
+        If Macro.GetField("CX.BIZPURPOCCAFFIDAVITSIGNED") = "" Then
+            Macro.Alert("Business Purpose Affidavit question must be answered.")
+            Macro.SetField("CX.CLDOCVALID.USERCERTIFY", "")
+        ElseIf Macro.GetField("CX.BIZPURPOCCAFFIDAVITSIGNED") = "No" Then
+            Macro.Alert("Escalate to Manager - Business Purpose Occupancy Affidavit was not signed and notarized at consummation.")
+            BIZPURPAFFIDAVITPanel2.Visible = TRUE
+            Macro.SetField("CX.CLDOCVALID.USERCERTIFY", "")
+        End If
+            
+    Else 
+        Macro.SetField("CX.CLDOCVALID.USERCERTIFYBY", username)
+        Macro.SetField("CX.CLDOCVALID.USERCERTIFYDT", Now)
+    End If
+
+Else
+
+    Macro.SetField("CX.CLDOCVALID.USERCERTIFY", "")
+
+End If

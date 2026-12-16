@@ -1,0 +1,94 @@
+IgnoreValidationErrors
+
+Dim discloseDt As DateTime = [@3152]
+Dim purpose = [19]
+Dim channel = [2626]
+Dim snap1 = IIf([CX.SERVPROSNAP.1] = "","error",[CX.SERVPROSNAP.1].ToLower)
+Dim snap2 = IIf([CX.SERVPROSNAP.2] = "","error",[CX.SERVPROSNAP.2].ToLower)
+Dim snap3 = IIf([CX.SERVPROSNAP.3] = "","error",[CX.SERVPROSNAP.3].ToLower)
+Dim snap4 = IIf([CX.SERVPROSNAP.4] = "","error",[CX.SERVPROSNAP.4].ToLower)
+Dim snap5 = IIf([CX.SERVPROSNAP.5] = "","error",[CX.SERVPROSNAP.5].ToLower)
+Dim snap6 = IIf([CX.SERVPROSNAP.6] = "","error",[CX.SERVPROSNAP.6].ToLower)
+Dim snap7 = IIf([CX.SERVPROSNAP.7] = "","error",[CX.SERVPROSNAP.7].ToLower)
+Dim snap8 = IIf([CX.SERVPROSNAP.8] = "","error",[CX.SERVPROSNAP.8].ToLower)
+Dim providers1 As String() = New String() {"*pcn*", "*chronos*", "*first american*", "*title365*", "*westcor*", "*vantage*", "*pc law*", "*smolar*", "*stewart*", "*ultra*", "*amerititle*", "*timio*", "*kevin schmitt*", _
+"*meridian*", "*old republic*", "*solidifi*", "*title clearing and escrow*", snap1, snap2, snap3, snap4, snap5, snap6}
+Dim providers2 As String() = New String() {"*pcn*", snap1, snap2, snap3, snap4, snap5, snap6}
+Dim providers3 As String() = New String() {"*westcor*", "*pc law*", "*stewart*", "*timio*", "*kevin schmitt*", "*snapdocs*", "*cusa*", "*closing usa*", "*closingusa*", snap1, snap2, snap3, snap4, snap5, snap6}
+Dim providers4 As String() = New String() {"*westcor*", "*pc law*", "stewart", "*timio*", "*kevin schmitt*", "*snapdocs*", "*cusa*", "*closing usa*", "*closingusa*", "*smolar*", "*holler*", "*mcdonnel*", "*bc law*", _
+"*law offices of william e. fair llc*", "*realeo*", snap1, snap2, snap3, snap4, snap5, snap6, snap7, snap8}
+
+'Dim isMatch1 As Boolean = providers1.Any(Function(p) item Like p)
+
+Dim items() As String = New String() { _
+[NEWHUD.X1070].ToLower, _ 
+[NEWHUD.X1071].ToLower, _
+[NEWHUD.X1072].ToLower, _
+[NEWHUD.X1073].ToLower, _
+[NEWHUD.X1074].ToLower, _
+[NEWHUD.X1075].ToLower, _
+[NEWHUD.X203].ToLower, _
+[NEWHUD2.X13].ToLower, _
+[NEWHUD2.X16].ToLower, _
+[NEWHUD2.X55].ToLower, _
+[NEWHUD2.X56].ToLower, _
+[NEWHUD2.X57].ToLower, _
+[NEWHUD2.X58].ToLower, _
+[NEWHUD2.X59].ToLower, _
+[NEWHUD.X204].ToLower, _
+[NEWHUD.X205].ToLower, _
+[NEWHUD.X206].ToLower, _
+[NEWHUD.X207].ToLower, _
+[NEWHUD.X1076].ToLower, _
+[NEWHUD.X1077].ToLower, _
+[NEWHUD.X1078].ToLower, _ 
+[NEWHUD.X1079].ToLower, _
+[NEWHUD.X1080].ToLower, _
+[NEWHUD.X1081].ToLower, _
+[NEWHUD.X1603].ToLower, _
+[NEWHUD.X1611].ToLower  
+}
+
+Dim count As Integer = 0
+Dim titleCo = [NEWHUD.X202].ToLower
+
+For Each item As String In items
+    count = count+1
+    Dim spNumber = ""
+    Dim isMatch1 As Boolean = Array.Exists(providers1, Function(p) item Like p)
+    Dim isMatch2 As Boolean = Array.Exists(providers2, Function(p) item Like p)
+    Dim isMatch3 As Boolean = Array.Exists(providers3, Function(p) item Like p)
+    Dim isMatch4 As Boolean = Array.Exists(providers4, Function(p) item Like p)
+    Dim isTitleMatch As Boolean = Array.Exists(providers4, Function(p) titleCo Like p)
+
+    If item = "" Then
+        spNumber = ""
+    Else If item.ToLower.Contains("vylla") Then
+        spNumber = "Affiliate"
+    Else If discloseDt <> DateTime.MinValue And discloseDt <= "#06/18/2024#" Then
+        If channel.Contains("Retail") And purpose.Contains("Refinance") And isMatch1 Then
+           spNumber = "CMS Service Provider"
+        Else If isMatch2 Then
+            spNumber = "CMS Service Provider"
+        Else
+            spNumber = "Borr Select - Non Service Provider"
+        End If
+    Else If discloseDt <> DateTime.MinValue And discloseDt > "#06/18/2024#" And discloseDt <= "#03/25/2026#" Then
+        If isMatch3 Then
+            spNumber = "CMS Service Provider"
+        Else
+            spNumber = "Borr Select - Non Service Provider"
+        End If
+    Else If discloseDt = DateTime.MinValue Or discloseDt > "#03/25/2026#" Then
+        If (Not item.ToLower.Contains("vylla") And [NEWHUD.X202].ToLower.Contains("vylla") Or item.ToLower.Contains("vylla")) Then
+            spNumber = "Affiliate"
+        Else If (Not isMatch4 And isTitleMatch) Or isMatch4 Then
+            spNumber = "CMS Service Provider"
+        Else
+            spNumber = "Borr Select - Non Service Provider"
+        End If
+    End If
+    
+    Fields("CX.SERVICEPROVIDER" & count) = spNumber
+    
+Next 

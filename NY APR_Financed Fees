@@ -1,0 +1,637 @@
+IgnoreValidationErrors
+
+If ([1811] = "PrimaryResidence" And [19].ToLower.Contains("refinance") And [CX.LIMIT.CONFORMING.FLAG]="Conforming") Or ([1172]="FarmersHomeAdministration" And [19]="Purchase") Then
+    
+    '1100s Non-APR Affiliate Fees / APR Fees
+    '1101a
+    If [#NEWHUD.X952] > 0 And (([NEWHUD.X958] <> "Y" And [NEWHUD.X959] = "Affiliate") Or [NEWHUD.X958] = "Y") Then
+        [NEWHUD2.X2847] = [#NEWHUD2.X2849]
+    End If
+    
+    '1101b
+    If [#NEWHUD.X961] > 0 And (([NEWHUD.X967] <> "Y" And [NEWHUD.X968] = "Affiliate") Or [NEWHUD.X967] = "Y") Then
+        [NEWHUD2.X2880] = [#NEWHUD2.X2882]
+    End If
+    
+    '1101c
+    If [#NEWHUD.X970] > 0 And (([NEWHUD.X976] <> "Y" And [NEWHUD.X977] = "Affiliate") Or [NEWHUD.X976] = "Y") Then
+        [NEWHUD2.X2913] = [#NEWHUD2.X2915]
+    End If
+    
+    '1101d
+    If [#NEWHUD.X979] > 0 And (([NEWHUD.X985] <> "Y" And [NEWHUD.X986] = "Affiliate") Or [NEWHUD.X985] = "Y") Then
+        [NEWHUD2.X2946] = [#NEWHUD2.X2948]
+    End If
+    
+    '1101e
+    If [#NEWHUD.X988] > 0 And (([NEWHUD.X994] <> "Y" And [NEWHUD.X995] = "Affiliate") Or [NEWHUD.X994] = "Y") Then
+        [NEWHUD2.X2979] = [#NEWHUD2.X2981]
+    End If
+    
+    '1101f
+    If [#NEWHUD.X997] > 0 And (([NEWHUD.X1003] <> "Y" And [NEWHUD.X1004] = "Affiliate") Or [NEWHUD.X1003] = "Y") Then
+        [NEWHUD2.X3012] = [#NEWHUD2.X3014]
+    End If
+    
+    '1102a
+    If [#NEWHUD2.X11] > 0 And (([NEWHUD2.X73] <> "Y" And [NEWHUD2.X3043] = "Affiliate") Or [NEWHUD2.X73] = "Y") Then
+        [NEWHUD2.X3045] = [#NEWHUD2.X3047]
+    End If
+    
+    '1102b
+    If [#NEWHUD2.X14] > 0 And (([NEWHUD2.X76] <> "Y" And [NEWHUD2.X3076] = "Affiliate") Or [NEWHUD2.X76] = "Y") Then
+        [NEWHUD2.X3078] = [#NEWHUD2.X3080]
+    End If
+    
+    '1102c
+    If [#NEWHUD.X808] > 0 And (([NEWHUD2.X79] <> "Y" And [NEWHUD2.X3109] = "Affiliate") Or [NEWHUD2.X79] = "Y") Then
+        [NEWHUD2.X3111] = [#NEWHUD2.X3113]
+    End If
+    
+    '1102d
+    If [#NEWHUD.X810] > 0 And (([NEWHUD2.X82] <> "Y" And [NEWHUD2.X3142] = "Affiliate") Or [NEWHUD2.X82] = "Y") Then
+        [NEWHUD2.X3144] = [#NEWHUD2.X3146]
+    End If
+    
+    '1102e
+    If [#NEWHUD.X812] > 0 And (([NEWHUD2.X85] <> "Y" And [NEWHUD2.X3175] = "Affiliate") Or [NEWHUD2.X85] = "Y") Then
+        [NEWHUD2.X3177] = [#NEWHUD2.X3179]
+    End If
+    
+    '1102f
+    If [#NEWHUD.X814] > 0 And (([NEWHUD2.X88] <> "Y" And [NEWHUD2.X3208] = "Affiliate") Or [NEWHUD2.X88] = "Y") Then
+        [NEWHUD2.X3210] = [#NEWHUD2.X3212]
+    End If
+    
+    '1102g
+    If [#NEWHUD.X816] > 0 And (([NEWHUD2.X91] <> "Y" And [NEWHUD2.X3241] = "Affiliate") Or [NEWHUD2.X91] = "Y") Then
+        [NEWHUD2.X3243] = [#NEWHUD2.X3245]
+    End If
+    
+    '1102h
+    If [#NEWHUD.X818] > 0 And (([NEWHUD2.X94] <> "Y" And [NEWHUD2.X3274] = "Affiliate") Or [NEWHUD2.X94] = "Y") Then
+        [NEWHUD2.X3276] = [#NEWHUD2.X3278]
+    End If
+    
+    '1103
+    If [#NEWHUD.X572] > 0 And (([NEWHUD.X235] <> "Y" And [NEWHUD.X804] = "Affiliate") Or [NEWHUD.X235] = "Y") Then
+        [NEWHUD2.X3309] = [#NEWHUD2.X3311]
+    End If
+    
+    '1104
+    If [#NEWHUD.X639] > 0 And (([NEWHUD.X236] <> "Y" And [NEWHUD.X805] = "Affiliate") Or [NEWHUD.X236] = "Y") Then
+        [NEWHUD2.X3342] = [#NEWHUD2.X3344]
+    End If
+    
+    '1109
+    If [#NEWHUD.X215] > 0 And (([NEWHUD.X241] <> "Y" And [NEWHUD.X244] = "Affiliate") Or [NEWHUD.X241] = "Y") Then
+        [NEWHUD2.X3375] = [#NEWHUD2.X3377]
+    End If
+    
+    '1110
+    If [#NEWHUD.X216] > 0 And (([NEWHUD.X242] <> "Y" And [NEWHUD.X245] = "Affiliate") Or [NEWHUD.X242] = "Y") Then
+        [NEWHUD2.X3408] = [#NEWHUD2.X3410]
+    End If
+    
+    '1111
+    If [#1763] > 0 And (([SYS.X217] <> "Y" And [SYS.X348] = "Affiliate") Or [SYS.X217] = "Y") Then
+        [NEWHUD2.X3441] = [#NEWHUD2.X3443]
+    End If
+    
+    '1112
+    If [#1768] > 0 And (([SYS.X219] <> "Y" And [SYS.X350] = "Affiliate") Or [SYS.X219] = "Y") Then
+        [NEWHUD2.X3474] = [#NEWHUD2.X3476]
+    End If
+    
+    '1113
+    If [#1773] > 0 And (([SYS.X221] <> "Y" And [SYS.X352] = "Affiliate") Or [SYS.X221] = "Y") Then
+        [NEWHUD2.X3507] = [#NEWHUD2.X3509]
+    End If
+    
+    '1114
+    If [#1778] > 0 And (([SYS.X223] <> "Y" And [SYS.X354] = "Affiliate") Or [SYS.X223] = "Y") Then
+        [NEWHUD2.X3540] = [#NEWHUD2.X3542]
+    End If
+    
+    '1115
+    If [#NEWHUD.X1604] > 0 And (([NEWHUD.X1608] <> "Y" And [NEWHUD.X1609] = "Affiliate") Or [NEWHUD.X1608] = "Y") Then
+        [NEWHUD2.X3573] = [#NEWHUD2.X3575]
+    End If
+    
+    '1116
+    If [#NEWHUD.X1612] > 0 And (([NEWHUD.X1616] <> "Y" And [NEWHUD.X1617] = "Affiliate") Or [NEWHUD.X1616] = "Y") Then
+        [NEWHUD2.X3606] = [#NEWHUD2.X3608]
+    End If
+    
+    'All APR Fees except Per-Diem Interest [334]
+    '801a
+    If [#454] > 0 And [SYS.X17] = "Y" Then
+        [NEWHUD2.X306] = [#NEWHUD2.X308]
+    End If
+    
+    '801b
+    If [#L228] > 0 And [SYS.X116] = "Y" Then
+        [NEWHUD2.X339] = [#NEWHUD2.X341]
+    End If
+    
+    '801c
+    If [#1621] > 0 And [SYS.X201] = "Y" Then
+        [NEWHUD2.X372] = [#NEWHUD2.X374]
+    End If
+    
+    '801d
+    If [#367] > 0 And [SYS.X23] = "Y" Then
+        [NEWHUD2.X405] = [#NEWHUD2.X407]
+    End If
+    
+    '801e
+    If [#439] > 0 And [SYS.X28] = "Y" Then
+        [NEWHUD2.X438] = [#NEWHUD2.X440]
+    End If
+    
+    '801g
+    If [#155] > 0 And [SYS.X37] = "Y" Then
+        [NEWHUD2.X504] = [#NEWHUD2.X506]
+    End If
+    
+    '801h
+    If [#1625] > 0 And [SYS.X215] = "Y" Then
+        [NEWHUD2.X537] = [#NEWHUD2.X539]
+    End If
+    
+    '801i
+    If [#1839] > 0 And [SYS.X294] = "Y" Then
+        [NEWHUD2.X570] = [#NEWHUD2.X572]
+    End If
+    
+    '801j
+    If [#1842] > 0 And [SYS.X299] = "Y" Then
+        [NEWHUD2.X603] = [#NEWHUD2.X605]
+    End If
+    
+    '801k
+    If [#NEWHUD.X733] > 0 And [NEWHUD.X689] = "Y" Then
+        [NEWHUD2.X636] = [#NEWHUD2.X638]
+    End If
+    
+    '801l
+    If [#NEWHUD.X1237] > 0 And [NEWHUD.X1241] = "Y" Then
+        [NEWHUD2.X669] = [#NEWHUD2.X671]
+    End If
+    
+    '801m
+    If [#NEWHUD.X1245] > 0 And [NEWHUD.X1249] = "Y" Then
+        [NEWHUD2.X702] = [#NEWHUD2.X704]
+    End If
+    
+    '801n
+    If [#NEWHUD.X1253] > 0 And [NEWHUD.X1257] = "Y" Then
+        [NEWHUD2.X735] = [#NEWHUD2.X737]
+    End If
+    
+    '801o
+    If [#NEWHUD.X1261] > 0 And [NEWHUD.X1265] = "Y" Then
+        [NEWHUD2.X768] = [#NEWHUD2.X770]
+    End If
+    
+    '801p
+    If [#NEWHUD.X1269] > 0 And [NEWHUD.X1273] = "Y" Then
+        [NEWHUD2.X801] = [#NEWHUD2.X803]
+    End If
+    
+    '801q
+    If [#NEWHUD.X1277] > 0 And [NEWHUD.X1281] = "Y" Then
+        [NEWHUD2.X834] = [#NEWHUD2.X836]
+    End If
+    
+    '801r
+    If [#NEWHUD.X1285] > 0 And [NEWHUD.X1289] = "Y" Then
+        [NEWHUD2.X867] = [#NEWHUD2.X869]
+    End If
+    
+    '802e
+    If [#NEWHUD.X1151] > 0 And [NEWHUD.X1177] = "Y" Then
+        [NEWHUD2.X933] = [#NEWHUD2.X935]
+    End If
+    
+    '802f
+    If [#NEWHUD.X1155] > 0 And [NEWHUD.X1181] = "Y" Then
+        [NEWHUD2.X966] = [#NEWHUD2.X968]
+    End If
+    
+    '802g
+    If [#NEWHUD.X1159] > 0 And [NEWHUD.X1185] = "Y" Then
+        [NEWHUD2.X999] = [#NEWHUD2.X1001]
+    End If
+    
+    '802h
+    If [#NEWHUD.X1163] > 0 And [NEWHUD.X1189] = "Y" Then
+        [NEWHUD2.X1032] = [#NEWHUD2.X1034]
+    End If
+    
+    '803
+    If [#NEWHUD2.X9] > 0 And [NEWHUD2.X70] = "Y" Then
+        [NEWHUD2.X1065] = [#NEWHUD2.X1067]
+    End If
+    
+    '804
+    If [#641] > 0 And [SYS.X19] = "Y" Then
+        [NEWHUD2.X1098] = [#NEWHUD2.X1100]
+    End If
+    
+    '805
+    If [#640] > 0 And [SYS.X20] = "Y" Then
+        [NEWHUD2.X1131] = [#NEWHUD2.X1133]
+    End If
+    
+    '806
+    If [#336] > 0 And [SYS.X22] = "Y" Then
+        [NEWHUD2.X1164] = [#NEWHUD2.X1166]
+    End If
+    
+    '807
+    If [#NEWHUD.X400] > 0 And [NEWHUD.X178] = "Y" Then
+        [NEWHUD2.X1197] = [#NEWHUD2.X1199]
+    End If
+    
+    '808
+    If [#NEWHUD.X136] > 0 And [NEWHUD.X179] = "Y" Then
+        [NEWHUD2.X1230] = [#NEWHUD2.X1232]
+    End If
+    
+    '809
+    If [#NEWHUD.X137] > 0 And [NEWHUD.X180] = "Y" Then
+        [NEWHUD2.X1263] = [#NEWHUD2.X1265]
+    End If
+    
+    '810
+    If [#NEWHUD.X138] > 0 And [NEWHUD.X181] = "Y" Then
+        [NEWHUD2.X1296] = [#NEWHUD2.X1298]
+    End If
+    
+    '811
+    If [#NEWHUD.X139] > 0 And [NEWHUD.X182] = "Y" Then
+        [NEWHUD2.X1329] = [#NEWHUD2.X1331]
+    End If
+    
+    '812
+    If [#NEWHUD.X140] > 0 And [NEWHUD.X183] = "Y" Then
+        [NEWHUD2.X1362] = [#NEWHUD2.X1364]
+    End If
+    
+    '813
+    If [#370] > 0 And [SYS.X30] = "Y" Then
+        [NEWHUD2.X1395] = [#NEWHUD2.X1397]
+    End If
+    
+    '814
+    If [#372] > 0 And [SYS.X31] = "Y" Then
+        [NEWHUD2.X1428] = [#NEWHUD2.X1430]
+    End If
+    
+    '815
+    If [#349] > 0 And [SYS.X32] = "Y" Then
+        [NEWHUD2.X1461] = [#NEWHUD2.X1463]
+    End If
+    
+    '816
+    If [#932] > 0 And [SYS.X33] = "Y" Then
+        [NEWHUD2.X1494] = [#NEWHUD2.X1496]
+    End If
+    
+    '817
+    If [#1009] > 0 And [SYS.X34] = "Y" Then
+        [NEWHUD2.X1527] = [#NEWHUD2.X1529]
+    End If
+    
+    '818
+    If [#NEWHUD.X1293] > 0 And [NEWHUD.X1297] = "Y" Then
+        [NEWHUD2.X1560] = [#NEWHUD2.X1562]
+    End If
+    
+    '819
+    If [#NEWHUD.X1301] > 0 And [NEWHUD.X1305] = "Y" Then
+        [NEWHUD2.X1593] = [#NEWHUD2.X1595]
+    End If
+    
+    '820
+    If [#NEWHUD.X1309] > 0 And [NEWHUD.X1313] = "Y" Then
+        [NEWHUD2.X1626] = [#NEWHUD2.X1628]
+    End If
+    
+    '821
+    If [#NEWHUD.X1317] > 0 And [NEWHUD.X1321] = "Y" Then
+        [NEWHUD2.X1659] = [#NEWHUD2.X1661]
+    End If
+    
+    '822
+    If [#NEWHUD.X1325] > 0 And [NEWHUD.X1329] = "Y" Then
+        [NEWHUD2.X1692] = [#NEWHUD2.X1694]
+    End If
+    
+    '823
+    If [#NEWHUD.X1333] > 0 And [NEWHUD.X1337] = "Y" Then
+        [NEWHUD2.X1725] = [#NEWHUD2.X1727]
+    End If
+    
+    '824
+    If [#NEWHUD.X1341] > 0 And [NEWHUD.X1345] = "Y" Then
+        [NEWHUD2.X1758] = [#NEWHUD2.X1760]
+    End If
+    
+    '825
+    If [#NEWHUD.X1349] > 0 And [NEWHUD.X1353] = "Y" Then
+        [NEWHUD2.X1791] = [#NEWHUD2.X1793]
+    End If
+    
+    '826
+    If [#NEWHUD.X1357] > 0 And [NEWHUD.X1361] = "Y" Then
+        [NEWHUD2.X1824] = [#NEWHUD2.X1826]
+    End If
+    
+    '827
+    If [#NEWHUD.X1365] > 0 And [NEWHUD.X1369] = "Y" Then
+        [NEWHUD2.X1857] = [#NEWHUD2.X1859]
+    End If
+    
+    '828
+    If [#NEWHUD.X1373] > 0 And [NEWHUD.X1377] = "Y" Then
+        [NEWHUD2.X1890] = [#NEWHUD2.X1892]
+    End If
+    
+    '829
+    If [#NEWHUD.X1381] > 0 And [NEWHUD.X1385] = "Y" Then
+        [NEWHUD2.X1923] = [#NEWHUD2.X1925]
+    End If
+    
+    '830
+    If [#NEWHUD.X1389] > 0 And [NEWHUD.X1393] = "Y" Then
+        [NEWHUD2.X1956] = [#NEWHUD2.X1958]
+    End If
+    
+    '831
+    If [#NEWHUD.X1397] > 0 And [NEWHUD.X1401] = "Y" Then
+        [NEWHUD2.X1989] = [#NEWHUD2.X1991]
+    End If
+    
+    '832
+    If [#NEWHUD.X1405] > 0 And [NEWHUD.X1409] = "Y" Then
+        [NEWHUD2.X2022] = [#NEWHUD2.X2024]
+    End If
+    
+    '833
+    If [#NEWHUD.X1413] > 0 And [NEWHUD.X1417] = "Y" Then
+        [NEWHUD2.X2055] = [#NEWHUD2.X2057]
+    End If
+    
+    '834
+    If [#554] > 0 And [SYS.X35] = "Y" Then
+        [NEWHUD2.X2088] = [#NEWHUD2.X2090]
+    End If
+    
+    '835
+    If [#NEWHUD.X657] > 0 And [NEWHUD.X659] = "Y" Then
+        [NEWHUD2.X2121] = [#NEWHUD2.X2123]
+    End If
+    
+    '902
+    If [#337] > 0 And [SYS.X38] = "Y" Then
+        [NEWHUD2.X2187] = [#NEWHUD2.X2189]
+    End If
+    
+    '903
+    If [#642] > 0 And [SYS.X39] = "Y" Then
+        [NEWHUD2.X2220] = [#NEWHUD2.X2222]
+    End If
+    
+    '904
+    If [#NEWHUD.X591] > 0 And [NEWHUD.X629] = "Y" Then
+        [NEWHUD2.X2253] = [#NEWHUD2.X2255]
+    End If
+    
+    '905
+    If [#1050] > 0 And [SYS.X29] = "Y" Then
+        [NEWHUD2.X2286] = [#NEWHUD2.X2288]
+    End If
+    
+    '906
+    If [#643] > 0 And [SYS.X40] = "Y" Then
+        [NEWHUD2.X2319] = [#NEWHUD2.X2321]
+    End If
+    
+    '907
+    If [#L260] > 0 And [SYS.X118] = "Y" Then
+        [NEWHUD2.X2352] = [#NEWHUD2.X2354]
+    End If
+    
+    '908
+    If [#1667] > 0 And [SYS.X205] = "Y" Then
+        [NEWHUD2.X2385] = [#NEWHUD2.X2387]
+    End If
+    
+    '909
+    If [#NEWHUD.X592] > 0 And [NEWHUD.X623] = "Y" Then
+        [NEWHUD2.X2418] = [#NEWHUD2.X2420]
+    End If
+    
+    '910
+    If [#NEWHUD.X593] > 0 And [NEWHUD.X624] = "Y" Then
+        [NEWHUD2.X2451] = [#NEWHUD2.X2453]
+    End If
+    
+    '911
+    If [#NEWHUD.X1588] > 0 And [NEWHUD.X1592] = "Y" Then
+        [NEWHUD2.X2484] = [#NEWHUD2.X2486]
+    End If
+    
+    '912
+    If [#NEWHUD.X1596] > 0 And [NEWHUD.X1600] = "Y" Then
+        [NEWHUD2.X2517] = [#NEWHUD2.X2519]
+    End If
+    
+    '1002
+    If [#656] > 0 And [SYS.X42] = "Y" Then
+        [NEWHUD2.X2550] = [#NEWHUD2.X2552]
+    End If
+    
+    '1003
+    If [#338] > 0 And [SYS.X43] = "Y" Then
+        [NEWHUD2.X2583] = [#NEWHUD2.X2585]
+    End If
+    
+    '1004
+    If [#655] > 0 And [SYS.X44] = "Y" Then
+        [NEWHUD2.X2616] = [#NEWHUD2.X2618]
+    End If
+    
+    '1005
+    If [#L269] > 0 And [SYS.X119] = "Y" Then
+        [NEWHUD2.X2649] = [#NEWHUD2.X2651]
+    End If
+    
+    '1006
+    If [#657] > 0 And [SYS.X45] = "Y" Then
+        [NEWHUD2.X2682] = [#NEWHUD2.X2684]
+    End If
+    
+    '1007
+    If [#1631] > 0 And [SYS.X207] = "Y" Then
+        [NEWHUD2.X2715] = [#NEWHUD2.X2717]
+    End If
+    
+    '1008
+    If [#658] > 0 And [SYS.X46] = "Y" Then
+        [NEWHUD2.X2748] = [#NEWHUD2.X2750]
+    End If
+    
+    '1009
+    If [#659] > 0 And [SYS.X47] = "Y" Then
+        [NEWHUD2.X2781] = [#NEWHUD2.X2783]
+    End If
+    
+    '1010
+    If [#NEWHUD.X1708] > 0 And [NEWHUD.X1711] = "Y" Then
+        [NEWHUD2.X2814] = [#NEWHUD2.X2816]
+    End If
+    
+    '1202
+    If [#390] > 0 And [SYS.X53] = "Y" Then
+        [NEWHUD2.X3639] = [#NEWHUD2.X3641]
+    End If
+    
+    '1203
+    If [#NEWHUD.X731] > 0 And [NEWHUD.X249] = "Y" Then
+        [NEWHUD2.X3672] = [#NEWHUD2.X3674]
+    End If
+    
+    '1204
+    If [#647] > 0 And [SYS.X54] = "Y" Then
+        [NEWHUD2.X3705] = [#NEWHUD2.X3707]
+    End If
+    
+    '1205
+    If [#648] > 0 And [SYS.X55] = "Y" Then
+        [NEWHUD2.X3738] = [#NEWHUD2.X3740]
+    End If
+    
+    '1206
+    If [#374] > 0 And [SYS.X56] = "Y" Then
+        [NEWHUD2.X3771] = [#NEWHUD2.X3773]
+    End If
+    
+    '1207
+    If [#1641] > 0 And [SYS.X211] = "Y" Then
+        [NEWHUD2.X3804] = [#NEWHUD2.X3806]
+    End If
+    
+    '1208
+    If [#1644] > 0 And [SYS.X213] = "Y" Then
+        [NEWHUD2.X3837] = [#NEWHUD2.X3839]
+    End If
+    
+    '1209
+    If [#NEWHUD.X1620] > 0 And [NEWHUD.X1624] = "Y" Then
+        [NEWHUD2.X3870] = [#NEWHUD2.X3872]
+    End If
+    
+    '1210
+    If [#NEWHUD.X1627] > 0 And [NEWHUD.X1631] = "Y" Then
+        [NEWHUD2.X3903] = [#NEWHUD2.X3905]
+    End If
+    
+    '1302
+    If [#NEWHUD.X254] > 0 And [NEWHUD.X270] = "Y" Then
+        [NEWHUD2.X3936] = [#NEWHUD2.X3938]
+    End If
+    
+    '1303
+    If [#644] > 0 And [SYS.X61] = "Y" Then
+        [NEWHUD2.X3969] = [#NEWHUD2.X3971]
+    End If
+    
+    '1304
+    If [#645] > 0 And [SYS.X62] = "Y" Then
+        [NEWHUD2.X4002] = [#NEWHUD2.X4004]
+    End If
+    
+    '1305
+    If [#41] > 0 And [SYS.X63] = "Y" Then
+        [NEWHUD2.X4035] = [#NEWHUD2.X4037]
+    End If
+    
+    '1306
+    If [#44] > 0 And [SYS.X64] = "Y" Then
+        [NEWHUD2.X4068] = [#NEWHUD2.X4070]
+    End If
+    
+    '1307
+    If [#1783] > 0 And [SYS.X225] = "Y" Then
+        [NEWHUD2.X4101] = [#NEWHUD2.X4103]
+    End If
+    
+    '1308
+    If [#1788] > 0 And [SYS.X227] = "Y" Then
+        [NEWHUD2.X4134] = [#NEWHUD2.X4136]
+    End If
+    
+    '1309
+    If [#1793] > 0 And [SYS.X229] = "Y" Then
+        [NEWHUD2.X4167] = [#NEWHUD2.X4169]
+    End If
+    
+    '1310
+    If [#NEWHUD.X255] > 0 And [NEWHUD.X271] = "Y" Then
+        [NEWHUD2.X4200] = [#NEWHUD2.X4202]
+    End If
+    
+    '1311
+    If [#NEWHUD.X256] > 0 And [NEWHUD.X272] = "Y" Then
+        [NEWHUD2.X4233] = [#NEWHUD2.X4235]
+    End If
+    
+    '1312
+    If [#NEWHUD.X1634] > 0 And [NEWHUD.X1638] = "Y" Then
+        [NEWHUD2.X4266] = [#NEWHUD2.X4268]
+    End If
+    
+    '1313
+    If [#NEWHUD.X1642] > 0 And [NEWHUD.X1646] = "Y" Then
+        [NEWHUD2.X4299] = [#NEWHUD2.X4301]
+    End If
+    
+    '1314
+    If [#NEWHUD.X1650] > 0 And [NEWHUD.X1654] = "Y" Then
+        [NEWHUD2.X4332] = [#NEWHUD2.X4334]
+    End If
+    
+    '1315
+    If [#NEWHUD.X1658] > 0 And [NEWHUD.X1662] = "Y" Then
+        [NEWHUD2.X4365] = [#NEWHUD2.X4367]
+    End If
+    
+    '1316
+    If [#NEWHUD2.X4612] > 0 And [NEWHUD2.X4615] = "Y" Then
+        [NEWHUD2.X4451] = [#NEWHUD2.X4453]
+    End If
+    
+    '1317
+    If [#NEWHUD2.X4619] > 0 And [NEWHUD2.X4622] = "Y" Then
+        [NEWHUD2.X4484] = [#NEWHUD2.X4486]
+    End If
+    
+    '1318
+    If [#NEWHUD2.X4626] > 0 And [NEWHUD2.X4629] = "Y" Then
+        [NEWHUD2.X4517] = [#NEWHUD2.X4519]
+    End If
+    
+    '1319
+    If [#NEWHUD2.X4633] > 0 And [NEWHUD2.X4636] = "Y" Then
+        [NEWHUD2.X4550] = [#NEWHUD2.X4552]
+    End If
+    
+    '1320
+    If [#NEWHUD2.X4640] > 0 And [NEWHUD2.X4643] = "Y" Then
+        [NEWHUD2.X4583] = [#NEWHUD2.X4585]
+    End If
+    
+End If

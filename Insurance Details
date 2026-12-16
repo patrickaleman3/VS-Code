@@ -1,0 +1,53 @@
+IIf
+(
+  [1172] = "FHA" Or
+  [1172] = "VA" Or
+  [1172] = "FarmersHomeAdministration" Or
+  [1401].ToUpper.StartsWith("N")
+  ,
+  IIf
+  (
+    [#CX.REPLACE.COST.EST]<>0 And [#CX.APPR.REPLACE.COST]<>0
+    ,
+    MIN
+    (
+      [#CX.REPLACE.COST.EST],
+      [#CX.APPR.REPLACE.COST],
+      [#2]
+    )
+    ,
+    IIf
+    (
+      [#CX.REPLACE.COST.EST]=0 And [#CX.APPR.REPLACE.COST]=0
+      ,
+      [#2]
+      ,
+      MIN
+      (
+        MAX
+        (
+        [#CX.REPLACE.COST.EST],
+        [#CX.APPR.REPLACE.COST]
+        )
+        ,
+        [#2]
+      )
+    )
+  )
+  ,
+  IIf
+  (
+    [#CX.REPLACE.COST.EST]<>0 And [#CX.APPR.REPLACE.COST]<>0,
+    MIN
+    (
+      [#CX.REPLACE.COST.EST],
+      [#CX.APPR.REPLACE.COST]
+    )
+    ,
+    MAX
+    (
+      [#CX.APPR.REPLACE.COST],
+      [#CX.APPR.REPLACE.COST]
+    )
+  )
+)

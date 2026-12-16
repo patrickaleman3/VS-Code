@@ -1,0 +1,384 @@
+'IgnoreValidationErrors
+'QC Auto Review
+Dim Msg As String = ""
+Dim FMsg As String = ""
+Dim AMsg As String = ""
+Dim WMsg As String = ""
+Dim Fail As Integer
+Dim Alert As Integer
+Dim Warning As Integer
+
+'Emp Info Borr1,App1
+If ([#910#1] > 0 Or [mornet.x67].contains("Stream")) Then
+  'Non-emp 
+  If ([FE0102#1].toLower.contains("disab") Or [FE0102#1].toLower.contains("retire") Or [FE0102#1].toLower.contains("unemploy") Or [FE0102#1].toLower.contains("homemaker") Or [FE0102#1].toLower.contains("home maker") Or [FE0102#1].toLower.contains("student")) Then
+    If [#BE0113#1]+([#BE0133#1]/12)+[#BE0213#1]+([#BE0233#1]/12)+[#BE0313#1]+([#BE0333#1]/12)+[#BE0413#1]+([#BE0433#1]/12) < 2 Then
+  AMsg = AMsg & [CX.BORR1NAME] & " missing two year employment history even if retired, disabled, unemployed, student or a homemaker." & Chr(13)
+    End If
+  'Emp 
+  Else If isempty([FE0102#1]) Or isempty([FE0104#1]) Or isempty([FE0105#1]) Or isempty([FE0106#1]) Or isempty([FE0107#1]) Or isempty([FE0110#1]) Or isempty([FE0117#1]) Then
+  AMsg = AMsg & [CX.BORR1NAME] & " missing employer name, address, position, or business phone number.  If applicant is Disabled, Retired, Unemployed, Student or a HomeMaker, list the Employer name as such to avoid having to input full address, phone, and position information." & Chr(13)
+   If [#BE0113#1]+([#BE0133#1]/12)+[#BE0213#1]+([#BE0233#1]/12)+[#BE0313#1]+([#BE0333#1]/12)+[#BE0413#1]+([#BE0433#1]/12) < 2 Then
+    AMsg = AMsg & [CX.BORR1NAME] & " missing two year employment history." & Chr(13)
+    End If
+  End If
+End If
+'Emp Info CB1,App1
+If ([#911#1] > 0 Or [mornet.x67].contains("Stream")) And Not isempty([CX.BORR2NAME]) Then
+  'Non-emp 
+  If ([FE0202#1].toLower.contains("disab") Or [FE0202#1].toLower.contains("retire") Or [FE0202#1].toLower.contains("unemploy") Or [FE0202#1].toLower.contains("homemaker") Or [FE0202#1].toLower.contains("home maker")  Or [FE0202#1].toLower.contains("student")) Then
+    If [#CE0113#1]+([#CE0133#1]/12)+[#CE0213#1]+([#CE0233#1]/12)+[#CE0313#1]+([#CE0333#1]/12)+[#CE0413#1]+([#CE0433#1]/12) < 2 Then
+  AMsg = AMsg & [CX.BORR2NAME] & " missing two year employment history even if retired, disabled, unemployed, student, or a homemaker." & Chr(13)
+    End If
+  'Emp 
+  Else If isempty([FE0202#1]) Or isempty([FE0204#1]) Or isempty([FE0205#1]) Or isempty([FE0206#1]) Or isempty([FE0207#1]) Or isempty([FE0210#1]) Or isempty([FE0217#1]) Then
+  AMsg = AMsg & [CX.BORR2NAME] & " missing employer name, address, position, or business phone number.   If applicant is Disabled, Retired, Unemployed, Student or a HomeMaker, list the Employer name as such to avoid having to input full address, phone, and position information." & Chr(13)
+    If [#CE0113#1]+([#CE0133#1]/12)+[#CE0213#1]+([#CE0233#1]/12)+[#CE0313#1]+([#CE0333#1]/12)+[#CE0413#1]+([#CE0433#1]/12) < 2 Then
+    AMsg = AMsg & [CX.BORR2NAME] & " missing two year employment history." & Chr(13)
+    End If
+  End If
+End If
+'Emp Info Borr2,App2
+If ([#910#2] > 0 Or [mornet.x67].contains("Stream")) And Not isempty([CX.BORR3NAME]) Then
+  'Non-emp 
+  If ([FE0102#2].toLower.contains("disab") Or [FE0102#2].toLower.contains("retire") Or [FE0102#2].toLower.contains("unemploy") Or [FE0102#2].toLower.contains("homemaker") Or [FE0102#2].toLower.contains("home maker") Or [FE0102#1].toLower.contains("student")) Then
+    If [#BE0113#2]+([#BE0133#2]/12)+[#BE0213#2]+([#BE0233#2]/12)+[#BE0313#2]+([#BE0333#2]/12)+[#BE0413#2]+([#BE0433#2]/12) < 2 Then
+  AMsg = AMsg & [CX.BORR3NAME] & " missing two year employment history even if retired, disabled, unemployed, student, or a homemaker." & Chr(13)
+    End If
+  'Emp 
+  Else If isempty([FE0102#2]) Or isempty([FE0104#2]) Or isempty([FE0105#2]) Or isempty([FE0106#2]) Or isempty([FE0107#2]) Or isempty([FE0110#2]) Or isempty([FE0117#2]) Then
+  AMsg = AMsg & [CX.BORR3NAME] & " missing employer name, address, position, or business phone number.  If applicant is Disabled, Retired, Unemployed, Student, or a HomeMaker, list the Employer name as such to avoid having to input full address, phone, and position information." & Chr(13)
+   If [#BE0113#2]+([#BE0133#2]/12)+[#BE0213#2]+([#BE0233#2]/12)+[#BE0313#2]+([#BE0333#2]/12)+[#BE0413#2]+([#BE0433#2]/12) < 2 Then
+    AMsg = AMsg & [CX.BORR3NAME] & " missing two year employment history." & Chr(13)
+    End If
+  End If
+End If
+'Emp Info CB2,App2
+If ([#911#2] > 0 Or [mornet.x67].contains("Stream")) And Not isempty([CX.BORR4NAME]) Then
+  'Non-emp 
+  If ([FE0202#2].toLower.contains("disab") Or [FE0202#2].toLower.contains("retire") Or [FE0202#2].toLower.contains("unemploy") Or [FE0202#2].toLower.contains("homemaker") Or [FE0202].toLower.contains("home maker") Or [FE0202#2].toLower.contains("student")) Then
+    If [#CE0113#2]+([#CE0133#2]/12)+[#CE0213#2]+([#CE0233#2]/12)+[#CE0313#2]+([#CE0333#2]/12)+[#CE0413#2]+([#CE0433#2]/12) < 2 Then
+  AMsg = AMsg & [CX.BORR4NAME] & " missing two year employment history even if retired, disabled, unemployed, student, or a homemaker." & Chr(13)
+    End If
+  'Emp 
+  Else If isempty([FE0202#2]) Or isempty([FE0204#2]) Or isempty([FE0205#2]) Or isempty([FE0206#2]) Or isempty([FE0207#2]) Or isempty([FE0210#2]) Or isempty([FE0217#2]) Then
+  AMsg = AMsg & [CX.BORR4NAME] & " missing employer name, address, position, or business phone number.   If applicant is Disabled, Retired, Unemployed, Student, or a HomeMaker, list the Employer name as such to avoid having to input full address, phone, and position information." & Chr(13)
+    If [#CE0113#2]+([#CE0133#2]/12)+[#CE0213#2]+([#CE0233#2]/12)+[#CE0313#2]+([#CE0333#2]/12)+[#CE0413#2]+([#CE0433#2]/12) < 2 Then
+    AMsg = AMsg & [CX.BORR4NAME] & " missing two year employment history." & Chr(13)
+    End If
+  End If
+End If
+'Emp Info Borr3,App3
+If ([#910#3] > 0 Or [mornet.x67].contains("Stream")) And Not isempty([CX.BORR5NAME]) Then
+  'Non-emp 
+  If ([FE0102#3].toLower.contains("disab") Or [FE0102#3].toLower.contains("retire") Or [FE0102#3].toLower.contains("unemploy") Or [FE0102#3].toLower.contains("homemaker") Or [FE0102#3].toLower.contains("home maker") Or [FE0102#1].toLower.contains("student")) Then
+    If [#BE0113#3]+([#BE0133#3]/12)+[#BE0213#3]+([#BE0233#3]/12)+[#BE0313#3]+([#BE0333#3]/12)+[#BE0413#3]+([#BE0433#3]/12) < 2 Then
+  AMsg = AMsg & [CX.BORR5NAME] & " missing two year employment history even if retired, disabled, unemployed, student, or a homemaker." & Chr(13)
+    End If
+  'Emp 
+  Else If isempty([FE0102#3]) Or isempty([FE0104#3]) Or isempty([FE0105#3]) Or isempty([FE0106#3]) Or isempty([FE0107#3]) Or isempty([FE0110#3]) Or isempty([FE0117#3]) Then
+  AMsg = AMsg & [CX.BORR5NAME] & " missing employer name, address, position, or business phone number.  If applicant is Disabled, Retired, Unemployed, Student, or a HomeMaker, list the Employer name as such to avoid having to input full address, phone, and position information." & Chr(13)
+   If [#BE0113#3]+([#BE0133#3]/12)+[#BE0213#3]+([#BE0233#3]/12)+[#BE0313#3]+([#BE0333#3]/12)+[#BE0413#3]+([#BE0433#3]/12) < 2 Then
+    AMsg = AMsg & [CX.BORR5NAME] & " missing two year employment history." & Chr(13)
+    End If
+  End If
+End If
+'Emp Info CB3,App3
+If ([#911#3] > 0 Or [mornet.x67].contains("Stream")) And Not isempty([CX.BORR6NAME]) Then
+  'Non-emp 
+  If ([FE0202#3].toLower.contains("disab") Or [FE0202#3].toLower.contains("retire") Or [FE0202#3].toLower.contains("unemploy") Or [FE0202#3].toLower.contains("homemaker") Or [FE0202].toLower.contains("home maker") Or [FE0202#3].toLower.contains("student")) Then
+    If [#CE0113#3]+([#CE0133#3]/12)+[#CE0213#3]+([#CE0233#3]/12)+[#CE0313#3]+([#CE0333#3]/12)+[#CE0413#3]+([#CE0433#3]/12) < 2 Then
+  AMsg = AMsg & [CX.BORR6NAME] & " missing two year employment history even if retired, disabled, unemployed, student, or a homemaker." & Chr(13)
+    End If
+  'Emp 
+  Else If isempty([FE0202#3]) Or isempty([FE0204#3]) Or isempty([FE0205#3]) Or isempty([FE0206#3]) Or isempty([FE0207#3]) Or isempty([FE0210#3]) Or isempty([FE0217#3]) Then
+  AMsg = AMsg & [CX.BORR6NAME] & " missing employer name, address, position, or business phone number.   If applicant is Disabled, Retired, Unemployed, Student, or a HomeMaker, list the Employer name as such to avoid having to input full address, phone, and position information." & Chr(13)
+    If [#CE0113#3]+([#CE0133#3]/12)+[#CE0213#3]+([#CE0233#3]/12)+[#CE0313#3]+([#CE0333#3]/12)+[#CE0413#3]+([#CE0433#3]/12) < 2 Then
+    AMsg = AMsg & [CX.BORR6NAME] & " missing two year employment history." & Chr(13)
+    End If
+  End If
+End If
+
+'Res Info Borr1,App1
+If isempty([FR0104#1]) Or isempty([FR0106#1]) Or isempty([FR0107#1]) Or isempty([FR0108#1]) Then
+AMsg = AMsg & [CX.BORR1NAME] & " present address is missing the street, city state or zip code." & Chr(13)
+End If
+If isempty([FR0115#1]) Then
+AMsg = AMsg & [CX.BORR1NAME] & " present address does not indicate if Own or Rent." & Chr(13)
+End If
+ If [#BR0112#1]+([#BR0124#1]/12) + [#BR0212#1]+([#BR0224#1]/12) + [#BR0312#1]+([#BR0324#1]/12) + [#BR0412#1]+([#BR0424#1]/12) + [#BR0512#1]+([#BR0524#1]/12) + [#BR0612#1]+([#BR0624#1]/12) + [#BR0712#1]+([#BR0724#1]/12) + [#BR0812#1]+([#BR0824#1]/12) < 2 Then
+AMsg = AMsg & [CX.BORR1NAME] & " missing two year residence history." & Chr(13)
+End If
+'Res Info CB1,App2
+If Not isempty([CX.BORR2NAME]) Then
+If isempty([FR0204#1]) Or isempty([FR0206#1]) Or isempty([FR0207#1]) Or isempty([FR0208#1]) Then
+AMsg = AMsg & [CX.BORR2NAME] & " present address is missing the street, city state or zip code." & Chr(13)
+End If
+If isempty([FR0215#1]) Then
+AMsg = AMsg & [CX.BORR2NAME] & " present address does not indicate if Own or Rent." & Chr(13)
+End If
+ If [#CR0112#1]+([#CR0124#1]/12) + [#CR0212#1]+([#CR0224#1]/12) + [#CR0312#1]+([#CR0324#1]/12) + [#CR0412#1]+([#CR0424#1]/12) + [#CR0512#1]+([#CR0524#1]/12) + [#CR0612#1]+([#CR0624#1]/12) + [#CR0712#1]+([#CR0724#1]/12) + [#CR0812#1]+([#CR0824#1]/12) < 2 Then
+AMsg = AMsg & [CX.BORR2NAME] & " missing two year residence history." & Chr(13)
+End If
+End If
+'Res Info Borr2,App2
+If Not isempty([CX.BORR3NAME]) Then
+If isempty([FR0104#2]) Or isempty([FR0106#2]) Or isempty([FR0107#2]) Or isempty([FR0108#2]) Then
+AMsg = AMsg & [CX.BORR3NAME] & " present address is missing the street, city state or zip code." & Chr(13)
+End If
+If isempty([FR0115#2]) Then
+AMsg = AMsg & [CX.BORR3NAME] & " present address does not indicate if Own or Rent." & Chr(13)
+End If
+ If [#BR0112#2]+([#BR0124#2]/12) + [#BR0212#2]+([#BR0224#2]/12) + [#BR0312#2]+([#BR0324#2]/12) + [#BR0412#2]+([#BR0424#2]/12) + [#BR0512#2]+([#BR0524#2]/12) + [#BR0612#2]+([#BR0624#2]/12) + [#BR0712#2]+([#BR0724#2]/12) + [#BR0812#2]+([#BR0824#2]/12) < 2 Then
+AMsg = AMsg & [CX.BORR3NAME] & " missing two year residence history." & Chr(13)
+End If
+End If
+'Res Info CB2,App2
+If Not isempty([CX.BORR4NAME]) Then
+If isempty([FR0204#2]) Or isempty([FR0206#2]) Or isempty([FR0207#2]) Or isempty([FR0208#2]) Then
+AMsg = AMsg & [CX.BORR4NAME] & " present address is missing the street, city state or zip code." & Chr(13)
+End If
+If isempty([FR0215#2]) Then
+AMsg = AMsg & [CX.BORR4NAME] & " present address does not indicate if Own or Rent." & Chr(13)
+End If
+ If [#CR0112#2]+([#CR0124#2]/12) + [#CR0212#2]+([#CR0224#2]/12) + [#CR0312#2]+([#CR0324#2]/12) + [#CR0412#2]+([#CR0424#2]/12) + [#CR0512#2]+([#CR0524#2]/12) + [#CR0612#2]+([#CR0624#2]/12) + [#CR0712#2]+([#CR0724#2]/12) + [#CR0812#2]+([#CR0824#2]/12) < 2 Then
+AMsg = AMsg & [CX.BORR4NAME] & " missing two year residence history." & Chr(13)
+End If
+End If
+'Res Info Borr3,App3
+If Not isempty([CX.BORR5NAME]) Then
+If isempty([FR0104#3]) Or isempty([FR0106#3]) Or isempty([FR0107#3]) Or isempty([FR0108#3]) Then
+AMsg = AMsg & [CX.BORR5NAME] & " present address is missing the street, city state or zip code." & Chr(13)
+End If
+If isempty([FR0115#3]) Then
+AMsg = AMsg & [CX.BORR5NAME] & " present address does not indicate if Own or Rent." & Chr(13)
+End If
+ If [#BR0112#3]+([#BR0124#3]/12) + [#BR0212#3]+([#BR0224#3]/12) + [#BR0312#3]+([#BR0324#3]/12) + [#BR0412#3]+([#BR0424#3]/12) + [#BR0512#3]+([#BR0524#3]/12) + [#BR0612#3]+([#BR0624#3]/12) + [#BR0712#3]+([#BR0724#3]/12) + [#BR0812#3]+([#BR0824#3]/12) < 2 Then
+AMsg = AMsg & [CX.BORR5NAME] & " missing two year residence history." & Chr(13)
+End If
+End If
+'Res Info CB3,App3
+If Not isempty([CX.BORR6NAME]) Then
+If isempty([FR0204#3]) Or isempty([FR0206#3]) Or isempty([FR0207#3]) Or isempty([FR0208#3]) Then
+AMsg = AMsg & [CX.BORR6NAME] & " present address is missing the street, city state or zip code." & Chr(13)
+End If
+If isempty([FR0215#3]) Then
+AMsg = AMsg & [CX.BORR6NAME] & " present address does not indicate if Own or Rent." & Chr(13)
+End If
+ If [#CR0112#3]+([#CR0124#3]/12) + [#CR0212#3]+([#CR0224#3]/12) + [#CR0312#3]+([#CR0324#3]/12) + [#CR0412#3]+([#CR0424#3]/12) < 2 Then
+AMsg = AMsg & [CX.BORR6NAME] & " missing two year residence history." & Chr(13)
+End If
+End If
+'Decl Info Borr1,App1
+If [170#1] = "Y" And [1057#1] <> "Y" Then
+AMsg = AMsg & [CX.BORR1NAME] & " 1003 declarations item 'c' (Property Foreclosure Indicated) is Yes but item 'e' (Loan resulting in Foreclosure) is answered No.  " & Chr(13)
+End If
+If [403#1] <> “Yes” And ([#920#1] > 0 And [19].contains("Purchase")) Then
+WMsg = WMsg & [CX.BORR1NAME] & " 1003 declaration for Property Ownership in last 3 years is No but loan is a refinance OR schedule of real estate has at least one property indicated." & Chr(13)
+End If
+If [965#1] = "Y" And [466#1] = "Y" Then
+AMsg = AMsg & [CX.BORR1NAME] & " 1003 declarations item 'j' (US Citizen Indicated) is Yes and item 'k' (Residence Alien) is answered Yes.  " & Chr(13)
+End If
+If Not isempty([2340#1]) And XDateAdd("yyyy", 7, [@2340#1]) > Today And [265#1] <> "Y" Then
+  WMsg = WMsg & [CX.BORR1NAME] & " 1003 declarations item 'b' (Bankruptcy in last 7 years) is No but Bankruptcy Date in last 7 years indicated by Underwriter.  " & Chr(13)
+  End If
+If Not isempty([2341#1]) And XDateAdd("yyyy", 7, [@2341#1]) > Today And [170#1] <> "Y" And [1057#1] <> "Y" Then
+WMsg = WMsg & [CX.BORR1NAME] & " 1003 declarations item 'c' and 'e' (Foreclosure in last 7 years) indicate No but Foreclosure Date in last 7 years indicated by Underwriter.  " & Chr(13)
+End If
+'Decl Info CB1,App1
+If Not isempty([CX.BORR2NAME]) Then
+If [176#1] = "Y" And [1197#1] <> "Y" Then
+AMsg = AMsg & [CX.BORR2NAME] & " 1003 declarations item 'c' (Property Foreclosure Indicated) is Yes but item 'e' (Loan resulting in Foreclosure) is answered No.  " & Chr(13)
+End If
+If [1108#1] <> “Yes” And ([#920#1] > 0 And [19].contains("Purchase")) Then
+WMsg = WMsg & [CX.BORR2NAME] & " 1003 declaration for Property Ownership in last 3 years is No but loan is a refinance OR schedule of real estate has at least one property indicated." & Chr(13)
+End If
+If [985#1] = "Y" And [467#1] = "Y" Then
+AMsg = AMsg & [CX.BORR2NAME] & " 1003 declarations item 'j' (US Citizen Indicated) is Yes and item 'k' (Residence Alien) is answered Yes.  " & Chr(13)
+End If
+If Not isempty([2340#1]) And XDateAdd("yyyy", 7, [@2340#1]) > Today And [266#1] <> "Y" Then
+WMsg = WMsg & [CX.BORR2NAME] & " 1003 declarations item 'b' (Bankruptcy in last 7 years) is No but Bankruptcy Date in last 7 years indicated by Underwriter.  " & Chr(13)
+End If
+If Not isempty([2341#1]) And XDateAdd("yyyy", 7, [@2341#1]) > Today And [176#1] <> "Y" And [1197#1] <> "Y" Then
+WMsg = WMsg & [CX.BORR2NAME] & " 1003 declarations item 'c' and 'e' (Foreclosure in last 7 years) indicate No but Foreclosure Date in last 7 years indicated by Underwriter.  " & Chr(13)
+End If
+End If
+'Decl Info Borr2,App2
+If Not isempty([CX.BORR3NAME]) Then
+If [170#2] = "Y" And [1057#2] <> "Y" Then
+AMsg = AMsg & [CX.BORR3NAME] & " 1003 declarations item 'c' (Property Foreclosure Indicated) is Yes but item 'e' (Loan resulting in Foreclosure) is answered No.  " & Chr(13)
+End If
+If [403#2] <> “Yes” And ([#920#2] > 0 And [19].contains("Purchase")) Then
+WMsg = WMsg & [CX.BORR3NAME] & " 1003 declaration for Property Ownership in last 3 years is No but loan is a refinance OR schedule of real estate has at least one property indicated." & Chr(13)
+End If
+If [965#2] = "Y" And [466#2] = "Y" Then
+AMsg = AMsg & [CX.BORR3NAME] & " 1003 declarations item 'j' (US Citizen Indicated) is Yes and item 'k' (Residence Alien) is answered Yes.  " & Chr(13)
+End If
+If Not isempty([2340#2]) And XDateAdd("yyyy", 7, [@2340#2]) > Today And [265#2] <> "Y" Then
+WMsg = WMsg & [CX.BORR3NAME] & " 1003 declarations item 'b' (Bankruptcy in last 7 years) is No but Bankruptcy Date in last 7 years indicated by Underwriter.  " & Chr(13)
+End If
+If Not isempty([2341#2]) And XDateAdd("yyyy", 7, [@2341#2]) > Today And [170#2] <> "Y" And [1057#2] <> "Y" Then
+WMsg = WMsg & [CX.BORR3NAME] & " 1003 declarations item 'c' and 'e' (Foreclosure in last 7 years) indicate No but Foreclosure Date in last 7 years indicated by Underwriter.  " & Chr(13)
+End If
+End If
+'Decl Info CB2,App2
+If Not isempty([CX.BORR4NAME]) Then
+If [176#2] = "Y" And [1197#2] <> "Y" Then
+AMsg = AMsg & [CX.BORR4NAME] & " 1003 declarations item 'c' (Property Foreclosure Indicated) is Yes but item 'e' (Loan resulting in Foreclosure) is answered No.  " & Chr(13)
+End If
+If [1108#2] <> “Yes” And ([#920#2] > 0 And [19].contains("Purchase")) Then
+WMsg = WMsg & [CX.BORR4NAME] & " 1003 declaration for Property Ownership in last 3 years is No but loan is a refinance OR schedule of real estate has at least one property indicated." & Chr(13)
+End If
+If [985#2] = "Y" And [467#2] = "Y" Then
+AMsg = AMsg & [CX.BORR4NAME] & " 1003 declarations item 'j' (US Citizen Indicated) is Yes and item 'k' (Residence Alien) is answered Yes.  " & Chr(13)
+End If
+If Not isempty([2340#2]) And XDateAdd("yyyy", 7, [@2340#2]) > Today And [266#2] <> "Y" Then
+WMsg = WMsg & [CX.BORR4NAME] & " 1003 declarations item 'b' (Bankruptcy in last 7 years) is No but Bankruptcy Date in last 7 years indicated by Underwriter.  " & Chr(13)
+End If
+If Not isempty([2341#2]) And XDateAdd("yyyy", 7, [@2341#2]) > Today And [176#2] <> "Y" And [1197#2] <> "Y" Then
+WMsg = WMsg & [CX.BORR4NAME] & " 1003 declarations item 'c' and 'e' (Foreclosure in last 7 years) indicate No but Foreclosure Date in last 7 years indicated by Underwriter.  " & Chr(13)
+End If
+End If
+'Decl Info Borr3,App3
+If Not isempty([CX.BORR5NAME]) Then
+If [170#3] = "Y" And [1057#3] <> "Y" Then
+AMsg = AMsg & [CX.BORR5NAME] & " 1003 declarations item 'c' (Property Foreclosure Indicated) is Yes but item 'e' (Loan resulting in Foreclosure) is answered No.  " & Chr(13)
+End If
+If [403#3] <> “Yes” And ([#920#3] > 0 And [19].contains("Purchase")) Then
+WMsg = WMsg & [CX.BORR5NAME] & " 1003 declaration for Property Ownership in last 3 years is No but loan is a refinance OR schedule of real estate has at least one property indicated." & Chr(13)
+End If
+If [965#3] = "Y" And [466#3] = "Y" Then
+AMsg = AMsg & [CX.BORR5NAME] & " 1003 declarations item 'j' (US Citizen Indicated) is Yes and item 'k' (Residence Alien) is answered Yes.  " & Chr(13)
+End If
+If Not isempty([2340#3]) And XDateAdd("yyyy", 7, [@2340#3]) > Today And [265#3] <> "Y" Then
+WMsg = WMsg & [CX.BORR5NAME] & " 1003 declarations item 'b' (Bankruptcy in last 7 years) is No but Bankruptcy Date in last 7 years indicated by Underwriter.  " & Chr(13)
+End If
+If Not isempty([2341#3]) And XDateAdd("yyyy", 7, [@2341#3]) > Today And [170#3] <> "Y" And [1057#3] <> "Y" Then
+WMsg = WMsg & [CX.BORR5NAME] & " 1003 declarations item 'c' and 'e' (Foreclosure in last 7 years) indicate No but Foreclosure Date in last 7 years indicated by Underwriter.  " & Chr(13)
+End If
+End If
+'Decl Info CB3,App3
+If Not isempty([CX.BORR6NAME]) Then
+If [176#3] = "Y" And [1197#3] <> "Y" Then
+AMsg = AMsg & [CX.BORR6NAME] & " 1003 declarations item 'c' (Property Foreclosure Indicated) is Yes but item 'e' (Loan resulting in Foreclosure) is answered No.  " & Chr(13)
+End If
+If [1108#3] <> “Yes” And ([#920#3] > 0 And [19].contains("Purchase")) Then
+WMsg = WMsg & [CX.BORR6NAME] & " 1003 declaration for Property Ownership in last 3 years is No but loan is a refinance OR schedule of real estate has at least one property indicated." & Chr(13)
+End If
+If [985#3] = "Y" And [467#3] = "Y" Then
+AMsg = AMsg & [CX.BORR6NAME] & " 1003 declarations item 'j' (US Citizen Indicated) is Yes and item 'k' (Residence Alien) is answered Yes.  " & Chr(13)
+End If
+If Not isempty([2340#3]) And XDateAdd("yyyy", 7, [@2340#3]) > Today And [266#3] <> "Y" Then
+WMsg = WMsg & [CX.BORR6NAME] & " 1003 declarations item 'b' (Bankruptcy in last 7 years) is No but Bankruptcy Date in last 7 years indicated by Underwriter.  " & Chr(13)
+End If
+If Not isempty([2341#3]) And XDateAdd("yyyy", 7, [@2341#3]) > Today And [176#3] <> "Y" And [1197#3] <> "Y" Then
+WMsg = WMsg & [CX.BORR6NAME] & " 1003 declarations item 'c' and 'e' (Foreclosure in last 7 years) indicate No but Foreclosure Date in last 7 years indicated by Underwriter. " & Chr(13)
+End If
+End If
+
+'FHA Guideline is 3 yrs for all apps
+If (Not isempty([2571#1]) And XDateAdd("yyyy", 3, [@2571#1]) > Today And [1172] = “FHA”) Or (Not isempty([2571#2]) And XDateAdd("yyyy", 3, [@2571#2]) > Today And [1172] = “FHA”) Or (Not isempty([2571#3]) And XDateAdd("yyyy", 3, [@2571#3]) > Today And [1172] = “FHA”) Then 
+FMsg = FMsg & "Foreclosure Satisfied Date is less than 3 years and does not qualify under FHA Guidelines. " & Chr(13)
+End If
+'VA Guideline is 2 yrs for all apps
+If (Not isempty([2571#1]) And XDateAdd("yyyy", 2, [@2571#1]) > Today And [1172] = “VA”) Or (Not isempty([2571#2]) And XDateAdd("yyyy", 2, [@2571#2]) > Today And [1172] = “VA”) Or (Not isempty([2571#3]) And XDateAdd("yyyy", 2, [@2571#3]) > Today And [1172] = “VA”) Then
+FMsg = FMsg & "Foreclosure Satisfied Date is less than 2 years and does not qualify under VA Guidelines. " & Chr(13)
+End If
+'Bankruptcy Finalized Guideline for FHA/VA is 2 yrs
+If (Not isempty([2569#1]) And XDateAdd("yyyy", 2, [@2569#1]) > Today And [1172] = “FHA”) Or (Not isempty([2569#2]) And XDateAdd("yyyy", 2, [@2569#2]) > Today And [1172] = “FHA”) Or (Not isempty([2569#3]) And XDateAdd("yyyy", 2, [@2569#3]) > Today And [1172] = “FHA”) Then
+FMsg = FMsg & "Bankruptcy Finalized Date is less than 2 years and does not qualify under FHA Guidelines. " & Chr(13)
+End If
+If (Not isempty([2569#1]) And XDateAdd("yyyy", 2, [@2569#1]) > Today And [1172] = “VA”) Or (Not isempty([2569#2]) And XDateAdd("yyyy", 2, [@2569#2]) > Today And [1172] = “VA”) Or (Not isempty([2569#3]) And XDateAdd("yyyy", 2, [@2569#3]) > Today And [1172] = “VA”) Then
+FMsg = FMsg & "Bankruptcy Finalized Date is less than 2 years and does not qualify under VA Guidelines. " & Chr(13)
+End If
+'Missing HUD Amendatory Clause doc
+If Not (Documents.IsReceived(“HUD Amendatory Clause (Final)”) Or Documents.IsReceived(“HUD Amendatory Clause (Signed by All Parties: Agents, Buyer And Seller)”) Or Documents.IsReceived(“FHA Amendatory Statement And Real Estate Certification”) Or Documents.IsReceived(“HUD Amendatory Clause & Real Estate Certification”)) And [19] = “Purchase” And [1172] = “FHA” And [3000] <> “Y” Then
+AMsg = AMsg & "HUD Amendatory Clause document is missing from eFolder and is required for a QC Review on FHA Purchases.  Remove any duplicates that do not have documents attached." & Chr(13)
+End If
+'Missing Property - FHA Appraisal Logging doc
+If Not (Documents.IsReceived(“Property - FHA Appraisal Logging”) Or Documents.IsReceived(“HUD - Appraisal Logging”)) And [mornet.x67].contains("Full") And [1172] = “FHA” Then
+AMsg = AMsg & "FHA Appraisal Logging document is missing from eFolder and is required for FHA Full Doc loans.  Remove any duplicates that do not have documents attached." & Chr(13)
+End If
+'Missing USDA 3555-21 Request for Single Family Housing Loan Guarantee doc
+If Not Documents.IsReceived(“USDA 3555-21 Request For Single Family Housing Loan Guarantee”) And [1172].contains(“Farm”) Then
+AMsg = AMsg & "USDA 3555-21 document is missing from eFolder and is required for USDA loans.  Remove any duplicates that do not have documents attached." & Chr(13)
+End If
+'Missing Escrow Deposit / Earnest Money Deposit doc required if Deposit > 2% Purchase Price
+If [19] = “Purchase” Then
+  If Not (Documents.IsReceived(“Escrow Deposit / Earnest Money Deposit”)Or Documents.IsReceived(“Assets - Earnest Money Deposit”)) And ([#183] + [#1716])/[#136] > 0.02 Then
+AMsg = AMsg & "Escrow Deposit / Earnest Money Deposit document is missing from eFolder and is required when deposit, as indicated on Page 2 of the 1003, exceeds 2% of the purchase price.  Remove any duplicates that do not have documents attached." & Chr(13)
+  End If
+End If
+'Missing 4506T Results document for Credit Qualifying and USDA Streamline 
+'Changed by JGillis on 2/15/17 to only apply to Non-Prime and Jumbo
+If Not (Documents.IsReceived(“4506T Results”) Or Documents.IsReceived(“4506T Settlement Service”) Or Documents.IsReceived(“Income - 4506T Results”)) And (Left([1401],1)="N" Or Left([1401],1)="J") Then
+FMsg = FMsg & "4506T Results document is missing from eFolder and is required for a QC Credit Qualifying Review.  Remove any duplicates that do not have documents attached." & Chr(13)
+End If
+'Missing Assets - Gift Letter / Source of Funds
+If Not (Documents.IsReceived(“Assets - Gift Letter / Source Of Funds”) Or Documents.IsReceived(“Assets - Gift Letter”) ) And [#220] > 0 Then
+AMsg = AMsg & "Assets - Gift Letter document is missing from eFolder and is required if gift funds have been indicated on 1003.  Remove any duplicates that do not have documents attached." & Chr(13)
+End If
+'Missing Credit Report – Soft Pull document  8/24/17 Only apply to Conventional JGillis
+If Not Documents.IsReceived(“Credit Report - Soft Pull”) And XDateDiff("d",[@cx.doc.credit], Today) <= 14 And [1172] = "Conventional" Then
+AMsg = AMsg & "Credit Report – Soft Pull document is missing from eFolder and is required for QC Review.  Remove any duplicates that do not have documents attached." & Chr(13)
+End If
+'Missing Income - Calculation Worksheet(s) for Credit Qualifying
+If Not Documents.IsReceived(“Income - Calculation Worksheet(s)”) And ([mornet.x67].contains("Full") Or [3659] = “Credit Qualifying”) Then
+AMsg = AMsg & "Income - Calculation Worksheet(s) document is missing from eFolder and is required for QC Review.  Remove any duplicates that do not have documents attached." & Chr(13)
+End If
+'Missing Assets - VOD (Verification of Deposits) required for Purchase and Credit Qual Refi Cash Due > 1%
+If Not Documents.IsReceived(“Assets - VOD (Verification Of Deposits)”) And (([19] = “Purchase” And [#1547] > 0) Or (([mornet.x67].contains("Full") Or [3659] = “Credit Qualifying”) And [#142]/[#2] > 0.01)) Then
+WMsg = WMsg & "Assets - VOD (Verification of Deposits) document is missing from eFolder and is required for QC Review.  VOD is required on all Purchase transactions and Credit Qualifying Refinances with Borrower Funds of more than 1% of Loan Amount.  Remove any duplicates that do not have documents attached." & Chr(13)
+End If
+'Missing Income - Child Support/Family Support/Alimony if income type exists
+If Not Documents.IsReceived(“Income - Child Support/Family Support/Alimony”) And ([145#1].toLower.contains(“child”) Or [148#1].toLower.contains(“child”) Or [151#1].toLower.contains(“child”) Or [145#2].toLower.contains(“child”) Or [148#2].toLower.contains(“child”) Or [151#2].toLower.contains(“child”)) Then
+AMsg = AMsg & "Income - Child Support/Family Support/Alimony document is missing from eFolder and is required for QC Review when Other income indicates Child Support.  Remove any duplicates that do not have documents attached." & Chr(13)
+End If
+'Missing Income - Child Support/Family Support/Alimony if income type exists
+If Not Documents.IsReceived(“Income - Child Support/Family Support/Alimony”) And ([145#1].toLower.contains(“alimony”) Or [148#1].toLower.contains(“alimony”) Or [151#1].toLower.contains(“alimony”) Or [145#2].toLower.contains(“alimony”) Or [148#2].toLower.contains(“alimony”) Or [151#2].toLower.contains(“alimony”)) Then
+AMsg = AMsg & "Income - Child Support/Family Support/Alimony document is missing from eFolder and is required for QC Review when Other income indicates Alimony Support.  Remove any duplicates that do not have documents attached." & Chr(13)
+End If
+'Manual UW cannot have Other Income – description must be specific
+If [1543] = “Manual Underwriting” And ([145#1].toLower.contains(“other”) Or [148#1].toLower.contains(“other”) Or [151#1].toLower.contains(“other”) Or [145#2].toLower.contains(“other”) Or [148#2].toLower.contains(“other”) Or [151#2].toLower.contains(“other”)) Then
+WMsg = WMsg & "For Manual Underwritten loans, additional income cannot be categorized on 1003 as 'Other’ – descriptions must be specific as to source of income. " & Chr(13)
+End If
+'PUD and Condo require HOA monthly amount
+If (([1553] = “PUD” Or [1553] = “Condominium”) Or ([1041] = “PUD” Or [1041].contains(“Condo”))) And ([#233] = 0 And ([mornet.x67].contains("Full") Or [3659] = “Credit Qualifying”)) Then
+WMsg = AMsg & "PUD or Condos require HOA Dues monthly amount be specified on the 1003 Page 2 Proposed Expenses." & Chr(13)
+End If
+'Flood zone require Other monthly amount
+If [2366] = “Y” And [#234] = 0 Then
+AMsg = AMsg & "Properties in Flood Zone require Flood Insurance monthly amount be specified on the 1003 Page 2 Proposed Expenses under Other Expenses." & Chr(13)
+End If
+'Seller Credits cannot exceed 6% of Sales Price
+If [19] = “Purchase” And [1172] = “FHA” Then
+  If [#CX.CREDITS.SELLER.TOTAL] > 0 And [#CX.CREDITS.SELLER.TOTAL]/[#136] > 0.06 Then
+AMsg = AMsg & "Seller Credits cannot exceed 6% of the Sales Price." & Chr(13)
+  End If
+End If
+'Payoff Demand cannot be older than 30 days 
+If Not isempty([CX.DOC.EXP.PAYOFF]) And [@CX.DOC.EXP.PAYOFF] < Today Then
+AMsg = AMsg & "Payoff Demand Date on Underwriting Document Dates exceeds 30 calendar days and must be updated to reflect updated Payoff Demand Date. " & Chr(13)
+End If
+'UW Fraud Checklist must be completed 
+If isempty([CX.FR.COMPLETED]) And [CX.FR.5] = "Y" Then
+FMsg = FMsg & "Underwriting Fraud Review Checklist has not been completed. " & Chr(13)
+End If
+'Status Message
+[CX.QC.AUTOSTATUS] = "Passed"
+If WMsg > "" Then 
+[CX.QC.AUTOSTATUS] = "Warning"
+End If
+If AMsg > "" Then 
+[CX.QC.AUTOSTATUS] = "Alert"
+End If
+If FMsg > "" Then 
+[CX.QC.AUTOSTATUS] = "Critical"
+End If
+
+Msg = "Critical Messages:" & Chr(13) & Chr(13) & FMsg & Chr(13) & Chr(13) & "Alert Messages:" & Chr(13) & Chr(13) & AMsg & Chr(13) & Chr(13) & "Warning Messages:" & Chr(13) & Chr(13) & WMsg
+If Msg > "" Then
+[CX.QC.ALERTS] = Msg
+Else
+[CX.QC.ALERTS] = ""
+End If

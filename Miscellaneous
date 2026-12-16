@@ -1,0 +1,205 @@
+IgnoreValidationErrors
+
+Dim channel As String = [2626]
+Dim current As String = [CX.LOAN.FOLDER.CURRENT]
+Dim employee As String = [CX.EMPLOYEELOAN]
+Dim assumption As String = [CX.ASSUMPTION]
+Dim loanStatus As String = [1393]
+Dim msStatus As String = [MS.STATUS]
+Dim preAppReq As String = [HMDA.X12]="Preapproval was requested"
+Dim appDate As Date = [@3142]
+Dim propSelected As String = [CX.PREAPPROVAL.PROPSELECTED]
+
+If [CX.TRAINING.LOAN] <> "Y" And Match(current, "(Archive)","Active in DataTrac","Adverse - To Archive","Adverse in DataTrac","Broker Submissions Rejected","Completed - To Archive","Completed in DataTrac","Correspondent Completed", _ 
+    "Correspondent Not Purchased","Incomplete Applications","My Pipeline","Training","(Trash)") < 0 Then
+
+    'Move to Employee Loans folder (once an employee loan, no folder moves)
+    If employee="Y" Then
+        [CX.LOAN.FOLDER.MOVE]="Employee Loans"
+    
+    'Move to Assumptions folder if loan is an active or funded assumption
+    Else If assumption="Y" And (loanStatus="" Or loanStatus="Loan Originated") Then
+        [CX.LOAN.FOLDER.MOVE]="Assumptions"
+
+    'Move to Completed folder (once completed milestone, no more folder moves)
+    Else If employee<>"Y" And msStatus="Completed" Then
+        [CX.LOAN.FOLDER.MOVE]="Completed"
+
+    'Move to Adverse folder - must have application date, and not be active/originated/purchased/employee loan
+    Else If Not appDate=DateTime.MinValue And employee<>"Y" And loanStatus<>"" And loanStatus<>"Loan Originated" And loanStatus<>"Loan purchased by your institution" Then
+        [CX.LOAN.FOLDER.MOVE]="Adverse"
+
+    '1393 Active Status Folders ---------------------------------------------------------
+
+    'Move to Active Preapproval (must be an application)
+    Else If loanStatus="" And Not appDate=DateTime.MinValue And preAppReq And propSelected<>"Y" Then
+        [CX.LOAN.FOLDER.MOVE]="Active PreApproval"
+
+    'Move preapprovals back to Active when property is selected (must be an application)
+    Else If loanStatus="" And Not appDate=DateTime.MinValue And preAppReq And propSelected="Y" Then
+        [CX.LOAN.FOLDER.MOVE]="Active"
+
+    'Move to Prospects folder (Retail non-applications)
+    Else If loanstatus="" And channel="Banked - Retail" And appDate=DateTime.MinValue And [CX.PROSPECT.MOVE]<>"X" Then
+        [CX.LOAN.FOLDER.MOVE]="Prospects"
+
+    'Move to Expired Inquiry-Lead folder (Retail non-applications)
+    Else If loanStatus="" And channel="Banked - Retail" And appDate=DateTime.MinValue And [CX.PROSPECT.MOVE]="X" Then
+        [CX.LOAN.FOLDER.MOVE]="Expired Inquiry-Lead"
+
+    'Move to Active folder (Retail applications)
+    Else If loanStatus="" And channel="Banked - Retail" And Not appDate=DateTime.MinValue Then
+        [CX.LOAN.FOLDER.MOVE]="Active"  
+
+    'Move to Broker/Correspondent Pre-Submission if no submission date (TPO non-subs)
+    Else If loanStatus="" And channel<>"Banked - Retail" And channel<>"" And Not appDate=DateTime.MinValue And [@TPO.X4]=DateTime.MinValue Then
+        [CX.LOAN.FOLDER.MOVE]=IIf(channel="Banked - Wholesale","Broker Pre-Submission","Correspondent Pre-Submission")
+
+    'Move to Broker Submissions Rejected or Correspondent Not Purchased folder if submission rejected (TPO Subs)
+    Else If loanStatus="" And channel<>"Banked - Retail" And channel<>"" And Not appDate=DateTime.MinValue And Not [@TPO.X4]=DateTime.MinValue And Not [@CX.DATE.SUBMISSION.REJECT]=DateTime.MinValue Then
+        [CX.LOAN.FOLDER.MOVE]= IIf(channel="Banked - Wholesale","Broker Submissions Rejected","Correspondent Not Purchased")
+
+    'Move to Active (TPO Subs)
+    Else If loanStatus="" And channel<>"Banked - Retail" And channel<>"" And Not appDate=DateTime.MinValue And Not [@TPO.X4]=DateTime.MinValue Then
+        [CX.LOAN.FOLDER.MOVE]="Active"
+    
+    'Do Nothing if there is no result
+    Else
+        If [CX.TRAINING.LOAN] = "Y" Then
+            [CX.LOAN.FOLDER.MOVE]="Training"
+        End If
+    End If
+End If
+
+
+
+CX.WELCOMECALL.BY
+CX.WELCOMECALL.INFO.DT
+
+
+
+Dim purpose = Macro.GetField("19")
+Dim occupancy = Macro.GetField("1811")
+Dim docDate As Date = IIF(Macro.GetField("CX.CLDOCVALID.DOCDATE")<>"//",Macro.GetField("CX.CLDOCVALID.DOCDATE"),DateTime.MinValue)
+Dim signDate As Date = IIF(Macro.GetField("CX.CLDOCVALID.DOCSIGNDATE")<>"//",Macro.GetField("CX.CLDOCVALID.DOCSIGNDATE"),DateTime.MinValue)
+Dim closeDate As Date = IIF(Macro.GetField("CX.CLDOCVALID.CLOSEDATE")<>"//",Macro.GetField("CX.CLDOCVALID.CLOSEDATE"),DateTime.MinValue)
+Dim lienPosition = Macro.GetField("420")
+Dim vestLLC = Macro.GetField("CX.VESTING.LLC")
+Dim history = Macro.GetField("CX.CLDOCVALID.HISTORY")
+Dim username = EncompassApplication.CurrentUser.FullName
+Dim timestamp = DateTime.Now.ToString("MM/dd/yyyy HH:mm:ss")
+
+If docDate = Macro.GetField("L770") Then
+    ImageButton1.Visible = TRUE
+    ImageButton9.Visible = FALSE
+Else
+    ImageButton1.Visible = FALSE
+    ImageButton9.Visible = TRUE
+End if
+
+If docDate <= signDate Then
+    ImageButton21.Visible = TRUE
+    ImageButton22.Visible = FALSE
+ElseIf docDate > signDate Then
+    ImageButton21.Visible = FALSE
+    ImageButton22.Visible = TRUE
+End If
+
+If docDate <= signDate And docDate <= closeDate Then
+    ImageButton18.Visible = FAlSE
+    Label28.Visible = FALSE
+Else
+    ImageButton18.Visible = TRUE
+    Label28.Visible = TRUE
+End If
+
+If docDate <= closeDate And signDate = closeDate Then
+    ImageButton12.Visible = TRUE
+    ImageButton17.Visible = FALSE
+Else
+    ImageButton12.Visible = FALSE
+    ImageButton17.Visible = TRUE
+End If
+
+If signDate = closeDate Then
+    ImageButton11.Visible = FAlSE
+    Label27.Visible = FALSE
+Else
+    ImageButton11.Visible = TRUE
+    Label27.Visible = TRUE
+End If
+
+If Macro.GetField("CX.CLDOCVALID.FIRSTPYMTDATE") = Macro.GetField("682") Then
+    ImageButton5.Visible = TRUE
+    ImageButton13.Visible = FALSE
+Else
+    ImageButton5.Visible = FALSE
+    ImageButton13.Visible = TRUE
+End If
+
+If Macro.GetField("CX.CLDOCVALID.FINALPYMTDATE") = Macro.GetField("1961") Then
+    ImageButton6.Visible = TRUE
+    ImageButton14.Visible = FALSE
+Else
+    ImageButton6.Visible = FALSE
+    ImageButton14.Visible = TRUE
+End If
+
+If Macro.GetField("CX.CLDOCVALID.LOANAMOUNT") = Macro.GetField("2") Then
+    ImageButton7.Visible = TRUE
+    ImageButton15.Visible = FALSE
+Else
+    ImageButton7.Visible = FALSE
+    ImageButton15.Visible = TRUE
+End If
+
+If Macro.GetField("CX.CLDOCVALID.INTERESTRATE") = Macro.GetField("3") Then
+    ImageButton8.Visible = TRUE
+    ImageButton16.Visible = FALSE
+Else
+    ImageButton8.Visible = FALSE
+    ImageButton16.Visible = TRUE
+End If
+
+If Macro.GetField("CX.CLDOCVALID.MOPAYMENT") = Macro.GetField("228") And lienPosition = "FirstLien" Then
+    ImageButton19.Visible = TRUE
+    ImageButton20.Visible = FALSE
+ElseIf Macro.GetField("CX.CLDOCVALID.MOPAYMENT") = Macro.GetField("229") And lienPosition <> "FirstLien" Then
+    ImageButton19.Visible = TRUE
+    ImageButton20.Visible = FALSE
+Else
+    ImageButton19.Visible = FALSE
+    ImageButton20.Visible = TRUE
+End If
+
+If Macro.GetField("CX.CLDOCVALID.PREPAYPERIOD") = Macro.GetField("RE88395.X316") Then
+    ImageButton23.Visible = TRUE
+    ImageButton24.Visible = FALSE
+Else
+    ImageButton23.Visible = FALSE
+    ImageButton24.Visible = TRUE
+End If
+
+If ((purpose = "NoCash-Out Refinance" Or purpose = "Cash-Out Refinance") And occupancy = "PrimaryResidence") Then
+    If Macro.GetField("L724") <> "//" And (Macro.GetField("CX.CLDOCVALID.RECISSIONDATE") >= Macro.GetField("L724")) Then
+        ImageButton4.Visible = TRUE
+        ImageButton3.Visible = FALSE
+    Else
+        ImageButton4.Visible = FALSE
+        ImageButton3.Visible = TRUE
+    End If
+End If
+
+Macro.SetField("CX.CLDOCVALID.HISTORY", history & vbCRLF & "Validated by: " & username & " Date/Time: " & timestamp & vbCRLF)
+Macro.SetField("CX.CLDOCVALID.LASTACTION", "Validate")
+
+'Vesting Green and Red image alert 
+If vestLLC = "X" Then
+    If Macro.GetField("CX.VEST.SEC.INST") = "" Then
+        BtnRedVested.Visible = TRUE
+        BtnGreenVested.Visible = FALSE
+    Else
+        BtnRedVested.Visible = FALSE
+        BtnGreenVested.Visible = TRUE
+    End If
+End If

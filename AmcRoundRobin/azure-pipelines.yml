@@ -1,0 +1,108 @@
+# azure-pipelines.yml
+# Build once, then deploy the SAME build to Dev and (after approval) to Prod.
+#   Pull request to main : build and compile check only (nothing is deployed)
+#   Merge to main        : build -> deploy to Dev automatically -> wait for approval -> deploy to Prod
+#
+# One-time setup in Azure DevOps (see the runbook):
+#   - Service connections:  sc-amc-dev, sc-amc-prod   (Azure Resource Manager, scoped to each resource group)
+#   - Environments:         amc-dev, amc-prod         (add an Approvals check on amc-prod)
+#   - Variable groups:      amc-roundrobin-dev, amc-roundrobin-prod
+#       secret variables in each: EncompassClientSecret, EncompassApiUserPassword, EncompassWebhookSigningKey
+
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+variables:
+  buildConfiguration: Release
+  dotnetSdkVersion: '10.0.x'
+
+stages:
+  - stage: Build
+    displayName: Build
+    jobs:
+      - job: Build
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - task: UseDotNet@2
+            displayName: Install .NET SDK
+            inputs:
+              packageType: sdk
+              version: $(dotnetSdkVersion)
+
+          - script: dotnet build AmcRoundRobin.csproj -c $(buildConfiguration)
+            displayName: Compile
+
+          - script: az bicep build --file infra/main.bicep
+            displayName: Check Bicep compiles
+
+          - script: dotnet publish AmcRoundRobin.csproj -c $(buildConfiguration) -o $(Build.BinariesDirectory)/publish
+            displayName: Publish function app
+
+          - task: ArchiveFiles@2
+            displayName: Zip the function app
+            inputs:
+              rootFolderOrFile: $(Build.BinariesDirectory)/publish
+              includeRootFolder: false
+              archiveType: zip
+              archiveFile: $(Build.ArtifactStagingDirectory)/app.zip
+
+          - task: CopyFiles@2
+            displayName: Include infrastructure files
+            inputs:
+              SourceFolder: infra
+              Contents: '**'
+              TargetFolder: $(Build.ArtifactStagingDirectory)/infra
+
+          - publish: $(Build.ArtifactStagingDirectory)
+            artifact: drop
+            displayName: Publish build artifact
+
+  - stage: Dev
+    displayName: Deploy to Dev
+    dependsOn: Build
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    variables:
+      - group: amc-roundrobin-dev
+    jobs:
+      - deployment: DeployDev
+        pool:
+          vmImage: ubuntu-latest
+        environment: amc-dev
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - template: pipelines/deploy.yml
+                  parameters:
+                    serviceConnection: sc-amc-dev
+                    resourceGroup: rg-amc-roundrobin-dev
+                    paramFile: main.dev.bicepparam
+
+  - stage: Prod
+    displayName: Deploy to Prod
+    dependsOn: Dev
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    variables:
+      - group: amc-roundrobin-prod
+    jobs:
+      - deployment: DeployProd
+        pool:
+          vmImage: ubuntu-latest
+        environment: amc-prod          # approvals configured on this environment pause the run here
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - template: pipelines/deploy.yml
+                  parameters:
+                    serviceConnection: sc-amc-prod
+                    resourceGroup: rg-amc-roundrobin-prod
+                    paramFile: main.prod.bicepparam

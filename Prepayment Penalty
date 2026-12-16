@@ -1,0 +1,836 @@
+'Prepayment Penalty defaults
+'updated 6/20/24 EAbbinante - added Dim statements below (MLD-8291)
+ignorevalidationerrors
+Dim PC As Integer = 0
+Dim RPT As String = [2964]
+Dim PPBO As String = [2830]
+Dim FPPO As String = [1946]
+Dim FPPO1 As String = [1971]
+Dim FPPO2 As String = [1974]
+Dim PPI As String = [675]
+Dim PP As String = [2216]
+Dim FPPO3 As String = [1977]
+Dim FPPO4 As String = [1980]
+Dim State As String = [14]
+Dim PPPTMC As String = [1947]
+Dim MATPP As String = [2829]
+Dim PPP As String = [1948]
+Dim TMC1 As String = [1972]
+Dim PPP1 As String = [1973]
+Dim TMC2 As String = [1975]
+Dim PPP2 As String = [1976]
+Dim TMC3 As String = [1978]
+Dim PPP3 As String = [1979]
+Dim TMC4 As String = [1981]
+Dim PPP4 As String = [1982]
+
+'Adjust Prepay Term for states exceeding maximum
+'Cap IL, MI, and MN at 3-years
+If (RPT.contains("4 Year") Or RPT.contains("5 Year")) And ([14] = "IL" Or [14] = "MI") Then
+    RPT = "3 Years"
+    [2964] = "3 Years"
+    'Cap NC at 3-years if loan amount <= $300k
+Else If (RPT.contains("4 Year") Or RPT.contains("5 Year")) And [14] = "NC" And [#2] <= 100000 Then
+    RPT = "3 Years"
+    [2964] = "3 Years"
+    'Cap RI purchases at 1-year
+Else If Not (RPT.contains("1 Year") Or RPT.contains("None") Or isempty(RPT)) And [14] = "RI" And [19] = "Purchase" Then
+    RPT = "1 Year"
+    [2964] = "1 Year"
+End If
+
+
+'Prohibited States or when Prepay is waived or for prohibited programs & occupancy
+'updated 6/14/24 EAbbinante (MLD-8291) - added KS
+If Match(State,"AK","DE","KS","NM") >= 0 Or RPT = "None" Or isempty(RPT) Or [1811] <> "Investor" Or Not [1401].StartsWith("N") Or (State= "NC" And [1811] <> "Investor" And Not [1401].StartsWith("N")) Then
+    PPI = "N"
+    PP = "N"
+    MATPP = ""
+    PPBO = ""
+    RPT = "None"
+    PC = 0
+    'Clear all other Prepay Data
+    MATPP = ""
+    PPBO = ""
+    FPPO = ""
+    PPPTMC = ""
+    PPP = ""
+    FPPO1 = ""
+    TMC1 = ""
+    PPP1 = ""
+    FPPO2 = ""
+    TMC2 = ""
+    PPP2 = ""
+    FPPO3 = ""
+    TMC3 = ""
+    PPP3 = ""
+    FPPO4 = ""
+    TMC4 = ""
+    PPP4 = ""
+    
+    'Standard Prepay Allowed States and PA loans > $278204, CO Refi loans APR < 12%, and Virgina loans >= $75000, SC allowed if loan > $630k* changes annually, WY allowed is APR<18%
+    'Updated 3/27/2020 JGillis per JDeluca that standard prepay is based on 6 months interest on 80% of the balance
+    'updated 2/25/2022 Cjimenez per MLD54888 to apply Standard prepay on NC nonQM investor loan amount >300k
+    'updated 3/22/2022 CarJimenez - added Maine per MLD-5554
+    'updated 11/16/22 JGillis - added DC as state guide updated
+    'updated 12/19/23 PAleman (MLD-7564) - removed PA Loan Amount restriction; added SC Loan Amount updates to use $690,000 from 7/1/22 through 6/30/24
+    'updated 4/26/24 EAbbinante (MLD-8009) - added SC loan amount to use $765,000 on app dates on or after 7/1/24
+    'updated 6/14/24 EAbbinante (MLD-8291) - removed KS, RI 1-year, made SC & WY less restrictive & made PA more restrictive
+Else If RPT <> "None" And (Match(State,"AL", "AR", "AZ", "CA", "CO", "CT", "DC", "FL", "GA", "HI", "IA", "ID", "IN", "KY", "LA", "MA", "MD", "ME", "MO", "MT", "ND", "NE", "NH", "NV", "NY", "OK", "OR", "SC", "SD", "TN", "TX", "UT", "VT", "WA", "WI", "WV", "WY") >= 0) Or (State = "MN" And [3331] = "Jumbo") Or (State = "NC" And [1401].StartsWith("N") And [1811]="Investor" And [#2]>100000) Or (State = "OH" And [#16] >= 3 And [#16] <= 4) Or (State = "PA" And [#16] <= 2 And [#2] > 312159 And [@748] >= #1/1/2024#) Or (State = "PA" And [#16] <= 2 And [#2] > 319777 And [@748] >= #1/1/2025#) Or (State = "PA" And [#16] >= 3) Or (State = "VA" And [#2] >= 75000) Or (State = "RI" And RPT <> "1 Year") Then
+    PPI = "Y"
+    PP = "Y"
+    MATPP = 6
+    PPBO = "Unpaid Balance"
+    PC = 15  '6 Months Interest
+    FPPO = "Hard"
+    PPPTMC = ""
+    PPP = [#3]*.400   '6 months interest on 80% of the balance
+    FPPO1 = ""
+    TMC1 = ""
+    PPP1 = ""
+    FPPO2 = ""
+    TMC2 = ""
+    PPP2 = ""
+    FPPO3 = ""
+    TMC3 = ""
+    PPP3 = ""
+    FPPO4 = ""
+    TMC4 = ""
+    PPP4 = ""
+    If isempty(RPT) Or RPT.Contains ("5 Year") Then
+        RPT = "5 Years"
+        PPPTMC = 60
+    Else If RPT.Contains ("4 Year") Then
+        PPPTMC = 48
+    Else If RPT.Contains ("3 Year") Then
+        PPPTMC = 36
+    Else If RPT.Contains ("2 Year") Then
+        PPPTMC = 24
+    Else If RPT = "1 Year" Then
+        PPPTMC = 12
+    End If
+'Unlock and Lock to recalculate prepay amount on CD
+        Fields.Lock("RE88395.X315")
+        Fields.UnLock("RE88395.X315")
+
+    
+    '3/2/1 States -- IL has 8% note rate max
+    'Else If (Match(State,"AR","LA","KY","MS") >= 0 And RPT <> "None") Or
+Else If RPT <> "None" And (State = "MS" Or (State = "IL" And [#3] <= 8)) Then
+    If isempty(RPT) Or RPT.Contains ("5 Year") Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Unpaid Balance"
+        RPT = "5 Years"
+        PC = 50  '5%/4%/3%/2%/1%
+        'Soft Prepay for IL
+        If State = "IL" Then
+            FPPO = "Soft"
+            FPPO1 = "Soft"
+            FPPO2 = "Soft"
+            FPPO3 = ""
+            FPPO4 = ""
+        Else
+            FPPO = "Hard"
+            FPPO1 = "Hard"
+            FPPO2 = "Hard"
+            FPPO3 = "Hard"
+            FPPO4 = "Hard"
+        End If
+        PPPTMC = 12
+        PPP = 5
+        TMC1 = 12
+        PPP1 = 4
+        TMC2 = 12
+        PPP2 = 3
+        TMC3 = 12
+        PPP3 = 2
+        TMC4 = 12
+        PPP4 = 1
+    Else If RPT.Contains ("4 Year") Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Unpaid Balance"
+        RPT = "4 Years"
+        PC = 48  '4%/3%/2%/1%
+        'Soft Prepay for IL
+        If State = "IL" Then
+            FPPO = "Soft"
+            FPPO1 = "Soft"
+            FPPO2 = "Soft"
+            FPPO3 = ""
+        Else
+            FPPO = "Hard"
+            FPPO1 = "Hard"
+            FPPO2 = "Hard"
+            FPPO3 = "Hard"
+        End If
+        PPPTMC = 12
+        PPP = 4
+        TMC1 = 12
+        PPP1 = 3
+        TMC2 = 12
+        PPP2 = 2
+        TMC3 = 12
+        PPP3 = 1
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    Else If RPT.Contains ("3 Year") Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Unpaid Balance"
+        RPT = "3 Years"
+        PC = 41  '3%/2%/1%
+        'Soft Prepay for IL
+        If State = "IL" Then
+            FPPO = "Soft"
+            FPPO1 = "Soft"
+            FPPO2 = "Soft"
+        Else
+            FPPO = "Hard"
+            FPPO1 = "Hard"
+            FPPO2 = "Hard"
+        End If
+        PPPTMC = 12
+        PPP = 3
+        TMC1 = 12
+        PPP1 = 2
+        TMC2 = 12
+        PPP2 = 1
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    Else If RPT.Contains ("2 Year") Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Unpaid Balance"
+        PC = 30  '3%/2%
+        'Soft Prepay for IL
+        If State = "IL" Then
+            FPPO = "Soft"
+            FPPO1 = "Soft"
+        Else
+            FPPO = "Hard"
+            FPPO1 = "Hard"
+        End If
+        PPPTMC = 12
+        PPP = 2
+        TMC1 = 12
+        PPP1 = 1
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    Else If RPT = "1 Year" Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Unpaid Balance"
+        PC = 22  '3%
+        'Soft Prepay for IL
+        If State = "IL" Then
+            FPPO = "Soft"
+        Else
+            FPPO = "Hard"
+        End If
+        PPPTMC = 12
+        PPP = 1
+        FPPO1 = ""
+        TMC1 = ""
+        PPP1 = ""
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    End If
+'Unlock and Lock to recalculate prepay amount on CD
+        Fields.Lock("RE88395.X315")
+        Fields.UnLock("RE88395.X315")
+
+    
+    'Michigan is 1% of amount prepaid
+Else If State = "MI" And RPT <> "None" Then
+    If isempty(RPT) Or RPT.Contains ("3 Year") Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Amount Prepaid"
+        RPT = "3 Years"
+        FPPO = "Hard"
+        PPPTMC = 36
+        PPP = 1
+        Fields.UnLock("RE88395.X315")
+        Fields.Lock("RE88395.X315")
+        [RE88395.X315] = [#2]*([#1948]/100)
+        PC = 38  '1%/1%/1%
+        FPPO1 = ""
+        TMC1 = ""
+        PPP1 = ""
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    Else If RPT.Contains ("2 Year") Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Amount Prepaid"
+        FPPO = "Hard"
+        PPPTMC = 24
+        PPP = 1
+        Fields.UnLock("RE88395.X315")
+        Fields.Lock("RE88395.X315")
+        [RE88395.X315] = [#2]*([#1948]/100)
+        PC = 26  '1%/1%
+        FPPO1 = ""
+        TMC1 = ""
+        PPP1 = ""
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    Else If RPT = "1 Year" Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Amount Prepaid"
+        FPPO = "Hard"
+        PPPTMC = 12
+        PPP = 1
+        Fields.UnLock("RE88395.X315")
+        Fields.Lock("RE88395.X315")
+        [RE88395.X315] = [#2]*([#1948]/100)
+        PC = 20  '1%
+        FPPO1 = ""
+        TMC1 = ""
+        PPP1 = ""
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    End If
+
+    'NC - loan amount <= $100k is 2%
+Else If State = "NC" And [#2] <= 100000 Then
+    If RPT.Contains ("3 Years") Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Amount Prepaid"
+        PC = 21
+        FPPO = "Hard"
+        PPPTMC = "36"
+        PPP = 2
+        FPPO1 = ""
+        TMC1 = ""
+        PPP1 = ""
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    Else If RPT.Contains ("2 Year") Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Amount Prepaid"
+        PC = 21
+        FPPO = "Hard"
+        PPPTMC = "24"
+        PPP = 2
+        FPPO1 = ""
+        TMC1 = ""
+        PPP1 = ""
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    Else If RPT = "1 Year" Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Amount Prepaid"
+        PC = 21
+        FPPO = "Hard"
+        PPPTMC = "12"
+        PPP = 2
+        FPPO1 = ""
+        TMC1 = ""
+        PPP1 = ""
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    Else If Left([2964], 1) > "3" Then
+        PPI = "N"
+        PP = "N"
+        MATPP = ""
+        PPBO = ""
+        RPT = "None"
+        MATPP = ""
+        PPBO = ""
+        FPPO = ""
+        PPPTMC = ""
+        PPP = ""
+        FPPO1 = ""
+        TMC1 = ""
+        PPP1 = ""
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    End If
+    Fields.UnLock("RE88395.X315")
+    Fields.Lock("RE88395.X315")
+    [RE88395.X315] = [#2]*([#1948]/100)
+    
+    'NJ - allow prepayment penalties in some NJ loans - Jean6/24/21 as per MLD-5106
+    'Updated 6/20/24 EAbbinante - as per MLD-8291
+Else If State = "NJ" And [1401].StartsWith("N") And [1811]="Investor" And ([608]="AdjustableRate" Or [1861]="A Corporation" Or ([608]="Fixed" And [#3] <= 6.000)) Then
+    PPI = "Y"
+    PP = "Y"
+    MATPP = 6
+    PC = 15	'6 Months Interest
+    PPBO = "Unpaid Balance"
+    FPPO = "Hard"
+    PPPTMC = ""
+    PPP = [#3]*.400   '6 months interest on 80% of the balance
+    FPPO1 = ""
+    TMC1 = ""
+    PPP1 = ""
+    FPPO2 = ""
+    TMC2 = ""
+    PPP2 = ""
+    FPPO3 = ""
+    TMC3 = ""
+    PPP3 = ""
+    FPPO4 = ""
+    TMC4 = ""
+    PPP4 = ""
+    If isempty(RPT) Or RPT.Contains ("5 Year") Then
+        RPT = "5 Years"
+        PPPTMC = 60
+    Else If RPT.Contains ("4 Year") Then
+        PPPTMC = 48
+    Else If RPT.Contains ("3 Year") Then
+        PPPTMC = 36
+    Else If RPT.Contains ("2 Year") Then
+        PPPTMC = 24
+    Else If RPT = "1 Year" Then
+        PPPTMC = 12
+    End If
+'Unlock and Lock to recalculate prepay amount on CD
+        Fields.Lock("RE88395.X315")
+        Fields.UnLock("RE88395.X315")
+
+    
+    'Ohio Is 1% Of original balance If loan size over $89261 (*changes annually); Jean 3/20/19: added $91466 Or greater If closing In 2019
+    '2020 update; Jean 06/12/20 MLD-4193 no penalty on loan amounts less than $92,566
+    '2021 update; Jean 03/16/21 MLD-4878 no penalty on loan amounts less than $93,119
+    '2022 update; Kellie 01/06/22 MLD5054 no penalty on loan amounts less than $98,619
+    '2023 update; PAleman 12/19/23 MLD-7564 no penalty on loan amounts less than $107,633
+    '2024 update; EAbbinante 6/14/24 MLD-8291 no penalty on loan amounts less than $110,223
+Else If State = "OH" And [#16] <= 2 And RPT <> "None" Then
+    If Not IsEmpty([748]) And [@748]<#1/1/2019# And [#2] < 89261 Then
+        RPT = "None"
+    ElseIf [@748]>=#1/1/2019# And [@748]<#1/1/2020# And [#2] < 91466 Then
+        RPT = "None"
+    ElseIf [@748]>=#1/1/2020# And [@748]<#1/1/2021# And [#2] < 92566 Then
+        RPT = "None"
+    ElseIf [@748]>=#1/1/2021# And [@748]<#1/1/2022# And [#2] < 93119 Then
+        RPT = "None"
+    ElseIf [@748]>=#1/1/2022# And [@748]<#1/1/2023# And [#2] < 98619 Then
+        RPT = "None"
+    ElseIf [@748]>=#1/1/2023# And [#2] < 107633 Then
+        RPT = "None"
+    ElseIf [@748]>=#1/1/2024# And [#2] < 110223 Then
+        RPT = "None"
+    End If
+    
+    If isempty(RPT) Or RPT.Contains ("5 Year") Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Original Principal Amount"
+        RPT = "5 Years"
+        FPPO = "Hard"
+        PPPTMC = 60
+        PPP = 1
+        PC = 38  '1%/1%/1%
+        FPPO1 = ""
+        TMC1 = ""
+        PPP1 = ""
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    Else If RPT.Contains ("4 Year") Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Original Principal Amount"
+        RPT = "4 Years"
+        FPPO = "Hard"
+        PPPTMC = 48
+        PPP = 1
+        Fields.UnLock("RE88395.X315")
+        Fields.Lock("RE88395.X315")
+        [RE88395.X315] = [#2]*([#1948]/100)
+        PC = 26  '1%/1%
+        FPPO1 = ""
+        TMC1 = ""
+        PPP1 = ""
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    Else If RPT.Contains ("3 Year") Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Original Principal Amount"
+        RPT = "3 Years"
+        FPPO = "Hard"
+        PPPTMC = 36
+        PPP = 1
+        Fields.UnLock("RE88395.X315")
+        Fields.Lock("RE88395.X315")
+        [RE88395.X315] = [#2]*([#1948]/100)
+        PC = 26  '1%/1%
+        FPPO1 = ""
+        TMC1 = ""
+        PPP1 = ""
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    Else If RPT.Contains ("2 Year") Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Original Principal Amount"
+        RPT = "2 Years"
+        FPPO = "Hard"
+        PPPTMC = 24
+        PPP = 1
+        Fields.UnLock("RE88395.X315")
+        Fields.Lock("RE88395.X315")
+        [RE88395.X315] = [#2]*([#1948]/100)
+        PC = 26  '1%/1%
+        FPPO1 = ""
+        TMC1 = ""
+        PPP1 = ""
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    Else If RPT = "1 Year" Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Original Principal Amount"
+        FPPO = "Hard"
+        PPPTMC = 12
+        PPP = 1
+        Fields.UnLock("RE88395.X315")
+        Fields.Lock("RE88395.X315")
+        [RE88395.X315] = [#2]*([#1948]/100)
+        PC = 20  '1%
+        FPPO1 = ""
+        TMC1 = ""
+        PPP1 = ""
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    End If
+    
+    'Rhode Island - added 6/14/24 EAbbinante (MLD-8291)
+Else If State = "RI" And RPT = "1 Year" And ([19] = "Purchase" Or [19].Contains ("Refi")) Then
+    PPI = "Y"
+    PP = "Y"
+    MATPP = 0
+    PPBO = "Unpaid Balance"
+    PC = 21  '2%
+    FPPO = "Hard"
+    PPPTMC = 12
+    PPP = 2
+    FPPO1 = ""
+    TMC1 = ""
+    PPP1 = ""
+    FPPO2 = ""
+    TMC2 = ""
+    PPP2 = ""
+    FPPO3 = ""
+    TMC3 = ""
+    PPP3 = ""
+    FPPO4 = ""
+    TMC4 = ""
+    PPP4 = ""
+'Unlock and Lock to recalculate prepay amount on CD
+        Fields.Lock("RE88395.X315")
+        Fields.UnLock("RE88395.X315")
+
+    
+    'Virginia is 1% of Unpaid Balance and limited to 36 months if under $75k
+Else If State = "VA" And [#2] < 75000 And RPT <> "None" Then
+    If isempty(RPT) Or RPT.Contains ("5 Year") Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Unpaid Balance"
+        RPT = "5 Years"
+        FPPO = "Hard"
+        PPPTMC = 60
+        PPP = 1
+        PC = 38  '1%/1%/1%
+        FPPO1 = ""
+        TMC1 = ""
+        PPP1 = ""
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    Else If RPT.Contains ("4 Year") Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Unpaid Balance"
+        RPT = "4 Years"
+        FPPO = "Hard"
+        PPPTMC = 48
+        PPP = 1
+        PC = 26  '1%/1%
+        FPPO1 = ""
+        TMC1 = ""
+        PPP1 = ""
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    Else If RPT.Contains ("3 Year") Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Unpaid Balance"
+        RPT = "3 Years"
+        FPPO = "Hard"
+        PPPTMC = 36
+        PPP = 1
+        PC = 26  '1%/1%
+        FPPO1 = ""
+        TMC1 = ""
+        PPP1 = ""
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    Else If RPT.Contains ("2 Year") Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Unpaid Balance"
+        RPT = "2 Years"
+        FPPO = "Hard"
+        PPPTMC = 24
+        PPP = 1
+        PC = 26  '1%/1%
+        FPPO1 = ""
+        TMC1 = ""
+        PPP1 = ""
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    Else If RPT = "1 Year" Then
+        PPI = "Y"
+        PP = "Y"
+        MATPP = 0
+        PPBO = "Unpaid Balance"
+        RPT = "1 Year"
+        FPPO = "Hard"
+        PPPTMC = 12
+        PPP = 1
+        PC = 20  '1%
+        FPPO1 = ""
+        TMC1 = ""
+        PPP1 = ""
+        FPPO2 = ""
+        TMC2 = ""
+        PPP2 = ""
+        FPPO3 = ""
+        TMC3 = ""
+        PPP3 = ""
+        FPPO4 = ""
+        TMC4 = ""
+        PPP4 = ""
+    End If
+'Unlock and Lock to recalculate prepay amount on CD
+        Fields.Lock("RE88395.X315")
+        Fields.UnLock("RE88395.X315")
+
+    
+    'Any other situations default to no prepay
+Else
+    PPI = "N"
+    PP = "N"
+    MATPP = ""
+    PPBO = ""
+    RPT = "None"
+    'Clear all other Prepay Data
+    MATPP = ""
+    PPBO = ""
+    FPPO = ""
+    PPPTMC = ""
+    PPP = ""
+    FPPO1 = ""
+    TMC1 = ""
+    PPP1 = ""
+    FPPO2 = ""
+    TMC2 = ""
+    PPP2 = ""
+    FPPO3 = ""
+    TMC3 = ""
+    PPP3 = ""
+    FPPO4 = ""
+    TMC4 = ""
+    PPP4 = ""
+End If
+
+'Set PPP fields --!!!
+[2964] = RPT
+[2830] = PPBO
+[1946] = FPPO
+[1971] = FPPO1
+[1974] = FPPO2
+[675] = PPI
+[2216] = PP
+[1977] = FPPO3
+[1980] = FPPO4
+[1947] = PPPTMC
+[2829] = MATPP
+[1948] = PPP
+[1972] = TMC1
+[1973] = PPP1
+[1975] = TMC2
+[1976] = PPP2
+[1978] = TMC3
+[1979] = PPP3
+[1981] = TMC4
+[1982] = PPP4
+
+'Copy Prepay Term to Lock Field
+[2217] = RPT
+[CX.PREPAYCODE] = PC
+
+'Unlock the HMDA Prepay field so that it calculates automatically - RETIRED, NEW LOGIC BELOW
+'Fields.Unlock("HMDA.X82")
+
+'HMDA - Update and Lock the Prepay and Business/Commercial Purpose for Investment Property
+If [675] = "Y" And [1811]="Investor" Then
+    Fields.Lock("HMDA.X82")
+    [HMDA.X82]="NA"
+    Fields.Lock("HMDA.X58")
+    [HMDA.X58]="Primarily for a business or commercial purpose"
+Else
+    'Unlock the HMDA Prepay field so that it calculates automatically
+    Fields.Unlock("HMDA.X82")
+    Fields.Unlock("HMDA.X58")
+End If

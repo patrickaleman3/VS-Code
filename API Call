@@ -1,0 +1,80 @@
+async function assignUserToMilestoneRole(roleName) {
+  const loan = await elli.script.getObject("loan");
+  const http = await elli.script.getObject("http");
+  const auth = await elli.script.getObject("auth");
+
+  // Get your Access Token
+  const { access_token } = await auth.getAccessToken();
+
+  if (!access_token) {
+    throw new Error("Access token is undefined or empty.");
+  } else {
+    console.log("Access Token:", access_token);
+  }
+
+  // Get the current loan ID
+  const loanId = await loan.getField("GUID");
+  console.log("Loan GUID:", loanId);
+
+  try {
+    // Fetch user details
+    const userResponse = await http.get("https://api.elliemae.com/encompass/v3/loans/" + loanId + "/milestoneFreeRoles",
+      "Bearer " + access_token);
+
+    if (!userResponse.ok) {
+      throw new Error(`Error fetching user details: ${userResponse.statusText}`);
+    } else {
+      console.log("Fetch Details:", userResponse);
+    }
+
+    const authUser = await auth.getUser();
+    const currentUserId = await authUser.id;
+    console.log("UserID:", currentUserId);
+
+    //loop array and find Due Diligence
+    var myArray = userResponse.body;
+    var target;
+    for (let i = 0; i < myArray.length; i++) {
+      if (myArray[i].loanAssociate.role.entityName === roleName) {
+        target = i;
+        break;
+      }
+    }
+
+    console.log("Target: ", target);
+
+    // Construct the payload to update the milestone-free role.
+    const milestoneFreeRoleId = userResponse.body[target].id;
+    const msFreeRoleName = userResponse.body[target].loanAssociate.role.entityName;
+    console.log("Role ID:", milestoneFreeRoleId);
+    console.log("Role:", msFreeRoleName);
+
+    // Perform the PATCH request to update the free role.
+    const postResp = await http.patch("https://api.elliemae.com/encompass/v3/loans/" + loanId + "/milestoneFreeRoles",
+      [
+        {
+          "id": milestoneFreeRoleId,
+          "loanAssociate": {
+            "loanAssociateType": "User",
+            "user": {
+              "entityId": currentUserId,
+              "entityType": "User"
+            }
+          }
+        }
+      ]
+      , "Bearer " + access_token);
+
+    if (!postResp.ok) {
+      throw new Error(`Error updating milestone free role: ${postResp.statusText}`);
+    }
+
+    // Handle success: Notify the user and refresh the loan data.
+    alert("The " + roleName + " has been successfully updated in the File Contacts.");
+
+  } catch (error) {
+    // Handle API errors.
+    console.error('API call failed:', error);
+    alert("Failed to update " + roleName + " in File Contacts. Contact an administrator for assistance.");
+  }
+}

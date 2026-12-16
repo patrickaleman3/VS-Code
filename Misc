@@ -1,0 +1,102 @@
+function form_load(ctrl) { 
+  reasonOptions("type1_Dropdown","reason1_Dropdown","Yes");
+  reasonOptions("type2_Dropdown","reason2_Dropdown","Yes");
+  reasonOptions("type3_Dropdown","reason3_Dropdown","Yes");
+  reasonOptions("type4_Dropdown","reason4_Dropdown","Yes");
+}
+
+function type1_Dropdown_change(ctrl) { 
+  reasonOptions("type1_Dropdown","reason1_Dropdown","No");
+}
+
+function type2_Dropdown_change(ctrl) { 
+  reasonOptions("type2_Dropdown","reason2_Dropdown","No");
+}
+
+function type3_Dropdown_change(ctrl) { 
+  reasonOptions("type3_Dropdown","reason3_Dropdown","No");
+}
+
+function type4_Dropdown_change(ctrl) { 
+  reasonOptions("type4_Dropdown","reason4_Dropdown","No");
+}
+
+async function reasonOptions(ddId,reasonId,formLoad) {
+  var ddType = await elli.script.getObject(ddId);
+  var ddReason = await elli.script.getObject(reasonId);
+  var ddValue = await ddType.value();
+  var fLoad = await formLoad;
+  
+  if (fLoad === "No") {
+    await ddReason.value("");
+  }
+  
+  const prList = [
+    {key: "", value: ""},
+    {key: "Cashout Not Allowed", value: "Cashout Not Allowed"},
+    {key: "Excess Lender Credit", value: "Excess Lender Credit"},
+    {key: "Loan Amount Miscalculated", value: "Loan Amount Miscalculated"},
+    {key: "Not Reflected in FiServ", value: "Not Reflected in FiServ"},
+    {key: "Tolerance Cure", value: "Tolerance Cure"},
+    {key: "LVA Funding Fee Refund", value: "VA Funding Fee Refund"},
+    {key: "VA Unallowable Fee Refund", value: "VA Unallowable Fee Refund"},
+    {key: "Recording Fee Refund", value: "Recording Fee Refund"},
+    {key: "SC Attorney Fee", value: "SC Attorney Fee"},
+    {key: "VA IRRRL Recoupment", value: "VA IRRRL Recoupment"}
+    ];
+    
+  const cureList = [
+    {key: "", value: ""},
+    {key: "MI Error", value: "MI Error"},
+    {key: "Repairs", value: "Repairs"},
+    {key: "NTB", value: "NTB"},
+    {key: "Regulatory", value: "Regulatory"}
+    ];
+    
+  let prOptions = await prList.map( x =>{  
+    let entry = { value: x, key: x };
+    return entry;
+  });  
+  
+  let cureOptions = await cureList.map( y =>{
+    let entry2 = { value: y, key: y };
+    return entry2;
+    });
+  
+  if (ddValue === "") {
+    await ddReason.value("");
+    await ddReason.disabled(true);
+  } else if (ddValue === "Principal Reduction") {
+    await ddReason.options(prList);
+    await ddReason.disabled(false);
+  } else if (ddValue === "Cure") {
+    await ddReason.options(cureList);
+    await ddReason.disabled(false);
+  }
+}
+
+async function totalAmountCalc() {
+  var amt1 = await elli.script.getObject("amount1_TextBox");
+  var amt2 = await elli.script.getObject("amount2_TextBox");
+  var amt3 = await elli.script.getObject("amount3_TextBox");
+  var amt4 = await elli.script.getObject("amount4_TextBox");
+  var totalAmt = await elli.script.getObject("totalAmount_TextBox");
+  
+  var amt1Value = await amt1.value();
+  var value1 = amt1Value ?? 0;
+  var amt2Value = await amt2.value();
+  var value2 = amt2Value ?? 0;
+  var amt3Value = await amt3.value();
+  var value3 = amt3Value ?? 0;
+  var amt4Value = await amt4.value();
+  var value4 = amt4Value ?? 0;
+  
+  var calcTotal = value1 + value2 + value3 + value4;
+  
+  await totalAmt.value(calcTotal);
+}
+
+function amount1_TextBox_change(ctrl) { 
+  totalAmountCalc();
+}
+

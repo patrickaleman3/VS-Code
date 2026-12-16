@@ -1,0 +1,98 @@
+async function startRMInitialTask() {
+    taskUpdate("RM Audit - Initial Collateral", "icStart_Button", "icStatus_TextBox");
+
+}
+
+//taskUpdate("PC Audit - TRID");
+
+async function taskUpdate(taskName, buttonId, statusId) {
+    const loan = await elli.script.getObject("loan");
+    const http = await elli.script.getObject("http");
+    const auth = await elli.script.getObject("auth");
+
+    //Get the button & status control ID
+    var startButton = elli.script.getObject(buttonId);
+    var statusTB = elli.script.getObject(statusId);
+
+    //perform task updates ONLY if status is blank
+    if (statusTB.value() === "") {
+
+        //Get Access Token
+        const { access_token } = await auth.getAccessToken();
+
+        if (!access_token) {
+            throw new Error("Access token is undefined or empty.");
+        } else {
+            console.log("Access token: ", access_token);
+        }
+
+        //Get Loan ID
+        const loanId = await loan.getField("GUID");
+        console.log("Loan GUID: ", loanId);
+
+        try {
+            //Get all tasks
+            const taskResponse = await http.get("https://api.elliemae.com/workflow/v1/tasks?loanid=" + loanId + "&metadata=true",
+                "Bearer " + access_token);
+
+            if (!taskResponse.ok) {
+                throw new Error(`Error fetching api details: ${taskResponse.statusText}`);
+            } else {
+                console.log("Fetch Details:", taskResponse);
+            }
+
+            //Loop array to find task data 
+            var myArray = taskResponse.body;
+            var target = -1;
+            for (let i = 0; i < myArray.length; i++) {
+                if (myArray[i].name === taskName && myArray[i].status === "NOT_STARTED") {
+                    target = i;
+                    break;
+                }
+            }
+
+            if (target === -1) {
+                throw new Error("Error fetching target task ID.");
+            } else {
+                console.log("Target: ", target);
+            }
+
+            //Get Task ID
+            const taskId = await taskResponse.body[target].id;
+            console.log("Task ID: ", taskId);
+
+            //Get current user in loan file
+            const authUser = await auth.getUser();
+            const currentUserId = "paleman" //await authUser.id;
+            console.log("UserID:", currentUserId);
+
+            //Perform PATCH request to update task status/assignee
+            const postResp = await http.patch("https://api.elliemae.com/workflow/v1/tasks/" + taskId,
+                {
+                    "status": "IN_PROGRESS",
+                    "assignee": {
+                        "entityId": currentUserId,
+                        "entityType": "urn:elli:encompass:user"
+                    }
+                }
+                , "Bearer " + access_token);
+
+            if (!postResp.ok) {
+                throw new Error(`Error updating task details: ${postResp.statusText}`);
+            }
+
+            //Success Alert
+            alert('Updates Complete! Please proceed to the Workflow Tasks tool to begin your audit.');
+            startButton.disabled(true);
+            statusTB.value("In Progress");
+
+
+        } catch (error) {
+            // Handle API errors.
+            console.error('API call failed:', error);
+            alert('Failed to make updates. Contact an administrator for assistance.');
+        }
+    } else {
+        alert("The RM Audit - Initial Collateral has already started or has been compelted. Please review the Workflow Tasks tools for details.");
+    }
+}

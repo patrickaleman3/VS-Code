@@ -1,0 +1,292 @@
+IgnoreValidationErrors
+
+Dim currentmo As Integer = Month(Today)
+Dim currentday As Integer = Day(Today)
+Dim currentyr As Integer = Year(Today)
+
+Dim Sec5aName As String = "DATAVERIFY"
+Dim Sec5aAdd As String = "250 E. BROAD ST., SUITE 2100"
+Dim Sec5aCty As String = "COLUMBUS"
+Dim Sec5aSt As String = "OH"
+Dim Sec5aZip As String = "43215"
+Dim Sec5dName As String = "CARRINGTON MORTGAGE SERVICES, LLC"
+Dim Sec5dTel As String = "8002594120"
+Dim Sec5dAdd As String = "1600 SOUTH DOUGLASS ROAD"
+Dim Sec5dCty As String = "ANAHEIM"
+Dim Sec5dSt As String = "CA"
+Dim Sec5dZip As String = "92806"
+
+'Default CMS and Data Verify Info and Form Type
+'[IRS4506.X92] = "Oct2022"
+[IR0108] = Sec5aName
+[IR0110] = Sec5aAdd
+[IR0111] = Sec5aCty
+[IR0112] = Sec5aSt
+[IR0113] = Sec5aZip
+[IR0179] = Sec5dName
+[IR0180] = Sec5dTel
+[IR0181] = Sec5dAdd
+[IR0182] = Sec5dCty
+[IR0183] = Sec5dSt
+[IR0184] = Sec5dZip
+[IR0208] = Sec5aName
+[IR0210] = Sec5aAdd
+[IR0211] = Sec5aCty
+[IR0212] = Sec5aSt
+[IR0213] = Sec5aZip
+[IR0279] = Sec5dName
+[IR0280] = Sec5dTel
+[IR0281] = Sec5dAdd
+[IR0282] = Sec5dCty
+[IR0283] = Sec5dSt
+[IR0284] = Sec5dZip
+
+'Default 4506-C Info
+'4506-C (1040) Borrower Info
+If Not IsEmpty([4000]) Then
+    [IR0101] = "Borrower"
+    [IR0193] = "4506-COct2022"
+    [IR0102] = [4000]
+    [IR0168] = [4001]
+    [IR0103] = [4002]
+    [IR0104] = [65]
+    [IR0139] = [4000]
+    [IR0140] = [4002]
+    [IR0135] = [FR0104]
+    [IR0136] = [FR0106]
+    [IR0137] = [FR0107]
+    [IR0138] = [FR0108]
+    [IR0159] = "N"
+    [IR0150] = "N"
+    [IR0124] = "1040"
+    '[IRS4506.X46] = ""
+    [IR0148] = "Y"
+    [IR0127] = [66]
+    [IR0106] = ""
+    [IR0169] = ""
+    [IR0107] = ""
+    [IR0105] = ""
+    
+    If Not IsEmpty([3142]) Then
+        'Check if App date is on or after 4/15
+        If currentmo>4 Or (currentmo=4 And currentday>=15) Then
+            [IR0125] = New Date(currentyr-1, 12, 31)
+            [IR0126] = New Date(currentyr-2, 12, 31)
+            [IR0129] = New Date(currentyr-3, 12, 31)
+        Else
+            [IR0125] = New Date(currentyr-2, 12, 31)
+            [IR0126] = New Date(currentyr-3, 12, 31)
+            [IR0129] = New Date(currentyr-4, 12, 31)
+        End If
+    End If
+    
+    '4506-C (W2) Borrower Info
+    [IR0201] = "Borrower"
+    [IR0293] = "4506-COct2022"
+    [IR0202] = [4000]
+    [IR0268] = [4001]
+    [IR0203] = [4002]
+    [IR0204] = [65]
+    [IR0239] = [4000]
+    [IR0240] = [4002]
+    [IR0235] = [FR0104]
+    [IR0236] = [FR0106]
+    [IR0237] = [FR0107]
+    [IR0238] = [FR0108]
+    [IR0224] = "W2"
+    [IR0248] = ""
+    [IR0250] = "Y"
+    [IR0227] = [66]
+    [IR0206] = ""
+    [IR0269] = ""
+    [IR0207] = ""
+    [IR0205] = ""
+End If
+
+If currentmo>4 Or (currentmo=4 And currentday>=15) Then
+    [IR0225] = New Date(currentyr-1, 12, 31)
+    [IR0226] = New Date(currentyr-2, 12, 31)
+    [IR0229] = New Date(currentyr-3, 12, 31)
+Else
+    [IR0225] = New Date(currentyr-2, 12, 31)
+    [IR0226] = New Date(currentyr-3, 12, 31)
+    [IR0229] = New Date(currentyr-4, 12, 31)
+End If
+
+'4506-C (1040) Co-Borrower Info
+If Not IsEmpty([4004]) Then
+    [IR0301] = "CoBorrower"
+    [IR0393] = "4506-COct2022"
+    [IR0302] = [4004]
+    [IR0368] = [4005]
+    [IR0303] = [4006]
+    [IR0304] = [97]
+    [IR0339] = [4004]
+    [IR0340] = [4006]
+    [IR0335] = [FR0204]
+    [IR0336] = [FR0206]
+    [IR0337] = [FR0207]
+    [IR0338] = [FR0208]
+    [IR0359] = "N"
+    [IR0350] = "N"
+    [IR0324] = "1040"
+    '[IRS4506.X46] = ""
+    [IR0348] = "Y"
+    [IR0327] = [98]
+    [IR0306] = ""
+    [IR0369] = ""
+    [IR0307] = ""
+    [IR0305] = ""
+        
+    If Not IsEmpty([3142]) Then
+        'Check if App date is on or after 4/15
+        If currentmo>4 Or (currentmo=4 And currentday>=15) Then
+            [IR0325] = New Date(currentyr-1, 12, 31)
+            [IR0326] = New Date(currentyr-2, 12, 31)
+            [IR0329] = New Date(currentyr-3, 12, 31)
+        Else
+            [IR0325] = New Date(currentyr-2, 12, 31)
+            [IR0326] = New Date(currentyr-3, 12, 31)
+            [IR0329] = New Date(currentyr-4, 12, 31)
+        End If
+    End If
+    
+    '4506-C (W2) Co-Borrower Info
+    [IR0401] = "CoBorrower"
+    [IR0493] = "4506-COct2022"
+    [IR0402] = [4004]
+    [IR0468] = [4005]
+    [IR0403] = [4006]
+    [IR0404] = [97]
+    [IR0439] = [4004]
+    [IR0440] = [4006]
+    [IR0435] = [FR0204]
+    [IR0436] = [FR0206]
+    [IR0437] = [FR0207]
+    [IR0438] = [FR0208]
+    [IR0424] = "W2"
+    [IR0448] = ""
+    [IR0450] = "Y"
+    [IR0427] = [98]
+    [IR0406] = ""
+    [IR0469] = ""
+    [IR0407] = ""
+    [IR0405] = ""
+        
+    'Default CMS and Data Verify Info and Form Type
+   '[IRS4506.X92] = "Oct2022"
+    [IR0308] = Sec5aName
+    [IR0310] = Sec5aAdd
+    [IR0311] = Sec5aCty
+    [IR0312] = Sec5aSt
+    [IR0313] = Sec5aZip
+    [IR0379] = Sec5dName
+    [IR0380] = Sec5dTel
+    [IR0381] = Sec5dAdd
+    [IR0382] = Sec5dCty
+    [IR0383] = Sec5dSt
+    [IR0384] = Sec5dZip
+    [IR0408] = Sec5aName
+    [IR0410] = Sec5aAdd
+    [IR0411] = Sec5aCty
+    [IR0412] = Sec5aSt
+    [IR0413] = Sec5aZip
+    [IR0479] = Sec5dName
+    [IR0480] = Sec5dTel
+    [IR0481] = Sec5dAdd
+    [IR0482] = Sec5dCty
+    [IR0483] = Sec5dSt
+    [IR0484] = Sec5dZip
+
+    If currentmo>4 Or (currentmo=4 And currentday>=15) Then
+        [IR0425] = New Date(currentyr-1, 12, 31)
+        [IR0426] = New Date(currentyr-2, 12, 31)
+        [IR0429] = New Date(currentyr-3, 12, 31)
+    Else
+        [IR0425] = New Date(currentyr-2, 12, 31)
+        [IR0426] = New Date(currentyr-3, 12, 31)
+        [IR0429] = New Date(currentyr-4, 12, 31)
+    End If
+
+'Clear Co-Borrower Info if Co-Borrower removed
+Else
+    If IsEmpty([4004]) Then
+        [IR0301] = ""
+        [IR0393] = ""
+        [IR0302] = ""
+        [IR0368] = ""
+        [IR0303] = ""
+        [IR0304] = ""
+        [IR0339] = ""
+        [IR0340] = ""
+        [IR0335] = ""
+        [IR0336] = ""
+        [IR0337] = ""
+        [IR0338] = ""
+        [IR0359] = ""
+        [IR0350] = ""
+        [IR0324] = ""
+        '[IRS4506.X46] = ""
+        [IR0348] = ""
+        [IR0327] = ""
+        [IR0306] = ""
+        [IR0369] = ""
+        [IR0307] = ""
+        [IR0305] = ""
+        
+        [IR0325] = Nothing
+        [IR0326] = Nothing
+        [IR0329] = Nothing
+        
+        '4506-C (W2) Co-Borrower Info
+        [IR0401] = ""
+        [IR0493] = ""
+        [IR0402] = ""
+        [IR0468] = ""
+        [IR0403] = ""
+        [IR0404] = ""
+        [IR0439] = ""
+        [IR0440] = ""
+        [IR0435] = ""
+        [IR0436] = ""
+        [IR0437] = ""
+        [IR0438] = ""
+        [IR0424] = ""
+        [IR0448] = ""
+        [IR0450] = ""
+        [IR0427] = ""
+        [IR0406] = ""
+        [IR0469] = ""
+        [IR0407] = ""
+        [IR0405] = ""
+            
+        'Default CMS and Data Verify Info and Form Type
+        '[IRS4506.X92] = "Oct2022"
+        [IR0308] = ""
+        [IR0310] = ""
+        [IR0311] = ""
+        [IR0312] = ""
+        [IR0313] = ""
+        [IR0379] = ""
+        [IR0380] = ""
+        [IR0381] = ""
+        [IR0382] = ""
+        [IR0383] = ""
+        [IR0384] = ""
+        [IR0408] = ""
+        [IR0410] = ""
+        [IR0411] = ""
+        [IR0412] = ""
+        [IR0413] = ""
+        [IR0479] = ""
+        [IR0480] = ""
+        [IR0481] = ""
+        [IR0482] = ""
+        [IR0483] = ""
+        [IR0484] = ""
+
+        [IR0425] = Nothing
+        [IR0426] = Nothing
+        [IR0429] = Nothing
+    End If
+End If

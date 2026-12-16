@@ -1,0 +1,26 @@
+<!-- AmcRoundRobin.csproj : the project file. It tells .NET what to build and which packages to download. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>                 <!-- .NET 10 (LTS). Must match dotnetVersion in infra/main.bicep -->
+    <AzureFunctionsVersion>v4</AzureFunctionsVersion>          <!-- Azure Functions runtime version 4 -->
+    <OutputType>Exe</OutputType>                               <!-- "isolated worker": the app runs as its own program -->
+    <Nullable>enable</Nullable>                                <!-- compiler warns about possible null values -->
+    <ImplicitUsings>enable</ImplicitUsings>                    <!-- common "using" lines are added automatically -->
+    <RootNamespace>AmcRoundRobin</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Package versions can be updated to the latest if the build complains. -->
+    <PackageReference Include="Azure.Data.Tables" Version="12.9.1" />                                   <!-- Azure Table Storage (rotation table) -->
+    <PackageReference Include="Microsoft.Azure.Functions.Worker" Version="1.23.0" />                    <!-- Azure Functions worker -->
+    <PackageReference Include="Microsoft.Azure.Functions.Worker.Sdk" Version="1.17.4" />                <!-- build tooling for the worker -->
+    <PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Http" Version="3.2.0" />     <!-- HTTP trigger (the webhook) -->
+    <PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Timer" Version="4.3.1" />    <!-- timer trigger (the sweep) -->
+    <PackageReference Include="Microsoft.ApplicationInsights.WorkerService" Version="2.22.0" />         <!-- logging to Azure -->
+    <PackageReference Include="Microsoft.Azure.Functions.Worker.ApplicationInsights" Version="1.4.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Copy these config files next to the built program. local.settings.json is never published (it holds secrets). -->
+    <None Update="host.json"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></None>
+    <None Update="local.settings.json"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory><CopyToPublishDirectory>Never</CopyToPublishDirectory></None>
+  </ItemGroup>
+</Project>

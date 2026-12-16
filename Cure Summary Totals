@@ -1,0 +1,285 @@
+'1100 cure summary calc
+IgnoreValidationErrors
+Dim CureZero As Double
+Dim CureTen As Double
+Dim TenPercentCurrentTotal As Double
+Dim TenPercentBaselineTotal As Double
+
+CureZero = 0.00
+CureTen = 0.00
+
+If [CX.SERVICEPROVIDER1].Contains("Affiliate") Then
+    If [#NEWHUD.X952] > [#CX.BASELINE.20] Then
+        CureZero = CureZero + ([#NEWHUD.X952] - [#CX.BASELINE.20])
+    End If
+ElseIf [CX.SERVICEPROVIDER1].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X952] - [#CX.BASELINE.20])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X952]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.20]
+End If
+
+If [CX.SERVICEPROVIDER2].Contains("Affiliate") Then
+    If [#NEWHUD.X961] > [#CX.BASELINE.21] Then
+        CureZero = CureZero + ([#NEWHUD.X961] - [#CX.BASELINE.21])
+    End If
+ElseIf [CX.SERVICEPROVIDER2].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X961] - [#CX.BASELINE.21])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X961]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.21]
+End If
+
+If [CX.SERVICEPROVIDER3].Contains("Affiliate") Then
+    If [#NEWHUD.X970] > [#CX.BASELINE.22] Then
+        CureZero = CureZero + ([#NEWHUD.X970] - [#CX.BASELINE.22])
+    End If
+ElseIf [CX.SERVICEPROVIDER3].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X970] - [#CX.BASELINE.22])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X970]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.22]
+End If
+
+If [CX.SERVICEPROVIDER4].Contains("Affiliate") Then
+    If [#NEWHUD.X979] > [#CX.BASELINE.23] Then
+        CureZero = CureZero + ([#NEWHUD.X979] - [#CX.BASELINE.23])
+    End If
+ElseIf [CX.SERVICEPROVIDER4].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X979] - [#CX.BASELINE.23])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X979]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.23]
+End If
+
+If [CX.SERVICEPROVIDER5].Contains("Affiliate") Then
+    If [#NEWHUD.X988] > [#CX.BASELINE.24] Then
+        CureZero = CureZero + ([#NEWHUD.X988] - [#CX.BASELINE.24])
+    End If
+ElseIf [CX.SERVICEPROVIDER5].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X988] - [#CX.BASELINE.24])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X988]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.24]
+End If
+
+If [CX.SERVICEPROVIDER6].Contains("Affiliate") Then
+    If [#NEWHUD.X997] > [#CX.BASELINE.25] Then
+        CureZero = CureZero + ([#NEWHUD.X997] - [#CX.BASELINE.25])
+    End If
+ElseIf [CX.SERVICEPROVIDER6].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X997] - [#CX.BASELINE.25])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X997]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.25]
+End If
+
+If [CX.SERVICEPROVIDER7].Contains("Affiliate") Then
+    If [#NEWHUD2.X11] > [#CX.BASELINE.26] Then
+        CureZero = CureZero + ([#NEWHUD2.X11] - [#CX.BASELINE.26])
+    End If
+ElseIf [CX.SERVICEPROVIDER7].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD2.X11] - [#CX.BASELINE.26])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD2.X11]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.26]
+End If
+
+If [CX.SERVICEPROVIDER8].Contains("Affiliate") Then
+    If [#NEWHUD2.X14] > [#CX.BASELINE.27] Then
+        CureZero = CureZero + ([#NEWHUD2.X14] - [#CX.BASELINE.27])
+    End If
+ElseIf [CX.SERVICEPROVIDER8].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD2.X14] - [#CX.BASELINE.27])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD2.X14]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.27]
+End If
+
+If [CX.SERVICEPROVIDER9].Contains("Affiliate") Then
+    If [#NEWHUD.X808] > [#CX.BASELINE.28] Then
+        CureZero = CureZero + ([#NEWHUD.X808] - [#CX.BASELINE.28])
+    End If
+ElseIf [CX.SERVICEPROVIDER9].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X808] - [#CX.BASELINE.28])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X808]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.28]
+End If
+
+If [CX.SERVICEPROVIDER10].Contains("Affiliate") Then
+    If [#NEWHUD.X810] > [#CX.BASELINE.29] Then
+        CureZero = CureZero + ([#NEWHUD.X810] - [#CX.BASELINE.29])
+    End If
+ElseIf [CX.SERVICEPROVIDER10].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X810] - [#CX.BASELINE.29])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X810]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.29]
+End If
+
+If [CX.SERVICEPROVIDER11].Contains("Affiliate") Then
+    If [#NEWHUD.X812] > [#CX.BASELINE.30] Then
+        CureZero = CureZero + ([#NEWHUD.X812] - [#CX.BASELINE.30])
+    End If
+ElseIf [CX.SERVICEPROVIDER11].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X812] - [#CX.BASELINE.30])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X812]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.30]
+End If
+
+If [CX.SERVICEPROVIDER12].Contains("Affiliate") Then
+    If [#NEWHUD.X814] > [#CX.BASELINE.31] Then
+        CureZero = CureZero + ([#NEWHUD.X814] - [#CX.BASELINE.31])
+    End If
+ElseIf [CX.SERVICEPROVIDER12].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X814] - [#CX.BASELINE.31])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X814]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.31]
+End If
+
+If [CX.SERVICEPROVIDER13].Contains("Affiliate") Then
+    If [#NEWHUD.X816] > [#CX.BASELINE.32] Then
+        CureZero = CureZero + ([#NEWHUD.X816] - [#CX.BASELINE.32])
+    End If
+ElseIf [CX.SERVICEPROVIDER13].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X816] - [#CX.BASELINE.32])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X816]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.32]
+End If
+
+If [CX.SERVICEPROVIDER14].Contains("Affiliate") Then
+    If [#NEWHUD.X818] > [#CX.BASELINE.33] Then
+        CureZero = CureZero + ([#NEWHUD.X818] - [#CX.BASELINE.33])
+    End If
+ElseIf [CX.SERVICEPROVIDER14].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X818] - [#CX.BASELINE.33])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X818]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.33]
+End If
+
+'Removing per MLD-9099 - Owners Title not applicable to any tolerances
+'If [CX.SERVICEPROVIDER15].Contains("Affiliate") Then
+'    If [#NEWHUD.X572] > [#CX.BASELINE.34] Then
+'        CureZero = CureZero + ([#NEWHUD.X572] - [#CX.BASELINE.34])
+'    End If
+'ElseIf [CX.SERVICEPROVIDER15].Contains("CMS Service") Then
+'    CureTen = CureTen + ([#NEWHUD.X572] - [#CX.BASELINE.34])
+'    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X572]
+'    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.34]
+'End If
+
+If [CX.SERVICEPROVIDER16].Contains("Affiliate") Then
+    If [#NEWHUD.X639] > [#CX.BASELINE.35] Then
+        CureZero = CureZero + ([#NEWHUD.X639] - [#CX.BASELINE.35])
+    End If
+ElseIf [CX.SERVICEPROVIDER16].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X639] - [#CX.BASELINE.35])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X639]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.35]
+End If
+
+If [CX.SERVICEPROVIDER17].Contains("Affiliate") Then
+    If [#NEWHUD.X640] > [#CX.BASELINE.36] Then
+        CureZero = CureZero + ([#NEWHUD.X640] - [#CX.BASELINE.36])
+    End If
+ElseIf [CX.SERVICEPROVIDER17].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X640] - [#CX.BASELINE.36])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X640]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.36]
+End If
+
+If [CX.SERVICEPROVIDER18].Contains("Affiliate") Then
+    If [#NEWHUD.X641] > [#CX.BASELINE.37] Then
+        CureZero = CureZero + ([#NEWHUD.X641] - [#CX.BASELINE.37])
+    End If
+ElseIf [CX.SERVICEPROVIDER18].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X641] - [#CX.BASELINE.37])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X641]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.37]
+End If
+
+If [CX.SERVICEPROVIDER19].Contains("Affiliate") Then
+    If [#NEWHUD.X215] > [#CX.BASELINE.38] Then
+        CureZero = CureZero + ([#NEWHUD.X215] - [#CX.BASELINE.38])
+    End If
+ElseIf [CX.SERVICEPROVIDER19].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X215] - [#CX.BASELINE.38])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X215]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.38]
+End If
+
+If [CX.SERVICEPROVIDER20].Contains("Affiliate") Then
+    If [#NEWHUD.X216] > [#CX.BASELINE.39] Then
+        CureZero = CureZero + ([#NEWHUD.X216] - [#CX.BASELINE.39])
+    End If
+ElseIf [CX.SERVICEPROVIDER20].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X216] - [#CX.BASELINE.39])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X216]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.39]
+End If
+
+If [CX.SERVICEPROVIDER21].Contains("Affiliate") Then
+    If [#1763] > [#CX.BASELINE.40] Then
+        CureZero = CureZero + ([#1763] - [#CX.BASELINE.40])
+    End If
+ElseIf [CX.SERVICEPROVIDER21].Contains("CMS Service") Then
+    CureTen = CureTen + ([#1763] - [#CX.BASELINE.40])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#1763]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.40]
+End If
+
+If [CX.SERVICEPROVIDER22].Contains("Affiliate") Then
+    If [#1768] > [#CX.BASELINE.41] Then
+        CureZero = CureZero + ([#1768] - [#CX.BASELINE.41])
+    End If
+ElseIf [CX.SERVICEPROVIDER22].Contains("CMS Service") Then
+    CureTen = CureTen + ([#1768] - [#CX.BASELINE.41])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#1768]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.41]
+End If
+
+If [CX.SERVICEPROVIDER23].Contains("Affiliate") Then
+    If [#1773] > [#CX.BASELINE.42] Then
+        CureZero = CureZero + ([#1773] - [#CX.BASELINE.42])
+    End If
+ElseIf [CX.SERVICEPROVIDER23].Contains("CMS Service") Then
+    CureTen = CureTen + ([#1773] - [#CX.BASELINE.42])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#1773]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.42]
+End If
+
+If [CX.SERVICEPROVIDER24].Contains("Affiliate") Then
+    If [#1778] > [#CX.BASELINE.43] Then
+        CureZero = CureZero + ([#1778] - [#CX.BASELINE.43])
+    End If
+ElseIf [CX.SERVICEPROVIDER24].Contains("CMS Service") Then
+    CureTen = CureTen + ([#1778] - [#CX.BASELINE.43])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#1778]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.43]
+End If
+
+If [CX.SERVICEPROVIDER25].Contains("Affiliate") Then
+    If [#NEWHUD.X1604] > [#CX.BASELINE.44] Then
+        CureZero = CureZero + ([#NEWHUD.X1604] - [#CX.BASELINE.44])
+    End If
+ElseIf [CX.SERVICEPROVIDER25].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X1604] - [#CX.BASELINE.44])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X1604]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.44]
+End If
+
+If [CX.SERVICEPROVIDER26].Contains("Affiliate") Then
+    If [#NEWHUD.X1612] > [#CX.BASELINE.45] Then
+        CureZero = CureZero + ([#NEWHUD.X1612] - [#CX.BASELINE.45])
+    End If
+ElseIf [CX.SERVICEPROVIDER26].Contains("CMS Service") Then
+    CureTen = CureTen + ([#NEWHUD.X1612] - [#CX.BASELINE.45])
+    TenPercentCurrentTotal = TenPercentCurrentTotal + [#NEWHUD.X1612]
+    TenPercentBaselineTotal = TenPercentBaselineTotal + [#CX.BASELINE.45]
+End If
+
+'CureZero equals total difference between total 0 tolerance fees and baseline - For Affiliates negative amounts are disregarded
+'TenPercentCurrentTotal equals total of 10% tolerance fees
+'CureTen equals total difference between total 10% tolerance fees and total baselines
+'TenPercentBaselineTotal equals total of 10% baselines
+
+If CureZero > 0.00 Then
+    [CX.CURE.TITLE.0] = CureZero
+Else [CX.CURE.TITLE.0] = 0.00
+End If
+
+[CX.CURE.TITLE.10] = (TenPercentCurrentTotal - (TenPercentBaselineTotal * 1.10))
+If [#CX.CURE.TITLE.10] < 0.00 Then
+    [CX.CURE.TITLE.10] = 0.00
+End If

@@ -1,0 +1,38 @@
+Dim channel As String = Macro.GetField("2626")
+Dim branch As String = Macro.GetField("CX.BRANCHCHANNEL")
+Dim lType As String = Macro.GetField("1172")
+Dim purp As String = Macro.GetField("19")
+Dim pType As String = Macro.GetField("1553")
+
+If (channel = "Retail" Or channel.Contains("Wholesale") Or branch.Contains("Non-Del")) Then
+	btnUSDAVerif.Enabled = True
+End If
+
+If Macro.GetField("Task.Completed.Verify Subject Address Matches Prelim, FHAC, Appraisal, Flood Cert, Insurance, USPS") = "Y" Then
+	CheckBox12X.Checked = True
+End If
+
+If Macro.GetField("Task.Completed.Purchase Price matches Contract/Addendums") = "Y" Then
+	CheckBox38X.Checked = True
+End If
+
+If purp <> "Purchase" Then
+	CheckBox38X.Enabled = False
+End If
+
+If Macro.GetField("Task.Completed.Affixation Affidavit signed by Funding Manager and overnighted to settlement agent") = "Y" Then
+	CheckBox45X.Checked = True
+End If
+
+'Task: Affixation Affidavit signed by Funding Manager and overnighted to settlement  - Manufactured Only
+If pType = "Manufactured Housing Single Wide" Or pType = "Manufactured Housing Multiwide" Then
+	CheckBox45X.Enabled = True
+End If
+
+If Macro.GetField("Task.Completed.Verify Flood Zone and Flood Insurance if required") = "Y" Then
+	CheckBox24X.Checked = True
+End If
+
+If Macro.GetField("Task.Completed.Property Taxes & Insurance are Current or Paid Through Proceeds") = "Y" Then
+	CheckBox22X.Checked = True
+End If

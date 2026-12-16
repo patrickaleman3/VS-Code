@@ -1,0 +1,36 @@
+Dim product = [1401]
+Dim amortType = [608]
+Dim caseNumber = [1040]
+Dim buydown = [425]
+Dim propertyType = [1553]
+
+'203H condo/non-condo
+If product.Contains("203H") Then
+    If propertyType.Contains("Condo") And Not caseNumber.Contains("-734") Then
+        Fail("FHA Case Number does not have correct ADP Code.  For 203h loans on Condominiums, the Case Number should end in -734. Please correct in order to proceed.")
+    Else If Not propertyType.Contains("Condo") And Not caseNumber.Contains("-703") Then
+        Fail("FHA Case Number does not have correct ADP Code. For 203h loans that are not Condominiums, the Case Number should end in -703. Please correct in order to proceed.")
+    End If
+    
+    '203k and buydowns on condo/non-condo
+Else If product.Contains("203K") Or buydown = "Y" Then
+    If product.Contains("203K") And Not caseNumber.Contains("-702") Then
+        Fail("FHA Case Number does not have correct ADP Code.  For 203k loans, the Case Number should end in -702.  Please correct in order to proceed.")
+    Else If buydown = "Y" And Not propertyType.Contains("Condo") And Not caseNumber.Contains("-796") Then
+        Fail("FHA Case Number does not have correct ADP Code.  For Buydown loans that are not Condominiums, the Case Number should end in -796.  Please correct in order to proceed.")
+    Else If buydown = "Y" And propertyType.Contains("Condo") And Not caseNumber.Contains("-797") Then
+        Fail("FHA Case Number does not have correct ADP Code.  For Buydown loans on Condominiums, the Case Number should end in -797.  Please correct in order to proceed.")
+    End If
+    
+    'Fix and ARM Condos and non-condos
+Else
+    If amortType <> "AdjustableRate" And propertyType.Contains("Condo") And Not caseNumber.Contains("-734") Then
+        Fail("FHA Case Number does not have correct ADP Code.  For Fixed Rate Condominiums, the Case Number should end in -734.  Please correct in order to proceed.")
+    Else If amortType <> "AdjustableRate" And Not propertyType.Contains("Condo") And Not caseNumber.Contains("-703") Then
+        Fail("FHA Case Number does not have correct ADP Code.  For Fixed Rate properties that are not Condominiums, the Case Number should end in -703.  Please correct in order to proceed.")
+    Else If amortType = "AdjustableRate" And propertyType.Contains("Condo") And Not caseNumber.Contains("-731") Then
+        Fail("FHA Case Number does not have correct ADP Code.  For ARM Rate Condominiums, the Case Number should end in -731.  Please correct in order to proceed.")
+    Else If amortType = "AdjustableRate" And Not propertyType.Contains("Condo") And Not caseNumber.Contains("-729") Then
+        Fail("FHA Case Number does not have correct ADP Code.  For ARM Rate properties that are not Condominiums, the Case Number should end in -729.  Please correct in order to proceed.")
+    End If
+End If

@@ -1,0 +1,280 @@
+IIf
+(
+  [NEWHUD.X1076] = "",
+  "",
+  IIf
+  (
+    (
+    Not LCase([NEWHUD.X1076]).Contains("vylla")
+    And
+    LCase([NEWHUD.X202]).Contains("vylla")
+  )
+  Or
+  LCase([NEWHUD.X1076]).Contains("vylla"),
+    "Affiliate",
+    IIf
+    (
+      (
+        [2626] = "Banked - Retail" And
+        [19].Contains ( "Refinance" )
+        And
+        (
+          Not IsEmpty ( [3152] )
+          And
+          [3152] <= "6/18/2024"
+        )
+      )
+      And
+      (
+        LCase ( [NEWHUD.X1076] )
+        .Contains ( "pcn" )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        .Contains ( "chronos" )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        .Contains ( "first american" )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        .Contains ( "title365" )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        .Contains ( "westcor" )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        .Contains ( "vantage" )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        .Contains ( "pc law" )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        .Contains ( "smolar" )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        .Contains ( "stewart" )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        .Contains ( "ultra" )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        .Contains ( "amerititle" )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        .Contains ( "timio" )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        .Contains ( "kevin schmitt" )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        .Contains ( "meridian" )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        .Contains ( "old republic" )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        .Contains ( "solidifi" )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        .Contains ( "title clearing and escrow" )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        =LCase ( [CX.SERVPROSNAP.1] )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        =LCase ( [CX.SERVPROSNAP.2] )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        =LCase ( [CX.SERVPROSNAP.3] )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        =LCase ( [CX.SERVPROSNAP.4] )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        =LCase ( [CX.SERVPROSNAP.5] )
+        Or
+        LCase ( [NEWHUD.X1076] )
+        =LCase ( [CX.SERVPROSNAP.6] )
+      )
+      ,
+      "CMS Service Provider",
+      IIf
+      (
+        (
+          IsEmpty ( [3152] )
+          Or
+          [3152] > "6/18/2024"
+        )
+        And
+        (
+          LCase ( [NEWHUD.X1076] )
+          .Contains ( "westcor" )
+          Or
+          LCase ( [NEWHUD.X202] )
+          .Contains ( "westcor" )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          .Contains ( "pc law" )
+          Or
+          LCase ( [NEWHUD.X202] )
+          .Contains ( "pc law" )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          .Contains ( "stewart" )
+          Or
+          LCase ( [NEWHUD.X202] )
+          .Contains ( "stewart" )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          .Contains ( "timio" )
+          Or
+          LCase ( [NEWHUD.X202] )
+          .Contains ( "timio" )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          .Contains ( "kevin schmitt" )
+          Or
+          LCase ( [NEWHUD.X202] )
+          .Contains ( "kevin schmitt" )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          .Contains ( "snapdocs" )
+          Or
+          LCase ( [NEWHUD.X202] )
+          .Contains ( "snapdocs" )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          .Contains ( "cusa" )
+          Or
+          LCase ( [NEWHUD.X202] )
+          .Contains ( "cusa" )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          .Contains ( "closing usa" )
+          Or
+          LCase ( [NEWHUD.X202] )
+          .Contains ( "closing usa" )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          .Contains ( "closingusa" )
+          Or
+          LCase ( [NEWHUD.X202] )
+          .Contains ( "closingusa" )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          .Contains ( "smolar" )
+          Or
+          LCase ( [NEWHUD.X202] )
+          .Contains ( "smolar" )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          .Contains ( "holler" )
+          Or
+          LCase ( [NEWHUD.X202] )
+          .Contains ( "holler" )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          .Contains ( "McDonnel" )
+          Or
+          LCase ( [NEWHUD.X202] )
+          .Contains ( "McDonnel" )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          .Contains ( "BC Law" )
+          Or
+          LCase ( [NEWHUD.X202] )
+          .Contains ( "BC Law" )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          .Contains ( "PC Law" )
+          Or
+          LCase ( [NEWHUD.X202] )
+          .Contains ( "PC Law" )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          .Contains ( "Law Offices of William E. Fair LLC" )
+          Or
+          LCase ( [NEWHUD.X202] )
+          .Contains ( "Law Offices of William E. Fair LLC" )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          =LCase ( [CX.SERVPROSNAP.1] )
+          Or
+          LCase ( [NEWHUD.X202] )
+          =LCase ( [CX.SERVPROSNAP.1] )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          =LCase ( [CX.SERVPROSNAP.2] )
+          Or
+          LCase ( [NEWHUD.X202] )
+          =LCase ( [CX.SERVPROSNAP.2] )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          =LCase ( [CX.SERVPROSNAP.3] )
+          Or
+          LCase ( [NEWHUD.X202] )
+          =LCase ( [CX.SERVPROSNAP.3] )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          =LCase ( [CX.SERVPROSNAP.4] )
+          Or
+          LCase ( [NEWHUD.X202] )
+          =LCase ( [CX.SERVPROSNAP.4] )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          =LCase ( [CX.SERVPROSNAP.5] )
+          Or
+          LCase ( [NEWHUD.X202] )
+          =LCase ( [CX.SERVPROSNAP.5] )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          =LCase ( [CX.SERVPROSNAP.6] )
+          Or
+          LCase ( [NEWHUD.X202] )
+          =LCase ( [CX.SERVPROSNAP.6] )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          =LCase ( [CX.SERVPROSNAP.7] )
+          Or
+          LCase ( [NEWHUD.X202] )
+          =LCase ( [CX.SERVPROSNAP.7] )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          =LCase ( [CX.SERVPROSNAP.8] )
+          Or
+          LCase ( [NEWHUD.X202] )
+          =LCase ( [CX.SERVPROSNAP.8] )
+        )
+        ,
+        "CMS Service Provider",
+        IIf
+        (
+          Not IsEmpty ( [3152] )
+          And
+          [3152] <= "6/18/2024" And
+          LCase ( [NEWHUD.X1076] )
+          .Contains ( "pcn" )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          =LCase ( [CX.SERVPROSNAP.1] )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          =LCase ( [CX.SERVPROSNAP.2] )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          =LCase ( [CX.SERVPROSNAP.3] )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          =LCase ( [CX.SERVPROSNAP.4] )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          =LCase ( [CX.SERVPROSNAP.5] )
+          Or
+          LCase ( [NEWHUD.X1076] )
+          =LCase ( [CX.SERVPROSNAP.6] ),
+          "CMS Service Provider",
+          "Borr Select - Non Service Provider"
+        )
+      )
+    )
+  )
+)

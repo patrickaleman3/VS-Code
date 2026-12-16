@@ -1,0 +1,39 @@
+Dim state As String = Macro.GetField("14")
+Dim lien As String = Macro.GetField("420")
+
+If Macro.GetField("CX.PRODCENTER") = "Wholesale - ProcessIQ" Then
+	GroupBox12.Visible = FALSE
+	ZeroBoPaidPanel.Visible = FALSE
+	Checkbox22.Visible = FALSE
+	GroupBox14.Visible = FALSE
+Else
+	CategoryBox12.Visible = TRUE
+	ZeroBoPaidPanel.Visible = TRUE
+	Checkbox22.Visible = TRUE
+	GroupBox14.Visible = TRUE
+End If
+
+If state <> "CA" Then
+	GroupBox2.Visible = FALSE
+End If
+
+If state = "MI" And lien = "SecondLien" Then
+	GroupBox19.Position = New Point(585, 958)
+    GroupBox19.Visible = TRUE
+	CheckBox10.Visible = TRUE
+	CheckBox11.Visible = FALSE
+ElseIf state = "UT" And lien = "SecondLien" Then
+	GroupBox19.Position = New Point(585, 958)
+    GroupBox19.Visible = TRUE
+	CheckBox11.Visible = TRUE
+	CheckBox10.Visible = FALSE
+Else
+	GroupBox19.Visible = FALSE
+End If
+
+Dim zPersonas as String = Loan.Session.GetCurrentUser().Personas.ToString()
+If zPersonas.Contains("R SL Mgr") Or zPersonas.Contains("Administrator") Then
+	CheckBox103.Enabled = True
+Else
+	CheckBox103.Enabled = False
+End If

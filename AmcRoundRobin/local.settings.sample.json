@@ -1,0 +1,19 @@
+{
+  "IsEncoded": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+
+    "Encompass__BaseUrl": "https://api.elliemae.com",
+    "Encompass__InstanceId": "BExxxxxxxx",
+    "Encompass__ClientId": "",
+    "Encompass__ClientSecret": "",
+    "Encompass__ApiUserName": "",
+    "Encompass__ApiUserPassword": "",
+    "Encompass__WebhookSigningKey": "",
+
+    "Rotation__StorageConnection": "UseDevelopmentStorage=true",
+    "Rotation__SeedAmcs": "Accurate Group,Think Lattice,ServiceLink",
+    "Rotation__SweepSchedule": "0 */15 * * * *"
+  }
+}

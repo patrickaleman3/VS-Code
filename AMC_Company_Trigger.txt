@@ -1,0 +1,86 @@
+Encompass Field Triggers for AMC assignment (two triggers)
+=======================================================================
+TRIGGER 1  target field: CX.AMC.RULE
+TRIGGER 2  target field: CX.AMC.COMPANY
+Both fire on: 1401, 14, 2626, 1172, CX.BRANCHREGION, 2352
+
+How it fits together:
+ - Both triggers stop (keep the current value) once [2352] is not empty (appraisal ordered).
+ - TRIGGER 2 sets CX.AMC.COMPANY instantly for every fixed-AMC case, and blank for VA / no match.
+ - For a ROUND ROBIN loan, TRIGGER 1 sets CX.AMC.RULE = "ROUND ROBIN" and TRIGGER 2 clears CX.AMC.COMPANY.
+   The Azure service then fills CX.AMC.COMPANY (the same AMC again if the loan was assigned before).
+ - Put CX.AMC.RULE and CX.AMC.COMPANY on the Admin Functions screen. Make CX.AMC.COMPANY read-only.
+
+Assumptions to verify:
+ - [2352] is the field that is non-empty once the appraisal is ordered
+ - [2626] Wholesale dropdown text is "Banked - Wholesale"
+ - A trigger may read its own target field (the "keep current value" lines: [CX.AMC.RULE] / [CX.AMC.COMPANY])
+ - VA on Retail Agency and Wholesale returns blank (pending business response)
+ - Wholesale with no/other region returns blank (pending business response)
+ - Retail Agency with a blank state returns blank (so it does not consume a round-robin turn too early)
+ - Verify "&" concatenation, nested IF/THEN/ELSE/END IF and InStr/Left are accepted in your instance
+=======================================================================
+
+---- TRIGGER 1 : CX.AMC.RULE ----
+IF [2352] <> "" THEN
+  [CX.AMC.RULE]
+ELSE
+  IF [2626] = "Banked - Retail" AND Left([1401], 1) <> "N" AND [1401] <> "" AND [1172] <> "VA" AND [14] <> "" AND InStr(",CA,FL,GA,CT,UT,MD,RI,WA,WY,AZ,NC,ID,OK,OR,IL,TX,PA,NJ,NV,DC,NY,SC,CO,LA,TN,MI,OH,MO,MN,IN,NH,MS,KS,", "," & [14] & ",") = 0 THEN
+    "ROUND ROBIN"
+  ELSE
+    ""
+  END IF
+END IF
+---- END TRIGGER 1 ----
+
+---- TRIGGER 2 : CX.AMC.COMPANY ----
+IF [2352] <> "" THEN
+  [CX.AMC.COMPANY]
+ELSE
+  IF [2626] = "Banked - Retail" THEN
+    IF Left([1401], 1) = "N" THEN
+      IF InStr([1401], "INVADV") > 0 THEN
+        "Appraisal Links"
+      ELSE
+        IF InStr(",CA,FL,GA,CT,UT,MD,RI,WA,WY,AZ,NC,ID,OK,OR,IL,TX,PA,NJ,NV,DC,NY,SC,CO,LA,TN,MI,OH,MO,MN,IN,NH,MS,KS,", "," & [14] & ",") > 0 THEN
+          "Consolidated Analytics"
+        ELSE
+          "Appraisal Links"
+        END IF
+      END IF
+    ELSE
+      IF [1172] = "VA" OR [14] = "" OR [1401] = "" THEN
+        ""
+      ELSE
+        IF InStr(",CA,FL,GA,CT,UT,MD,RI,WA,WY,AZ,NC,ID,OK,OR,IL,TX,PA,NJ,NV,DC,NY,SC,CO,LA,TN,MI,OH,MO,MN,IN,NH,MS,KS,", "," & [14] & ",") > 0 THEN
+          "Consolidated Analytics"
+        ELSE
+          ""
+        END IF
+      END IF
+    END IF
+  ELSE
+    IF [2626] = "Banked - Wholesale" THEN
+      IF [1172] = "VA" THEN
+        ""
+      ELSE
+        IF [CX.BRANCHREGION] = "West" THEN
+          "PropertyRate"
+        ELSE
+          IF [CX.BRANCHREGION] = "East" THEN
+            "Appraisal Links"
+          ELSE
+            IF [CX.BRANCHREGION] = "Central" THEN
+              "ACT Appraisal"
+            ELSE
+              ""
+            END IF
+          END IF
+        END IF
+      END IF
+    ELSE
+      ""
+    END IF
+  END IF
+END IF
+---- END TRIGGER 2 ----

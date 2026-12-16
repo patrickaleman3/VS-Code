@@ -1,0 +1,129 @@
+IgnoreValidationErrors
+'Copy updated TPO Broker info to File Contacts for Broker
+[VEND.X302] = [TPO.X28]  'old field: [CX.TPO.COMPANYMANAGERNAME]
+[VEND.X305] = [TPO.X29]  'old field: [CX.TPO.COMPANYMANAGEREMAIL]
+[VEND.X303] = [TPO.X22]  'old field: [CX.TPO.COMPANYPHONE]
+[VEND.X306] = [TPO.X23]  'old field: [CX.TPO.COMPANYFAX]
+[VEND.X294] = [TPO.X18]  'old field: [CX.TPO.COMPANYADDRESS]
+[VEND.X295] = [TPO.X19]  'old field: [CX.TPO.COMPANYCITY]
+[VEND.X296] = [TPO.X20]  'old field: [CX.TPO.COMPANYSTATE]
+[VEND.X297] = [TPO.X21]  'old field: [CX.TPO.COMPANYZIP]
+[VEND.X293] = [TPO.X14]  'old field: [CX.TPO.COMPANYNAME]
+[VEND.X527] = [3237]  'as per Jeff G. added by JeanM 3-17-15
+[VEND.X300] = [3629] 'added by JeanM 3-8-18
+
+'Copy updated TPO Data to 1003 Loan Originator Section
+If ISEMPTY([TPO.X38]) Then  'old field: [CX.TPO.BRANCHNAME]
+    [324] = [TPO.X22]  'old field: [CX.TPO.COMPANYPHONE]
+    [326] = [TPO.X23]  'old field: [CX.TPO.COMPANYFAX]
+    [319] = [TPO.X18]  'old field: [CX.TPO.COMPANYADDRESS]
+    If [URLA.X188]<>[TPO.X18] Then
+        [URLA.X188] = [TPO.X18] 'new URLA field
+        [URLA.X189] = "" 'new URLA field Unit Type
+        [URLA.X190] = "" 'new URLA field Unit #
+    End If
+    [313] = [TPO.X19]  'old field: [CX.TPO.COMPANYCITY]
+    [321] = [TPO.X20]  'old field: [CX.TPO.COMPANYSTATE]
+    [323] = [TPO.X21]  'old field: [CX.TPO.COMPANYZIP]
+    [315] = [TPO.X14]  'old field: [CX.TPO.COMPANYNAME]
+Else
+    [324] = [TPO.X46]  'old field: [CX.TPO.BRANCHPHONE]
+    [326] = [TPO.X47]  'old field: [CX.TPO.BRANCHFAX]
+    [319] = [TPO.X42]  'old field: [CX.TPO.BRANCHADDRESS]
+    If [URLA.X188]<>[TPO.X42] Then
+        [URLA.X188] = [TPO.X42] 'new URLA field
+        [URLA.X189] = "" 'new URLA field Unit Type
+        [URLA.X190] = "" 'new URLA field Unit #
+    End If
+    [313] = [TPO.X43]  'old field: [CX.TPO.BRANCHCITY]
+    [321] = [TPO.X44]  'old field: [CX.TPO.COMPANYSTATE]
+    [323] = [TPO.X45]  'old field: [CX.TPO.BRANCHZIP]
+    [315] = [TPO.X38]  'old field: [CX.TPO.BRANCHNAME]
+End If
+
+'Update LO Name
+Fields.Lock("1612")
+[1612] = [TPO.X61]
+[URLA.X170] = ""
+[URLA.X171] = ""
+[URLA.X172] = ""
+[URLA.X173] = ""
+[3968] = [TPO.X63]
+[1823] = [TPO.X65]
+
+[3656] = [TPO.X14]  'old field: [CX.TPO.COMPANYNAME]
+[3657] = [3237]
+[3658] = [VEND.X528]
+[317] = [1612]
+[1407] = [TPO.X63]  'old field: [CX.TPO.LOEMAIL]
+[1406] = [1823]
+
+'Copy updated TPO info to File Contacts for Broker LP
+[VEND.X84] ="Broker Loan Processor"
+[VEND.X55] = [TPO.X74]  'old field: [CX.TPO.LPNAME]
+[VEND.X63] = [TPO.X76]  'old field: [CX.TPO.LPEMAIL]
+[VEND.X61] = [TPO.X78]  'old field: [CX.TPO.LPBUSINESSPHONE]
+[VEND.X62] = [TPO.X79]  'old field: [CX.TPO.LPBUSINESSFAX]
+[VEND.X509] = [TPO.X80]  'old field: [CX.TPO.LPCELLPHONE]
+[VEND.X56] = [TPO.X81]  'old field: [CX.TPO.LPADDRESS]
+[VEND.X57] = [TPO.X82]  'old field: [CX.TPO.LPCITY]
+[VEND.X58] = [TPO.X83]  'old field: [CX.TPO.LPSTATE]
+[VEND.X59] = [TPO.X84]  'old field: [CX.TPO.LPZIP]
+[VEND.X54] = [TPO.X14]  'old field: [CX.TPO.COMPANYNAME]
+
+'Copy updated TPO info to File Contacts for Broker LO
+[VEND.X85] ="Broker Loan Officer"
+[VEND.X65] = [TPO.X61]  'old field: [CX.TPO.LONAME]
+[VEND.X73] = [TPO.X63]  'old field: [CX.TPO.LOEMAIL]
+[VEND.X71] = [TPO.X65]  'old field: [CX.TPO.LOBUSINESSPHONE]
+[VEND.X72] = [TPO.X66]  'old field: [CX.TPO.LOBUSINESSFAX]
+[VEND.X510] = [TPO.X67]  'old field: [CX.TPO.LOCELLPHONE]
+[VEND.X66] = [TPO.X68]  'old field: [CX.TPO.LOADDRESS]
+[VEND.X67] = [TPO.X69]  'old field: [CX.TPO.LOCITY]
+[VEND.X68] = [TPO.X70]  'old field: [CX.TPO.LOSTATE]
+[VEND.X69] = [TPO.X71]  'old field: [CX.TPO.LOZIP]
+[VEND.X64] = [TPO.X14]  'old field: [CX.TPO.COMPANYNAME]
+
+'Update LE Page 3 Details
+Fields.Lock("LE3.X7")
+Fields.Lock("LE3.X8")
+Fields.Lock("LE3.X9")
+[LE3.X7] = [TPO.X63]
+[LE3.X8] = [TPO.X65]
+[LE3.X9] = [TPO.X61]
+[LE3.X23] = [TPO.X70]
+
+'If Vylla, then set licensing info from TPO screen
+If [ORGID] = "70000" Then
+    If isempty([TPO.X40]) Then
+        [3237] = [TPO.X16]
+    Else
+        [3237] = [TPO.X40]
+    End If
+End If
+
+
+
+
+Dim addname = [TPO.X61]
+
+Dim count = Ubound(Split(addname," "))
+Dim namearray = Split(addname," ")
+'Dim Firstname = namearray(0)
+'Dim Middlename = namearray(1)
+'Dim Lastname = namearray(2)
+
+[URLA.X171]=count
+
+If count = 1 Then
+    [URLA.X170] = namearray(0)
+    [URLA.X171] = ""
+    [URLA.X172] = namearray(1)
+End If
+
+If count = 2 Then
+    [URLA.X170] = namearray(0)
+    [URLA.X171] = namearray(1)
+    [URLA.X172] = namearray(2)
+End If
+

@@ -1,0 +1,281 @@
+'populate cure summary box
+IgnoreValidationErrors
+Dim Summary as String
+Dim reason = [3169]
+'Flatten Reasons
+reason = Replace(reason, vbCrLf, ", ")
+
+Summary = [CX.CURESUM.BREAKDOWN] & Chr(13)  & Chr(13)
+Summary = Summary & "Redisclosure Date: " & [@LE1.X33] & " " & Chr(13) & "Cure Summary:" & Chr(13) & "COC Reason(s):" & reason & Chr(13)
+
+'800 TOP SECTION -------------------------------------------------------------------------------------------
+
+if [#454] > [#CX.BASELINE.60] then
+Summary = Summary & "Loan Origination Fees:" & " " & [#454] - [#CX.BASELINE.60] & Chr(13)
+end if
+if [#L228] > [#CX.BASELINE.61] then
+Summary = Summary & "Application Fees:" & " " & [#L228] - [#CX.BASELINE.61] & Chr(13)
+end if
+if [#1621] > [#CX.BASELINE.62] then
+Summary = Summary & "Processing Fees:" & " " & [#1621] - [#CX.BASELINE.62] & Chr(13)
+end if
+if [#367] > [#CX.BASELINE.63] then
+Summary = Summary & "Underwriting Fees:" & " " & [#367] - [#CX.BASELINE.63] & Chr(13)
+end if
+if [#439] > [#CX.BASELINE.64] then
+Summary = Summary & "Broker Fees:" & " " & [#439] - [#CX.BASELINE.64] & Chr(13)
+end if
+if [#NEWHUD.X225] > [#CX.BASELINE.65] then
+Summary = Summary & "Broker Compensation:" & " " & [#NEWHUD.X225] - [#CX.BASELINE.65] & Chr(13)
+end if
+if [#155] > [#CX.BASELINE.66] then
+Summary = Summary & [154] & ":" & " " & [#155] - [#CX.BASELINE.66] & Chr(13)
+end if
+if [#1625] > [#CX.BASELINE.67] then
+Summary = Summary & [1627] & ":" & " " & [#1625] - [#CX.BASELINE.67] & Chr(13)
+end if
+if [#1839] > [#CX.BASELINE.68] then
+Summary = Summary & [1838] & ":" & " " & [#1839] - [#CX.BASELINE.68] & Chr(13)
+end if
+if [#1842] > [#CX.BASELINE.69] then
+Summary = Summary & [1841] & ":" & " " & [#1842] - [#CX.BASELINE.69] & Chr(13)
+end if
+if [#NEWHUD.X733] > [#CX.BASELINE.70] then
+Summary = Summary & [NEWHUD.X732] & ":" & " " & [#NEWHUD.X733] - [#CX.BASELINE.70] & Chr(13)
+end if
+if [#NEWHUD.X1237] > [#CX.BASELINE.71] then
+Summary = Summary & [NEWHUD.X1235] & ":" & " " & [#NEWHUD.X1237] - [#CX.BASELINE.71] & Chr(13)
+end if
+if [#NEWHUD.X1245] > [#CX.BASELINE.72] then
+Summary = Summary & [NEWHUD.X1243] & ":" & " " & [#NEWHUD.X1245] - [#CX.BASELINE.72] & Chr(13)
+end if
+if [#NEWHUD.X1253] > [#CX.BASELINE.73] then
+Summary = Summary & [NEWHUD.X1251] & ":" & " " & [#NEWHUD.X1253] - [#CX.BASELINE.73] & Chr(13)
+end if
+if [#NEWHUD.X1261] > [#CX.BASELINE.74] then
+Summary = Summary & [NEWHUD.X1259] & ":" & " " & [#NEWHUD.X1261] - [#CX.BASELINE.74] & Chr(13)
+end if
+if [#NEWHUD.X1269] > [#CX.BASELINE.75] then
+Summary = Summary & [NEWHUD.X1267] & ":" & " " & [#NEWHUD.X1269] - [#CX.BASELINE.75] & Chr(13)
+end if
+if [#NEWHUD.X1277] > [#CX.BASELINE.76] then
+Summary = Summary & [NEWHUD.X1275] & ":" & " " & [#NEWHUD.X1277] - [#CX.BASELINE.76] & Chr(13)
+end if
+if [#NEWHUD.X1285] > [#CX.BASELINE.77] then
+Summary = Summary & [NEWHUD.X1283] & ":" & " " & [#NEWHUD.X1285] - [#CX.BASELINE.77] & Chr(13)
+end if
+
+'800 BOTTOM SECTION --------------------------------------------------------------------------------------
+
+if [#NEWHUD2.X9] > [#CX.BASELINE.81] then
+Summary = Summary & [NEWHUD2.X7] & ":" & " " & [#NEWHUD2.X9] - [#CX.BASELINE.81] & Chr(13)
+end if
+if [#641] > [#CX.BASELINE.82] then
+Summary = Summary & "Appraisal Fee:" & " " & [#641] - [#CX.BASELINE.82] & Chr(13)
+end if
+if [#640] > [#CX.BASELINE.83] then
+Summary = Summary & "Credit Report:" & " " & [#640] - [#CX.BASELINE.83] & Chr(13)
+end if
+if [#336] > [#CX.BASELINE.84] then
+Summary = Summary & "Tax Service:" & " " & [#336] - [#CX.BASELINE.84] & Chr(13)
+end if
+if [#NEWHUD.X400] > [#CX.BASELINE.85] then
+Summary = Summary & "Flood Certification:" & " " & [#NEWHUD.X400] - [#CX.BASELINE.85] & Chr(13)
+end if
+if [#NEWHUD.X136] > [#CX.BASELINE.86] then
+Summary = Summary & [NEWHUD.X126] & ":" & " " & [#NEWHUD.X136] - [#CX.BASELINE.86] & Chr(13)
+end if
+if [#NEWHUD.X137] > [#CX.BASELINE.87] then
+Summary = Summary & [NEWHUD.X127] & ":" & " " & [#NEWHUD.X137] - [#CX.BASELINE.87] & Chr(13)
+end if
+if [#NEWHUD.X138] > [#CX.BASELINE.88] then
+Summary = Summary & [NEWHUD.X128] & ":" & " " & [#NEWHUD.X138] - [#CX.BASELINE.88] & Chr(13)
+end if
+if [#NEWHUD.X139] > [#CX.BASELINE.89] then
+Summary = Summary & [NEWHUD.X129] & ":" & " " & [#NEWHUD.X139] - [#CX.BASELINE.89] & Chr(13)
+end if
+if [#NEWHUD.X140] > [#CX.BASELINE.90] then
+Summary = Summary & [NEWHUD.X130] & ":" & " " & [#NEWHUD.X140] - [#CX.BASELINE.90] & Chr(13)
+end if
+if [#370] > [#CX.BASELINE.91] then
+Summary = Summary & [369] & ":" & " " & [#370] - [#CX.BASELINE.91] & Chr(13)
+end if
+if [#372] > [#CX.BASELINE.92] then
+Summary = Summary & [371] & ":" & " " & [#372] - [#CX.BASELINE.92] & Chr(13)
+end if
+if [#349] > [#CX.BASELINE.93] then
+Summary = Summary & [348] & ":" & " " & [#349] - [#CX.BASELINE.93] & Chr(13)
+end if
+if [#932] > [#CX.BASELINE.94] then
+Summary = Summary & [931] & ":" & " " & [#932] - [#CX.BASELINE.94] & Chr(13)
+end if
+if [#1009] > [#CX.BASELINE.95] then
+Summary = Summary & [1390] & ":" & " " & [#1009] - [#CX.BASELINE.95] & Chr(13)
+end if
+if [#NEWHUD.X1293] > [#CX.BASELINE.96] then
+Summary = Summary & [NEWHUD.X1291] & ":" & " " & [#NEWHUD.X1293] - [#CX.BASELINE.96] & Chr(13)
+end if
+if [#NEWHUD.X1301] > [#CX.BASELINE.97] then
+Summary = Summary & [NEWHUD.X1299] & ":" & " " & [#NEWHUD.X1301] - [#CX.BASELINE.97] & Chr(13)
+end if
+if [#NEWHUD.X1309] > [#CX.BASELINE.98] then
+Summary = Summary & [NEWHUD.X1307] & ":" & " " & [#NEWHUD.X1309] - [#CX.BASELINE.98] & Chr(13)
+end if
+if [#NEWHUD.X1317] > [#CX.BASELINE.99] then
+Summary = Summary & [NEWHUD.X1315] & ":" & " " & [#NEWHUD.X1317] - [#CX.BASELINE.99] & Chr(13)
+end if
+if [#NEWHUD.X1325] > [#CX.BASELINE.100] then
+Summary = Summary & [NEWHUD.X1323] & ":" & " " & [#NEWHUD.X1325] - [#CX.BASELINE.100] & Chr(13)
+end if
+if [#NEWHUD.X1333] > [#CX.BASELINE.101] then
+Summary = Summary & [NEWHUD.X1331] & ":" & " " & [#NEWHUD.X1333] - [#CX.BASELINE.101] & Chr(13)
+end if
+if [#NEWHUD.X1341] > [#CX.BASELINE.102] then
+Summary = Summary & [NEWHUD.X1339] & ":" & " " & [#NEWHUD.X1341] - [#CX.BASELINE.102] & Chr(13)
+end if
+if [#NEWHUD.X1349] > [#CX.BASELINE.103] then
+Summary = Summary & [NEWHUD.X1347] & ":" & " " & [#NEWHUD.X1349] - [#CX.BASELINE.103] & Chr(13)
+end if
+if [#NEWHUD.X1357] > [#CX.BASELINE.104] then
+Summary = Summary & [NEWHUD.X1355] & ":" & " " & [#NEWHUD.X1357] - [#CX.BASELINE.104] & Chr(13)
+end if
+if [#NEWHUD.X1365] > [#CX.BASELINE.105] then
+Summary = Summary & [NEWHUD.X1363] & ":" & " " & [#NEWHUD.X1365] - [#CX.BASELINE.105] & Chr(13)
+end if
+if [#NEWHUD.X1373] > [#CX.BASELINE.106] then
+Summary = Summary & [NEWHUD.X1371] & ":" & " " & [#NEWHUD.X1373] - [#CX.BASELINE.106] & Chr(13)
+end if
+if [#NEWHUD.X1381] > [#CX.BASELINE.107] then
+Summary = Summary & [NEWHUD.X1379] & ":" & " " & [#NEWHUD.X1381] - [#CX.BASELINE.107] & Chr(13)
+end if
+if [#NEWHUD.X1389] > [#CX.BASELINE.108] then
+Summary = Summary & [NEWHUD.X1387] & ":" & " " & [#NEWHUD.X1389] - [#CX.BASELINE.108] & Chr(13)
+end if
+if [#NEWHUD.X1397] > [#CX.BASELINE.109] then
+Summary = Summary & [NEWHUD.X1395] & ":" & " " & [#NEWHUD.X1397] - [#CX.BASELINE.109] & Chr(13)
+end if
+if [#NEWHUD.X1405] > [#CX.BASELINE.110] then
+Summary = Summary & [NEWHUD.X1403] & ":" & " " & [#NEWHUD.X1405] - [#CX.BASELINE.110] & Chr(13)
+end if
+if [#NEWHUD.X1413] > [#CX.BASELINE.111] then
+Summary = Summary & [NEWHUD.X1411] & ":" & " " & [#NEWHUD.X1413] - [#CX.BASELINE.111] & Chr(13)
+end if
+if [#554] > [#CX.BASELINE.112] then
+Summary = Summary & [410] & ":" & " " & [#554] - [#CX.BASELINE.112] & Chr(13)
+end if
+if [#NEWHUD.X657] > [#CX.BASELINE.113] then
+Summary = Summary & [NEWHUD.X656] & ":" & " " & [#NEWHUD.X657] - [#CX.BASELINE.113] & Chr(13)
+end if
+
+'1100 SECTION ---------------------------------------------------------------------------------------------
+
+if [#NEWHUD.X952] > [#CX.BASELINE.20] then
+Summary = Summary & [NEWHUD.X951] & ":" & " " & [#NEWHUD.X952] - [#CX.BASELINE.20] & Chr(13)
+end if
+if [#NEWHUD.X961] > [#CX.BASELINE.21] then
+Summary = Summary & [NEWHUD.X960] & ":" & " " & [#NEWHUD.X961] - [#CX.BASELINE.21] & Chr(13)
+end if
+if [#NEWHUD.X970] > [#CX.BASELINE.22] then
+Summary = Summary & [NEWHUD.X969] & ":" & " " & [#NEWHUD.X970] - [#CX.BASELINE.22] & Chr(13)
+end if
+if [#NEWHUD.X979] > [#CX.BASELINE.23] then
+Summary = Summary & [NEWHUD.X978] & ":" & " " & [#NEWHUD.X979] - [#CX.BASELINE.23] & Chr(13)
+end if
+if [#NEWHUD.X988] > [#CX.BASELINE.24] then
+Summary = Summary & [NEWHUD.X987] & ":" & " " & [#NEWHUD.X988] - [#CX.BASELINE.24] & Chr(13)
+end if
+if [#NEWHUD.X997] > [#CX.BASELINE.25] then
+Summary = Summary & [NEWHUD.X996] & ":" & " " & [#NEWHUD.X997] - [#CX.BASELINE.25] & Chr(13)
+end if
+if [#NEWHUD2.X11] > [#CX.BASELINE.26] then
+Summary = Summary & "Settlement Fee:" & " " & [#NEWHUD2.X11] - [#CX.BASELINE.26] & Chr(13)
+end if
+if [#NEWHUD2.X14] > [#CX.BASELINE.27] then
+Summary = Summary & "Closing Fee:" & " " & [#NEWHUD2.X14] - [#CX.BASELINE.27] & Chr(13)
+end if
+if [#NEWHUD.X808] > [#CX.BASELINE.28] then
+Summary = Summary & "Escrow Fee:" & " " & [#NEWHUD.X808] - [#CX.BASELINE.28] & Chr(13)
+end if
+if [#NEWHUD.X810] > [#CX.BASELINE.29] then
+Summary = Summary & [NEWHUD.X809] & ":" & " " & [#NEWHUD.X810] - [#CX.BASELINE.29] & Chr(13)
+end if
+if [#NEWHUD.X812] > [#CX.BASELINE.30] then
+Summary = Summary & [NEWHUD.X811] & ":" & " " & [#NEWHUD.X812] - [#CX.BASELINE.30] & Chr(13)
+end if
+if [#NEWHUD.X814] > [#CX.BASELINE.31] then
+Summary = Summary & [NEWHUD.X813] & ":" & " " & [#NEWHUD.X814] - [#CX.BASELINE.31] & Chr(13)
+end if
+if [#NEWHUD.X816] > [#CX.BASELINE.32] then
+Summary = Summary & [NEWHUD.X815] & ":" & " " & [#NEWHUD.X816] - [#CX.BASELINE.32] & Chr(13)
+end if
+if [#NEWHUD.X818] > [#CX.BASELINE.33] then
+Summary = Summary & [NEWHUD.X817] & ":" & " " & [#NEWHUD.X818] - [#CX.BASELINE.33] & Chr(13)
+end if
+if [#NEWHUD.X572] > [#CX.BASELINE.34] then
+Summary = Summary & "Owner's Title Insurance:" & " " & [#NEWHUD.X572] - [#CX.BASELINE.34] & Chr(13)
+end if
+if [#NEWHUD.X639] > [#CX.BASELINE.35] then
+Summary = Summary & "Lender's Title Insurance:" & " " & [#NEWHUD.X639] - [#CX.BASELINE.35] & Chr(13)
+end if
+if [#NEWHUD.X640] > [#CX.BASELINE.36] then
+Summary = Summary & "Agent's Portion of Premium:" & " " & [#NEWHUD.X640] - [#CX.BASELINE.36] & Chr(13)
+end if
+if [#NEWHUD.X641] > [#CX.BASELINE.37] then
+Summary = Summary & "Underwriter's Portion of Premium:" & " " & [#NEWHUD.X641] - [#CX.BASELINE.37] & Chr(13)
+end if
+if [#NEWHUD.X215] > [#CX.BASELINE.38] then
+Summary = Summary & [NEWHUD.X208] & ":" & " " & [#NEWHUD.X215] - [#CX.BASELINE.38] & Chr(13)
+end if
+if [#NEWHUD.X216] > [#CX.BASELINE.39] then
+Summary = Summary & [NEWHUD.X209] & ":" & " " & [#NEWHUD.X216] - [#CX.BASELINE.39] & Chr(13)
+end if
+if [#1763] > [#CX.BASELINE.40] then
+Summary = Summary & [1762] & ":" & " " & [#1763] - [#CX.BASELINE.40] & Chr(13)
+end if
+if [#1768] > [#CX.BASELINE.41] then
+Summary = Summary & [1767] & ":" & " " & [#1768] - [#CX.BASELINE.41] & Chr(13)
+end if
+if [#1773] > [#CX.BASELINE.42] then
+Summary = Summary & [1772] & ":" & " " & [#1773] - [#CX.BASELINE.42] & Chr(13)
+end if
+if [#1778] > [#CX.BASELINE.43] then
+Summary = Summary & [1777] & ":" & " " & [#1778] - [#CX.BASELINE.43] & Chr(13)
+end if
+if [#NEWHUD.X1604] > [#CX.BASELINE.44] then
+Summary = Summary & [NEWHUD.X1602] & ":" & " " & [#NEWHUD.X1604] - [#CX.BASELINE.44] & Chr(13)
+end if
+if [#NEWHUD.X1612] > [#CX.BASELINE.45] then
+Summary = Summary & [NEWHUD.X1610] & ":" & " " & [#NEWHUD.X1612] - [#CX.BASELINE.45] & Chr(13)
+end if
+
+'1200 SECTION ---------------------------------------------------------------------------------------------
+
+if [#390] > [#CX.BASELINE.50] then
+Summary = Summary & "Recording Fees:" & " " & [#390] - [#CX.BASELINE.50] & Chr(13)
+end if
+if [#NEWHUD.X731] > [#CX.BASELINE.51] then
+Summary = Summary & "Transfer Taxes:" & " " & [#NEWHUD.X731] - [#CX.BASELINE.51] & Chr(13)
+end if
+if [#647] > [#CX.BASELINE.52] then
+Summary = Summary & "City/County/Stamps:" & " " & [#647] - [#CX.BASELINE.52] & Chr(13)
+end if
+if [#648] > [#CX.BASELINE.53] then
+Summary = Summary & "State Tax/Stamps:" & " " & [#648] - [#CX.BASELINE.53] & Chr(13)
+end if
+if [#374] > [#CX.BASELINE.54] then
+Summary = Summary & [373] & ":" & " " & [#374] - [#CX.BASELINE.54] & Chr(13)
+end if
+if [#1641] > [#CX.BASELINE.55] then
+Summary = Summary & [1640] & ":" & " " & [#1641] - [#CX.BASELINE.55] & Chr(13)
+end if
+if [#1644] > [#CX.BASELINE.56] then
+Summary = Summary & [1643] & ":" & " " & [#1644] - [#CX.BASELINE.56] & Chr(13)
+end if
+if [#NEWHUD.X1620] > [#CX.BASELINE.57] then
+Summary = Summary & [NEWHUD.X1618] & ":" & " " & [#NEWHUD.X1620] - [#CX.BASELINE.57] & Chr(13)
+end if
+if [#NEWHUD.X1627] > [#CX.BASELINE.58] then
+Summary = Summary & [NEWHUD.X1625] & ":" & " " & [#NEWHUD.X1627] - [#CX.BASELINE.58] & Chr(13)
+end if
+
+[CX.CURESUM.BREAKDOWN] = Summary

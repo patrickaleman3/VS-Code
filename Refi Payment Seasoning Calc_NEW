@@ -1,0 +1,61 @@
+IgnoreValidationErrors
+Dim VAMonth As Integer
+
+'1st Payment Date Due calc if not overridden
+If Not IsEmpty([NTB.X1]) Then
+'For VA, presume borrower paid the last day of the month of the 1st payment month unless late on all loans funded prior to 8/8/2019
+  If [1172] = "VA" And isempty([CX.1STPAYMENTDATE.O]) And Not isempty([Log.MS.Date.Funding]) And [@Log.MS.Date.Funding] <= #08/08/2019# Then
+  VAMonth = 3 + [#CX.ORIGLATES]
+	[CX.1STPAYMENTDATEDUE] = DateAdd("d",-1,New Date(DateAdd("m",VAMonth,[@NTB.X1]).Year, DateAdd("m",VAMonth,[@NTB.X1]).Month, 1))
+  ElseIf Isempty([CX.1STPAYMENTDATE.O]) Then
+	[CX.1STPAYMENTDATEDUE] = New Date(DateAdd("m",2,[@NTB.X1]).Year, DateAdd("m",2,[@NTB.X1]).Month, 1)
+  End If
+Else
+	[CX.1STPAYMENTDATEDUE] = Nothing
+End If
+
+'1st Payment Date after modification Added 4/6/22 JeMarcelo MLD-5521
+If Not IsEmpty([CX.LOANMODIFICATIONDATE]) Then
+    If Isempty([CX.1STPAYMENTDATE.O]) Then
+	[CX.1STPAYMENTDTAFTERMODIF] = New Date(DateAdd("m",1,[@CX.LOANMODIFICATIONDATE]).Year, DateAdd("m",1,[@CX.LOANMODIFICATIONDATE]).Month, 1)
+    End If
+Else
+    [CX.1STPAYMENTDTAFTERMODIF] = Nothing
+End If
+
+'Last Payment Made Date calc
+If Not IsEmpty([CX.PAYOFF.DATEDUE]) Then
+	[CX.LASTPAYMENTMADE] = New Date(DateAdd("m",-1,[@CX.PAYOFF.DATEDUE]).Year, DateAdd("m",-1,[@CX.PAYOFF.DATEDUE]).Month, 1)
+Else
+	[CX.LASTPAYMENTMADE] = Nothing
+End If
+
+'1st Payment Date Due and Last Payment Date no of months difference (count includes 1st month) / 'No. of Payments Made count calc
+'1st Payment Date after modification Added 4/6/22 JeMarcelo MLD-5521
+If Not IsEmpty([CX.1STPAYMENTDTAFTERMODIF]) And Not IsEmpty([CX.LASTPAYMENTMADE]) Then
+    [CX.REFI.PAYMENTCOUNT] = DateDiff("m", [@CX.1STPAYMENTDTAFTERMODIF], [@CX.LASTPAYMENTMADE]) + 1
+ElseIf Not IsEmpty([CX.1STPAYMENTDATEDUE]) And Not IsEmpty([CX.LASTPAYMENTMADE]) Then
+	[CX.REFI.PAYMENTCOUNT] = DateDiff("m", [@CX.1STPAYMENTDATEDUE], [@CX.LASTPAYMENTMADE]) + 1
+Else
+	[CX.REFI.PAYMENTCOUNT] = Nothing
+End If
+
+'Refi Seasoning - no. of days seasoned calc
+'1st Payment Date after modification Added 4/6/22 JeMarcelo MLD-5521
+'FHA Refinance not re-seasoned after a Mod // MLD-9086
+If Not IsEmpty([CX.1STPAYMENTDTAFTERMODIF]) And Not IsEmpty([3042]) And [1172]<>"FHA" Then
+    If [1172] <> "VA" then
+        [CX.REFISEASONEDDAYSCOUNT] = DateDiff("d", [@CX.1STPAYMENTDTAFTERMODIF], [@3042])
+    else if [1172] = "VA" then
+        [CX.REFISEASONEDDAYSCOUNT] = DateDiff("d", [@CX.1STPAYMENTDTAFTERMODIF], [@L770])
+    end if
+'VA uses Current 1st pmt date to Est Closing or Doc Date; FHA/USDA use Current 1st pmt date to Proposed 1st pmt date
+ElseIf [1172] = "VA" And Not IsEmpty([CX.1STPAYMENTDATEDUE]) And Not IsEmpty([L770]) Then
+	[CX.REFISEASONEDDAYSCOUNT] = DateDiff("d", [@CX.1STPAYMENTDATEDUE], [@L770])
+Else If [1172] = "VA" And Not IsEmpty([CX.1STPAYMENTDATEDUE]) And Not IsEmpty([763]) Then
+	[CX.REFISEASONEDDAYSCOUNT] = DateDiff("d", [@CX.1STPAYMENTDATEDUE], [@763])
+Else If [1172] <> "VA" And Not IsEmpty([CX.1STPAYMENTDATEDUE]) Then
+	[CX.REFISEASONEDDAYSCOUNT] = DateDiff("d", [@CX.1STPAYMENTDATEDUE], [@682])
+Else
+	[CX.REFISEASONEDDAYSCOUNT] = Nothing
+End If

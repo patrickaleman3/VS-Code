@@ -1,0 +1,176 @@
+IgnoreValidationErrors
+
+If ([1811] = "PrimaryResidence" And [19].ToLower.Contains("refinance") And [CX.LIMIT.CONFORMING.FLAG]="Conforming") Or ([1172]="FarmersHomeAdministration" And [19]="Purchase") Then
+    
+    '1101a
+    If [#NEWHUD.X952] > 0 And [NEWHUD.X958] <> "Y" And [NEWHUD.X959] = "Affiliate" Then
+        [NEWHUD2.X2847] = [#NEWHUD.X952]
+    Else
+        [NEWHUD2.X2847] = 0
+    End If
+    
+    '1101b
+    If [#NEWHUD.X961] > 0 And [NEWHUD.X967] <> "Y" And [NEWHUD.X968] = "Affiliate" Then
+        [NEWHUD2.X2880] = [#NEWHUD.X961]
+    Else
+        [NEWHUD2.X2880] = 0
+    End If
+    
+    '1101c
+    If [#NEWHUD.X970] > 0 And [NEWHUD.X976] <> "Y" And [NEWHUD.X977] = "Affiliate" Then
+        [NEWHUD2.X2913] = [#NEWHUD.X970]
+    Else
+        [NEWHUD2.X2913] = 0
+    End If
+    
+    '1101d
+    If [#NEWHUD.X979] > 0 And [NEWHUD.X985] <> "Y" And [NEWHUD.X986] = "Affiliate" Then
+        [NEWHUD2.X2946] = [#NEWHUD.X979]
+    Else
+        [NEWHUD2.X2946] = 0
+    End If
+    
+    '1101e
+    If [#NEWHUD.X988] > 0 And [NEWHUD.X994] <> "Y" And [NEWHUD.X995] = "Affiliate" Then
+        [NEWHUD2.X2979] = [#NEWHUD.X988]
+    Else
+        [NEWHUD2.X2979] = 0
+    End If
+    
+    '1101f
+    If [#NEWHUD.X997] > 0 And [NEWHUD.X1003] <> "Y" And [NEWHUD.X1004] = "Affiliate" Then
+        [NEWHUD2.X3012] = [#NEWHUD.X997]
+    Else
+        [NEWHUD2.X3012] = 0
+    End If
+    
+    '1102a
+    If [#NEWHUD2.X11] > 0 And [NEWHUD2.X73] <> "Y" And [NEWHUD2.X3043] = "Affiliate" Then
+        [NEWHUD2.X3045] = [#NEWHUD2.X11]
+    Else
+        [NEWHUD2.X3045] = 0
+    End If
+    
+    '1102b
+    If [#NEWHUD2.X14] > 0 And [NEWHUD2.X76] <> "Y" And [NEWHUD2.X3076] = "Affiliate" Then
+        [NEWHUD2.X3078] = [#NEWHUD2.X14]
+    Else
+        [NEWHUD2.X3078] = 0
+    End If
+    
+    '1102c
+    If [#NEWHUD.X808] > 0 And [NEWHUD2.X79] <> "Y" And [NEWHUD2.X3109] = "Affiliate" Then
+        [NEWHUD2.X3111] = [#NEWHUD.X808]
+    Else
+        [NEWHUD2.X3111] = 0
+    End If
+    
+    '1102d
+    If [#NEWHUD.X810] > 0 And [NEWHUD2.X82] <> "Y" And [NEWHUD2.X3142] = "Affiliate" Then
+        [NEWHUD2.X3144] = [#NEWHUD.X810]
+    Else
+        [NEWHUD2.X3144] = 0
+    End If
+    
+    '1102e
+    If [#NEWHUD.X812] > 0 And [NEWHUD2.X85] <> "Y" And [NEWHUD2.X3175] = "Affiliate" Then
+        [NEWHUD2.X3177] = [#NEWHUD.X812]
+    Else
+        [NEWHUD2.X3177] = 0
+    End If
+    
+    '1102f
+    If [#NEWHUD.X814] > 0 And [NEWHUD2.X88] <> "Y" And [NEWHUD2.X3208] = "Affiliate" Then
+        [NEWHUD2.X3210] = [#NEWHUD.X814]
+    Else
+        [NEWHUD2.X3210] = 0
+    End If
+    
+    '1102g
+    If [#NEWHUD.X816] > 0 And [NEWHUD2.X91] <> "Y" And [NEWHUD2.X3241] = "Affiliate" Then
+        [NEWHUD2.X3243] = [#NEWHUD.X816]
+    Else
+        [NEWHUD2.X3243] = 0
+    End If
+    
+    '1102h
+    If [#NEWHUD.X818] > 0 And [NEWHUD2.X94] <> "Y" And [NEWHUD2.X3274] = "Affiliate" Then
+        [NEWHUD2.X3276] = [#NEWHUD.X818]
+    Else
+        [NEWHUD2.X3276] = 0
+    End If
+    
+    '1103
+    If [#NEWHUD.X572] > 0 And [NEWHUD.X235] <> "Y" And [NEWHUD.X804] = "Affiliate" Then
+        [NEWHUD2.X3309] = [#NEWHUD.X572]
+    Else
+        [NEWHUD2.X3309] = 0
+    End If
+    
+    '1104
+    If [#NEWHUD.X639] > 0 And [NEWHUD.X236] <> "Y" And [NEWHUD.X805] = "Affiliate" Then
+        [NEWHUD2.X3342] = [#NEWHUD.X639]
+    Else
+        [NEWHUD2.X3342] = 0
+    End If
+    
+    '1109
+    If [#NEWHUD.X215] > 0 And [NEWHUD.X241] <> "Y" And [NEWHUD.X244] = "Affiliate" Then
+        [NEWHUD2.X3375] = [#NEWHUD.X215]
+    Else
+        [NEWHUD2.X3375] = 0
+    End If
+    
+    '1110
+    If [#NEWHUD.X216] > 0 And [NEWHUD.X242] <> "Y" And [NEWHUD.X245] = "Affiliate" Then
+        [NEWHUD2.X3408] = [#NEWHUD.X216]
+    Else
+        [NEWHUD2.X3408] = 0
+    End If
+    
+    '1111
+    If [#1763] > 0 And [SYS.X217] <> "Y" And [SYS.X348] = "Affiliate" Then
+        [NEWHUD2.X3441] = [#1763]
+    Else
+        [NEWHUD2.X3441] = 0
+    End If
+    
+    '1112
+    If [#1768] > 0 And [SYS.X219] <> "Y" And [SYS.X350] = "Affiliate" Then
+        [NEWHUD2.X3474] = [#1768]
+    Else
+        [NEWHUD2.X3474] = 0
+    End If
+    
+    '1113
+    If [#1773] > 0 And [SYS.X221] <> "Y" And [SYS.X352] = "Affiliate" Then
+        [NEWHUD2.X3507] = [#1773]
+    Else
+        [NEWHUD2.X3507] = 0
+    End If
+    
+    '1114
+    If [#1778] > 0 And [SYS.X223] <> "Y" And [SYS.X354] = "Affiliate" Then
+        [NEWHUD2.X3540] = [#1778]
+    Else
+        [NEWHUD2.X3540] = 0
+    End If
+    
+    '1115
+    If [#NEWHUD.X1604] > 0 And [NEWHUD.X1608] <> "Y" And [NEWHUD.X1609] = "Affiliate" Then
+        [NEWHUD2.X3573] = [#NEWHUD.X1604]
+    Else
+        [NEWHUD2.X3573] = 0
+    End If
+    
+    '1116
+    If [#NEWHUD.X1612] > 0 And [NEWHUD.X1616] <> "Y" And [NEWHUD.X1617] = "Affiliate" Then
+        [NEWHUD2.X3606] = [#NEWHUD.X1612]
+    Else
+        [NEWHUD2.X3606] = 0
+    End If
+    
+Else
+    'Do Nothing
+    
+End If

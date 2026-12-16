@@ -1,0 +1,125 @@
+Dim purpose = Macro.GetField("19")
+Dim occupancy = Macro.GetField("1811")
+Dim docDate = Macro.GetField("CX.CLDOCVALID.DOCDATE")
+Dim signDate = Macro.GetField("CX.CLDOCVALID.DOCSIGNDATE")
+Dim closeDate = Macro.GetField("CX.CLDOCVALID.DOCSIGNDATE")
+Dim lienPosition = Macro.GetField("420")
+Dim vestLLC = Macro.GetField("CX.VESTING.LLC")
+Dim history = Macro.GetField("CX.CLDOCVALID.HISTORY")
+Dim username = EncompassApplication.CurrentUser.FullName
+Dim timestamp = DateTime.Now.ToString("MM/dd/yyyy HH:mm:ss")
+
+If docDate = Macro.GetField("L770") Then
+    ImageButton1.Visible = TRUE
+    ImageButton9.Visible = FALSE
+Else
+    ImageButton1.Visible = FALSE
+    ImageButton9.Visible = TRUE
+End if
+
+If docDate <= signDate Then
+    ImageButton21.Visible = TRUE
+    ImageButton22.Visible = FALSE
+ElseIf docDate > signDate Then
+    ImageButton21.Visible = FALSE
+    ImageButton22.Visible = TRUE
+End If
+
+If docDate <= signDate And docDate <= closeDate Then
+    ImageButton18.Visible = FAlSE
+    Label28.Visible = FALSE
+Else
+    ImageButton18.Visible = TRUE
+    Label28.Visible = TRUE
+End If
+
+If docDate <= closeDate And signDate = closeDate Then
+    ImageButton12.Visible = TRUE
+    ImageButton17.Visible = FALSE
+Else
+    ImageButton12.Visible = FALSE
+    ImageButton17.Visible = TRUE
+End If
+
+If signDate = closeDate Then
+    ImageButton11.Visible = FAlSE
+    Label27.Visible = FALSE
+Else
+    ImageButton11.Visible = TRUE
+    Label27.Visible = TRUE
+End If
+
+If Macro.GetField("CX.CLDOCVALID.FIRSTPYMTDATE") = Macro.GetField("682") Then
+    ImageButton5.Visible = TRUE
+    ImageButton13.Visible = FALSE
+Else
+    ImageButton5.Visible = FALSE
+    ImageButton13.Visible = TRUE
+End If
+
+If Macro.GetField("CX.CLDOCVALID.FINALPYMTDATE") = Macro.GetField("1961") Then
+    ImageButton6.Visible = TRUE
+    ImageButton14.Visible = FALSE
+Else
+    ImageButton6.Visible = FALSE
+    ImageButton14.Visible = TRUE
+End If
+
+If Macro.GetField("CX.CLDOCVALID.LOANAMOUNT") = Macro.GetField("2") Then
+    ImageButton7.Visible = TRUE
+    ImageButton15.Visible = FALSE
+Else
+    ImageButton7.Visible = FALSE
+    ImageButton15.Visible = TRUE
+End If
+
+If Macro.GetField("CX.CLDOCVALID.INTERESTRATE") = Macro.GetField("3") Then
+    ImageButton8.Visible = TRUE
+    ImageButton16.Visible = FALSE
+Else
+    ImageButton8.Visible = FALSE
+    ImageButton16.Visible = TRUE
+End If
+
+If Macro.GetField("CX.CLDOCVALID.MOPAYMENT") = Macro.GetField("228") And lienPosition = "FirstLien" Then
+    ImageButton19.Visible = TRUE
+    ImageButton20.Visible = FALSE
+ElseIf Macro.GetField("CX.CLDOCVALID.MOPAYMENT") = Macro.GetField("229") And lienPosition <> "FirstLien" Then
+    ImageButton19.Visible = TRUE
+    ImageButton20.Visible = FALSE
+Else
+    ImageButton19.Visible = FALSE
+    ImageButton20.Visible = TRUE
+End If
+
+If Macro.GetField("CX.CLDOCVALID.PREPAYPERIOD") = Macro.GetField("RE88395.X316") Then
+    ImageButton23.Visible = TRUE
+    ImageButton24.Visible = FALSE
+Else
+    ImageButton23.Visible = FALSE
+    ImageButton24.Visible = TRUE
+End If
+
+If ((purpose = "NoCash-Out Refinance" Or purpose = "Cash-Out Refinance") And occupancy = "PrimaryResidence") Then
+    If Macro.GetField("L724") <> "//" And (Macro.GetField("CX.CLDOCVALID.RECISSIONDATE") >= Macro.GetField("L724")) Then
+        ImageButton4.Visible = TRUE
+        ImageButton3.Visible = FALSE
+    Else
+        ImageButton4.Visible = FALSE
+        ImageButton3.Visible = TRUE
+    End If
+End If
+
+Macro.SetField("CX.CLDOCVALID.HISTORY", "Validated by: " & username & " Date/Time: " & timestamp & vbCRLF & history)
+Macro.SetField("CX.CLDOCVALID.LASTACTION", "Validate")
+
+'Vesting Green and Red image alert 
+If vestLLC = "X" Then
+    If Macro.GetField("CX.VEST.SEC.INST") = "" Then
+        BtnRedVested.Visible = TRUE
+        BtnGreenVested.Visible = FALSE
+    Else
+        BtnRedVested.Visible = FALSE
+        BtnGreenVested.Visible = TRUE
+    End If
+End If

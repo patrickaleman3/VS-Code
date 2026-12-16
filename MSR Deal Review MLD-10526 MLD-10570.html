@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSR Deal Review</title>
+<style>
+/* Layout: single readable column; summary first, then findings tables, changes, assumptions. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --fg: #1c2430;
+  --muted: #5b6676;
+  --line: #dde2ea;
+  --accent: #1f5fae;
+  --accent-soft: #e6eefa;
+  --ok: #1d7a46;
+  --ok-soft: #e3f4ea;
+  --warn: #9a5b00;
+  --warn-soft: #fdf0d9;
+  --bad: #b42318;
+  --bad-soft: #fde8e6;
+  --code-bg: #eef1f5;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161c;
+    --surface: #1a2029;
+    --fg: #e6eaf0;
+    --muted: #9aa5b5;
+    --line: #2b3440;
+    --accent: #6ea8f0;
+    --accent-soft: #1c2b42;
+    --ok: #5cc98a;
+    --ok-soft: #14301f;
+    --warn: #f0b252;
+    --warn-soft: #3a2a0f;
+    --bad: #f58a80;
+    --bad-soft: #3d1a17;
+    --code-bg: #232b36;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161c;
+  --surface: #1a2029;
+  --fg: #e6eaf0;
+  --muted: #9aa5b5;
+  --line: #2b3440;
+  --accent: #6ea8f0;
+  --accent-soft: #1c2b42;
+  --ok: #5cc98a;
+  --ok-soft: #14301f;
+  --warn: #f0b252;
+  --warn-soft: #3a2a0f;
+  --bad: #f58a80;
+  --bad-soft: #3d1a17;
+  --code-bg: #232b36;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 28px; }
+h2 { font-size: 20px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 16px; }
+p { margin: 0; max-width: 68ch; }
+.sub { color: var(--muted); margin-top: 6px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.verdict {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px 18px; display: grid; gap: 10px;
+}
+.verdict .row { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.pill {
+  display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px;
+  white-space: nowrap;
+}
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.info { background: var(--accent-soft); color: var(--accent); }
+ul, ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 72ch; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 520px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+code, pre { font-family: var(--font-mono); font-size: 13px; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 0; }
+pre code { background: none; padding: 0; }
+.callout { border-left: 3px solid var(--warn); background: var(--warn-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; max-width: 72ch; }
+.callout.bad { border-color: var(--bad); background: var(--bad-soft); }
+.callout.ok { border-color: var(--ok); background: var(--ok-soft); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 8px; min-width: 0; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.panel { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.tabs button {
+  font: inherit; font-weight: 600; color: var(--muted); background: none; border: 0;
+  border-bottom: 3px solid transparent; padding: 10px 16px; margin-bottom: -1px; cursor: pointer;
+}
+.tabs button:hover { color: var(--fg); }
+.tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.sev { white-space: nowrap; }
+@media print {
+  .tabs { display: none; }
+  .panel[hidden] { display: flex !important; }
+}
+@media print {
+  body { background: #fff; color: #000; padding-block: 0; padding-left: 0; padding-right: 0; font-size: 12px; }
+  main { max-width: none; }
+  .tablewrap { overflow: visible; }
+  table { min-width: 0; }
+  tr, .card, .verdict, .callout { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  pre { white-space: pre-wrap; }
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Encompass LOS · Profitability and Concession Calcs · Status: MLD-10526 in UAT, MLD-10570 in dev</div>
+    <h1>MLD-10526 and MLD-10570: MSR Deal impact on the profitability model</h1>
+    <p class="sub">What changes when Valon loans carry an MSR Deal, the field grows from 15 to 100 characters, and the CRM imports MSR Deal and CMS Paid Off Loan Number.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Report views">
+    <button type="button" role="tab" id="tab-quick" aria-controls="panel-quick" aria-selected="true" data-view="quick-summary">Summary</button>
+    <button type="button" role="tab" id="tab-full" aria-controls="panel-full" aria-selected="false" data-view="full-review">Full review</button>
+  </nav>
+
+  <div class="panel" id="panel-quick" role="tabpanel" aria-labelledby="tab-quick">
+    <section aria-labelledby="qs-issues">
+      <h2 id="qs-issues">Potential issues</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>#</th><th>Issue</th><th>Affects</th><th>Severity</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Raising MSR Deal from 15 to 100 characters breaks deals longer than 15 characters whose pool rate name is 15 characters (for example <code>BLK_Buyback2_Prophet</code>, <code>BLK_Buyback2_Sage</code>, <code>BLK_Buyback_SNCC</code>). They match no rate line, so MSR revenue becomes 0.</td><td>Non-Valon</td><td class="sev"><span class="pill bad">High</span></td></tr>
+          <tr><td>2</td><td>Exact deal comparisons on line 65 (<code>BLK_Buyback2_CM</code>, <code>NetworkCapital_</code>) miss the <code>All Others &lt;Strip&gt;</code> branch if the real name is longer than 15 characters.</td><td>Non-Valon</td><td class="sev"><span class="pill warn">Medium</span></td></tr>
+          <tr><td>3</td><td>The "MSR Deal Information Updates" rule overwrites the deal imported by the CRM whenever <code>CX.CMSPAIDOFFLN</code> changes: blank if the number has a value, <code>Unencumbered</code> if empty.</td><td>Non-Valon</td><td class="sev"><span class="pill bad">High</span></td></tr>
+          <tr><td>4</td><td>Field order from the CRM decides whether the deal survives. A deal written before the paid-off number is overwritten. <code>CX.SOURCE.VALONOS</code> is not in the payload and must be <code>Y</code> before the paid-off number changes, or the Valon exclusion fails.</td><td>Both</td><td class="sev"><span class="pill bad">High</span></td></tr>
+          <tr><td>5</td><td>A Valon loan with a blank or <code>Unencumbered</code> deal gets fallback revenue (for example <code>All Others 19</code>, about 0.676 for Conventional) because the script has no Valon check.</td><td>Valon</td><td class="sev"><span class="pill warn">Medium</span></td></tr>
+          <tr><td>6</td><td><code>CX.LOANPROFIT.18</code> (MSR expense) is not zeroed for Valon. It stays 0 only while <code>CX.MSR.GOSREFIAMOUNT</code> is blank.</td><td>Valon</td><td class="sev"><span class="pill warn">Medium</span></td></tr>
+          <tr><td>7</td><td><code>CX.MSR.DEAL</code> has three writers (the rule, the EDE <code>diprocess</code> and the CRM). The last write wins, so the result depends on timing.</td><td>Both</td><td class="sev"><span class="pill warn">Medium</span></td></tr>
+          <tr><td>8</td><td>Not yet verified: whether the trigger fires on API writes, how <code>CX.LOANPROFIT.27</code> is calculated, and whether Encompass truncates on assignment to <code>CX.MSR.POOL</code>.</td><td>Both</td><td class="sev"><span class="pill info">To verify</span></td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout ok"><strong>Not an issue.</strong> The seven Valon deal names match no rate line, so MSR revenue is 0 and the calculation does not break. A test on a Valon loan confirmed this: <code>CX.LOANPROFIT.16</code> and <code>.18</code> blank, <code>.27</code> and <code>CX.WAIVER.43</code> populated normally.</div>
+    </section>
+
+    <section aria-labelledby="qs-updates">
+      <h2 id="qs-updates">Recommended updates</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>#</th><th>Where</th><th>Update</th><th>Fixes issue</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Profitability script, line 10</td><td>Restore the 15-character length: <code>Dim deal As String = Left([CX.MSR.DEAL], 15)</code></td><td>1, 2</td></tr>
+          <tr><td>2</td><td>Profitability script</td><td>Add an explicit Valon block after the existing pool and revenue logic: if <code>[CX.SOURCE.VALONOS] = "Y"</code>, set <code>CX.MSR.POOL</code> to <code>"Valon"</code> and <code>CX.LOANPROFIT.16</code> and <code>.18</code> to 0.</td><td>5, 6</td></tr>
+          <tr><td>3</td><td>Trigger rule</td><td>Never overwrite a non-empty deal. Set <code>Unencumbered</code> only when the deal is already empty, and do not blank an existing deal.</td><td>3, 4, 7</td></tr>
+          <tr><td>4</td><td>CRM import</td><td>If the rule is not changed, send fields in this order: <code>CX.SOURCE.VALONOS</code>, <code>CX.CMSPAIDOFFLN</code>, <code>CX.CMSPAIDOFFYESNO</code>, <code>CX.MSR.DEAL</code>.</td><td>4</td></tr>
+          <tr><td>5</td><td>Release</td><td>Deploy the script changes, the trigger change and the field length change together. For the length change: remove the field from the RDB and audit trail, update the length to 100, add it back, then rebuild the pipeline.</td><td>All</td></tr>
+          <tr><td>6</td><td>Deal master</td><td>Confirm the full names of the nine suspect 15-character deals (<code>BLK_Buyback_SNC</code>, <code>BLK_Buyback_Pro</code>, <code>BLK_Buyback_Ala</code>, <code>BLK_Buyback_Ana</code>, <code>BLK_Buyback2_Pr</code>, <code>BLK_Buyback2_Sa</code>, <code>BLK_Buyback2_CM</code>, <code>UniversityBank_</code>, <code>NetworkCapital_</code>).</td><td>1, 2</td></tr>
+          <tr><td>7</td><td>Testing</td><td>Test loans for <code>BLK_Buyback2_Prophet</code>, <code>BLK_Buyback2_Sage</code> and <code>BLK_Buyback_SNCC</code> (revenue nonzero). A Valon loan with the paid-off number populated, and one with a blank deal (revenue 0). A non-Valon loan where the CRM sends deal and paid-off number, with the deal first and the number last.</td><td>All</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <div class="panel" id="panel-full" role="tabpanel" aria-labelledby="tab-full" hidden>
+  <section aria-labelledby="summary">
+    <h2 id="summary">Summary and critical points</h2>
+    <div class="verdict">
+      <div class="row"><span class="pill ok">Safe</span><strong>Valon deal names produce zero MSR revenue and do not break the calculation.</strong></div>
+      <div class="row"><span class="pill bad">Break</span><strong>Raising the field to 100 characters breaks existing deals whose real name is longer than 15 characters.</strong></div>
+      <div class="row"><span class="pill warn">Risk</span><strong>The trigger rule can overwrite an imported MSR Deal, and a blank deal on a Valon loan gets nonzero MSR revenue.</strong></div>
+    </div>
+    <ol>
+      <li>The profitability script only reads <code>CX.MSR.DEAL</code>. It copies the deal into <code>CX.MSR.POOL</code> (line 51), then matches the pool against a long list of rate lines (lines 126–553). No match sets <code>CX.LOANPROFIT.16</code> to 0.</li>
+      <li>None of the seven Valon names match anything, so the pool is the name, special pricing is 0, and MSR revenue is 0. Your test on a Valon loan confirmed this: <code>.16</code> and <code>.18</code> blank, <code>.27</code> and <code>CX.WAIVER.43</code> populated normally.</li>
+      <li>The pool rate names are 15-character truncations of longer deal names (for example <code>BLK_Buyback2_Pr</code>). With the old 15-character limit the deal was truncated on entry, so the pool matched. With a 100-character deal and a 25-character pool, longer names are copied through in full and no longer match, so revenue silently becomes 0.</li>
+      <li>The trigger rule "MSR Deal Information Updates" rewrites <code>CX.MSR.DEAL</code> whenever <code>CX.CMSPAIDOFFLN</code> changes, which is exactly what the CRM import does.</li>
+      <li>The "Valon revenue is 0" result only holds while the deal stays populated. With a blank or <code>Unencumbered</code> deal, the script uses the Contract/Seller fallback and can assign <code>All Others 19</code> (about 0.676 for Conventional), which is real MSR revenue.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="tickets">
+    <h2 id="tickets">What the tickets add</h2>
+    <p>Read from MLD-10526 (field length and trigger rule, status UAT) and MLD-10570 (this research, status Dev in Progress). The sample MSR Deal values attached to MLD-10526 for Valon and non-Valon loans were not readable here, so the examples you pasted stand in for them.</p>
+    <div class="grid2">
+      <div class="card">
+        <strong>The ask</strong>
+        <ul>
+          <li>Valon has no MSR revenue. Confirm that pushing any value into the field leaves the profitability calculation intact with MSR revenue at 0.</li>
+          <li>Same confirmation for non-Valon loans: a deal passed from the CRM must not adversely affect the model.</li>
+          <li>The CRM-side tickets deploy with MLD-10526 once this is confirmed.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <strong>Scope of MLD-10526</strong>
+        <ul>
+          <li>Raise <code>CX.MSR.DEAL</code> from 15 to 100 characters. Remove it from the RDB and audit trail first, update the field, add it back, then rebuild the pipeline.</li>
+          <li>Add <code>[CX.SOURCE.VALONOS] &lt;&gt; "Y"</code> to the "MSR Deal Information Updates" rule.</li>
+        </ul>
+      </div>
+    </div>
+    <h3>New findings that affect the conclusions</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Finding</th><th>Source</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>The CRM test payload sends <code>CX.CMSPAIDOFFYESNO = "Y"</code>, <code>CX.CMSPAIDOFFLN</code> and <code>CX.MSR.DEAL</code> together in one request.</td><td>MLD-10526 comment, 11/17</td><td>The trigger fires on that import. For a non-Valon loan it wipes the imported deal to blank, and with the flag at <code>Y</code> the script then gives pool <code>Unknown</code> and revenue 0. This confirms trigger issue 1 and removes one assumption about the flag.</td></tr>
+        <tr><td>That payload does not include <code>CX.SOURCE.VALONOS</code>.</td><td>Same payload</td><td>The Valon exclusion only works if something else sets the field to <code>Y</code> before <code>CX.CMSPAIDOFFLN</code> changes. Confirm what sets it and when.</td></tr>
+        <tr><td>An EDE process (user <code>diprocess</code>) already writes <code>CX.MSR.DEAL</code> on loans, and EDE-41990 is open to populate Valon loans correctly.</td><td>MLD-10526 comments, 10/29</td><td>The deal has more than one writer: the trigger, EDE and now the CRM. The last write wins, so the result depends on timing.</td></tr>
+        <tr><td>The business treats the field as calculated, driven by logic, and asked for coordination before release.</td><td>MLD-10526 comment, 11/20</td><td>Deploy the profitability script changes and the trigger change in the same release as the length change.</td></tr>
+        <tr><td>The test deal value was 48 characters (<code>Seneca Mortgag - updated to make it more than 15</code>).</td><td>Same payload</td><td>Longer than the 25-character pool, so it is cut at 25 and matches no rate line. Valon revenue stays 0, which is the safe outcome.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="values">
+    <h2 id="values">How the script treats <code>CX.MSR.DEAL</code></h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Deal value</th><th>Resulting pool</th><th>Line</th></tr></thead>
+      <tbody>
+        <tr><td>blank or <code>Unencumbered</code></td><td>Contract / Seller ID fallback</td><td>71</td></tr>
+        <tr><td><code>CMS 6</code> to <code>CMS 13</code></td><td><code>CMS 6-13 Elliott</code></td><td>53</td></tr>
+        <tr><td>Other <code>CMS …</code> except <code>CMS 1</code>–<code>5</code> and <code>CMSbuybackPEG</code></td><td><code>CMS 14+ Elliott</code></td><td>55</td></tr>
+        <tr><td><code>GNMA MSS 1</code></td><td><code>GNMA</code></td><td>57</td></tr>
+        <tr><td><code>Nationwide FNMA</code> / <code>Nationwide GNMA</code></td><td>Same as deal</td><td>59, 61</td></tr>
+        <tr><td><code>GuaranteedRate</code></td><td><code>GTR 1</code> (special pricing 6)</td><td>63, 103</td></tr>
+        <tr><td><code>Chase 1</code>, <code>Chase 2</code>, <code>Citi 1</code>, <code>CMS 1</code>, <code>BLK_Buyback2_CM</code>, <code>NetworkCapital_</code></td><td><code>All Others &lt;Strip&gt;</code></td><td>65</td></tr>
+        <tr><td><code>Chase 5</code>, <code>VardeBuyback</code> (conforming products only)</td><td><code>All Others 19</code></td><td>67</td></tr>
+        <tr><td><code>Chase5</code> / <code>Chase 5</code></td><td>Special pricing 5</td><td>101</td></tr>
+        <tr><td>Anything else, including the Valon names</td><td>Copied to the pool unchanged</td><td>51</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="valon">
+    <h2 id="valon">Valon loans</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>MSR Deal sent</th><th>Pool</th><th>Special pricing</th><th>MSR revenue (.16)</th></tr></thead>
+      <tbody>
+        <tr><td>Sailfish Servicing, LLC</td><td>Same as deal</td><td>0</td><td>0</td></tr>
+        <tr><td>Bungalow Funding, LLC</td><td>Same as deal</td><td>0</td><td>0</td></tr>
+        <tr><td>Carrington Mortgage Services, LLC</td><td>Same as deal (cut to 25 characters)</td><td>0</td><td>0</td></tr>
+        <tr><td>Lakeview Loan Servicing, LLC</td><td>Same as deal</td><td>0</td><td>0</td></tr>
+        <tr><td>New Residential Mortgage, LLC</td><td>Same as deal</td><td>0</td><td>0</td></tr>
+        <tr><td>Seneca Mortgage Servicing LLC</td><td>Same as deal</td><td>0</td><td>0</td></tr>
+        <tr><td>Marlin Mortgage Capital, LLC</td><td>Same as deal</td><td>0</td><td>0</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout ok"><strong>Test result.</strong> On a Valon loan with one of these names, <code>CX.LOANPROFIT.16</code> and <code>.18</code> were blank, and <code>CX.LOANPROFIT.27</code> and <code>CX.WAIVER.43</code> populated normally.</div>
+    <p class="muted"><code>CX.LOANPROFIT.18</code> comes from <code>CX.MSR.GOSREFIAMOUNT</code> divided by loan amount (lines 117–119), independent of the deal. It is 0 only while that field is blank.</p>
+  </section>
+
+  <section aria-labelledby="length">
+    <h2 id="length">Impact of raising MSR Deal from 15 to 100 characters</h2>
+    <p>The pool is 25 characters and unchanged. Values up to 25 characters are stored in full, so a deal longer than 15 characters no longer matches a 15-character rate name.</p>
+    <h3>Examples checked</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>MSR Deal</th><th>Length</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td><code>CMS 113</code>, <code>CMS 108</code>, <code>CMS 68</code>, <code>CMS 42</code></td><td>6–7</td><td><span class="pill ok">Unchanged</span> <code>CMS 14+ Elliott</code></td></tr>
+        <tr><td><code>UWM_1</code>, <code>Plaza_1</code>, <code>AFR_1</code>, <code>Ruoff_1_PMSO</code>, <code>Ruoff_1_UMINN</code>, <code>TotalMortgage_2</code>, <code>BLKbuybackPEG</code></td><td>≤15</td><td><span class="pill ok">Unchanged</span> exact pool match</td></tr>
+        <tr><td><code>VardeBuyback</code></td><td>12</td><td><span class="pill ok">Unchanged</span></td></tr>
+        <tr><td><code>BLK_Buyback2_Prophet</code></td><td>20</td><td><span class="pill bad">Breaks</span> no match for <code>BLK_Buyback2_Pr</code> (line 255), revenue 0</td></tr>
+        <tr><td><code>BLK_Buyback2_Sage</code></td><td>17</td><td><span class="pill bad">Breaks</span> no match for <code>BLK_Buyback2_Sa</code> (lines 243, 258), revenue 0</td></tr>
+        <tr><td><code>BLK_Buyback_SNCC</code></td><td>16</td><td><span class="pill bad">Breaks</span> no match for <code>BLK_Buyback_SNC</code> (line 216), revenue 0</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Other 15-character names with the same exposure</h3>
+    <div class="grid2">
+      <div class="card">
+        <strong>Pool rate lookups</strong>
+        <span class="muted">Break if the real deal name is longer than 15 characters.</span>
+        <div><code>BLK_Buyback_SNC</code> <code>BLK_Buyback_Pro</code> <code>BLK_Buyback_Ala</code> <code>BLK_Buyback_Ana</code> <code>BLK_Buyback2_Pr</code> <code>BLK_Buyback2_Sa</code> <code>BLK_Buyback2_CM</code> <code>UniversityBank_</code></div>
+      </div>
+      <div class="card">
+        <strong>Exact deal comparison, line 65</strong>
+        <span class="muted">A longer variant misses the <code>All Others &lt;Strip&gt;</code> branch.</span>
+        <div><code>BLK_Buyback2_CM</code> <code>NetworkCapital_</code></div>
+      </div>
+      <div class="card">
+        <strong>Not exposed</strong>
+        <span class="muted">Under 15 characters, or matched with <code>Contains</code>.</span>
+        <div><code>Nationwide FNMA</code> <code>Nationwide GNMA</code> <code>TotalMortgage_2</code> <code>GuaranteedRate_</code> <code>VeteransUnited_</code></div>
+      </div>
+    </div>
+    <p class="muted">The longest other <code>deal</code> comparison is <code>GuaranteedRate</code> at 14 characters, so those values cannot have been truncated.</p>
+  </section>
+
+  <section aria-labelledby="trigger">
+    <h2 id="trigger">Trigger rule: MSR Deal Information Updates</h2>
+    <div class="grid2">
+      <div class="card">
+        <strong>What it does</strong>
+        <ul>
+          <li>Fires on any change to <code>CX.CMSPAIDOFFLN</code>.</li>
+          <li>Empty value: sets <code>CX.MSR.DEAL = "Unencumbered"</code>.</li>
+          <li>Any value: sets <code>CX.MSR.DEAL = ""</code>.</li>
+          <li>Runs for Banked - Retail and Banked - Wholesale only, when <code>CX.SOURCE.VALONOS</code> is not <code>Y</code> (MLD-10526).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <strong>Rule history</strong>
+        <ul>
+          <li>8/27/2024, MLD-8465: created to update MSR Deal on changes to Prior CMS Loan Number.</li>
+          <li>10/29/2026, MLD-10526: Valon loans excluded.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Issues</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>#</th><th>Issue</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>The rule overwrites a deal imported by the CRM on non-Valon loans.</td><td>Deal plus paid-off number: deal wiped to blank, then Contract/Seller logic, or <code>Unknown</code> if <code>CX.CMSPAIDOFFYESNO</code> is <code>Y</code>. Deal plus empty paid-off number: deal replaced by <code>Unencumbered</code>, which behaves like blank.</td></tr>
+        <tr><td>2</td><td>The Valon exclusion depends on <code>CX.SOURCE.VALONOS</code> being <code>Y</code> before <code>CX.CMSPAIDOFFLN</code> changes.</td><td>If the CRM writes the paid-off number first, the rule fires and overwrites the Valon deal. The exclusion also fails if the field is unset or the loan is in another channel.</td></tr>
+        <tr><td>3</td><td>The script has no Valon check of its own.</td><td>A Valon loan with a blank or <code>Unencumbered</code> deal gets fallback revenue, for example <code>All Others 19</code>, instead of 0.</td></tr>
+        <tr><td>4</td><td><code>CX.CMSPAIDOFFYESNO</code> is a separate field from <code>CX.CMSPAIDOFFLN</code>.</td><td>Line 90 gives <code>Unknown</code> (revenue 0) only when it is <code>Y</code> and the deal is blank. The CRM test payload sets it to <code>Y</code>, so a blanked non-Valon deal gets <code>Unknown</code>. If the CRM sends it as anything else, the blanked deal gets <code>All Others</code> revenue.</td></tr>
+        <tr><td>5</td><td>Unknown whether the trigger fires on API writes.</td><td>Decides whether issues 1 and 2 happen at all. Needs a test.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="order">
+    <h2 id="order">Field order from the CRM</h2>
+    <p>The rule fires when <code>CX.CMSPAIDOFFLN</code> changes and then overwrites <code>CX.MSR.DEAL</code>, so the imported deal survives or not depending on write order. This assumes Encompass applies the fields in sequence and fires the trigger as each one changes. That is not verified.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Order of writes</th><th>What happens</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td><code>CX.MSR.DEAL</code> before <code>CX.CMSPAIDOFFLN</code></td><td>The paid-off number changes after the deal is set, so the rule fires and overwrites it. It writes blank if the number has a value, or <code>Unencumbered</code> if empty.</td><td><span class="pill bad">Deal lost</span></td></tr>
+        <tr><td><code>CX.MSR.DEAL</code> after <code>CX.CMSPAIDOFFLN</code></td><td>The rule fires first and blanks the deal, then the CRM writes the deal.</td><td><span class="pill ok">Deal survives</span> The test payload listed the deal last.</td></tr>
+        <tr><td><code>CX.CMSPAIDOFFLN</code> before <code>CX.SOURCE.VALONOS</code> is <code>Y</code> (Valon loan)</td><td>The exclusion is not true yet, so the rule fires. The payload does not send <code>CX.SOURCE.VALONOS</code> at all.</td><td><span class="pill bad">Valon deal overwritten</span></td></tr>
+        <tr><td>Rule runs after the whole update is applied</td><td>Field order stops mattering.</td><td><span class="pill warn">Overwritten</span> whenever <code>CX.CMSPAIDOFFLN</code> changed in that update.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Effect on profitability</h3>
+    <ul>
+      <li>Blank deal with <code>CX.CMSPAIDOFFYESNO = "Y"</code>: pool <code>Unknown</code>, revenue 0.</li>
+      <li>Blank deal with the flag not yet <code>Y</code> (it can also be written out of order): Contract/Seller fallback, which can give <code>All Others</code> revenue, including on a Valon loan.</li>
+      <li>If the profitability script runs between writes and not again after the last one, <code>CX.MSR.POOL</code> can be left stale. Which fields trigger the script was not checked.</li>
+    </ul>
+    <h3>Other cases</h3>
+    <ul>
+      <li>The rule only fires when the value actually changes, so resending the same paid-off number does not fire it.</li>
+      <li>A later CRM update that changes the number can wipe a deal that had been correct.</li>
+      <li>The EDE <code>diprocess</code> also writes the deal, so its timing matters as well.</li>
+    </ul>
+    <h3>Removing the dependency on order</h3>
+    <ol>
+      <li><strong>Rule:</strong> never overwrite a non-empty deal. For example, set <code>Unencumbered</code> only when the deal is already empty, and do not blank an existing deal.</li>
+      <li><strong>Script:</strong> add the explicit Valon check (update 2 below). Valon revenue then stays 0 whatever the order.</li>
+      <li><strong>CRM:</strong> if the rule is not changed, send <code>CX.SOURCE.VALONOS</code>, <code>CX.CMSPAIDOFFLN</code>, <code>CX.CMSPAIDOFFYESNO</code>, <code>CX.MSR.DEAL</code> in that order. Do not rely on payload order alone, because it is not confirmed that Encompass preserves it.</li>
+    </ol>
+    <div class="callout"><strong>Test.</strong> Send a payload with the deal listed first and the paid-off number last, for both a Valon loan and a non-Valon loan. Check whether the deal survives.</div>
+  </section>
+
+  <section aria-labelledby="updates">
+    <h2 id="updates">What to update</h2>
+    <div class="card">
+      <h3><span class="pill info">1</span> Profitability script: restore the 15-character length</h3>
+      <p>Line 10 of <code>Profitability and Concession Calcs.vb</code>. This makes every comparison and the pool copy behave as they did under the old limit, and protects against longer names added later.</p>
+<pre><code>Dim deal As String = Left([CX.MSR.DEAL], 15)</code></pre>
+      <p class="muted">Alternative: <code>[CX.MSR.POOL] = Left(deal, 15)</code> at line 51 only. That leaves the two line 65 comparisons exposed, so the line 10 change is the safer choice.</p>
+    </div>
+    <div class="card">
+      <h3><span class="pill info">2</span> Profitability script: explicit Valon handling</h3>
+      <p>Make zero Valon revenue independent of the deal value. Set the pool to a fixed value and zero both MSR fields when the loan is a Valon loan.</p>
+<pre><code>If [CX.SOURCE.VALONOS] = "Y" Then
+    [CX.MSR.POOL] = "Valon"
+    [CX.LOANPROFIT.16] = 0
+    [CX.LOANPROFIT.18] = 0
+End If</code></pre>
+      <p class="muted">The block has to run after the existing pool and revenue logic, or wrap it, so it is not overwritten. It relies on <code>CX.SOURCE.VALONOS</code> being reliable.</p>
+    </div>
+    <div class="card">
+      <h3><span class="pill info">3</span> Trigger rule: stop it clobbering an imported deal</h3>
+      <p>For non-Valon loans, set <code>Unencumbered</code> only when the deal is empty, and do not blank a deal the CRM supplied. Or skip the rule when the update comes from the CRM.</p>
+    </div>
+    <div class="card">
+      <h3><span class="pill info">4</span> CRM import order</h3>
+      <p>Write <code>CX.SOURCE.VALONOS</code> first, then <code>CX.MSR.DEAL</code>, then <code>CX.CMSPAIDOFFLN</code>.</p>
+    </div>
+    <h3>Tests before deploying</h3>
+    <ul>
+      <li>Loans with deal <code>BLK_Buyback2_Prophet</code>, <code>BLK_Buyback2_Sage</code> and <code>BLK_Buyback_SNCC</code>: confirm <code>CX.LOANPROFIT.16</code> is nonzero.</li>
+      <li>A Valon loan with <code>CX.CMSPAIDOFFLN</code> populated: confirm the deal and the zero revenue survive.</li>
+      <li>A Valon loan with a blank deal: confirm revenue is 0 (only passes after update 2).</li>
+      <li>A non-Valon loan where the CRM sends both deal and paid-off number: confirm the deal survives.</li>
+      <li>Confirm the real full names of the nine suspect 15-character deals.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="assumptions">
+    <h2 id="assumptions">Assumptions</h2>
+    <p class="muted">Each item below is inferred or untested. Verify the ones that matter before relying on the conclusions.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Assumption</th><th>Basis</th><th>If wrong</th></tr></thead>
+      <tbody>
+        <tr><td>Valon loans are identified by <code>CX.SOURCE.VALONOS = "Y"</code>.</td><td>The trigger rule's exclusion condition.</td><td>Update 2 and the trigger exclusion miss Valon loans.</td></tr>
+        <tr><td>The seven names are the exact MSR Deal values the CRM will send.</td><td>List you provided.</td><td>A variant spelling still matches nothing, so revenue stays 0.</td></tr>
+        <tr><td>The 15-character pool names in the script are truncations of longer deal names.</td><td>Naming pattern, and the old 15-character field limit. Not checked against the real deal list.</td><td>If they are complete names, the exposure list shrinks.</td></tr>
+        <tr><td>Before the change, MSR Deal was capped at 15 characters and the pool at 25.</td><td>Your statements.</td><td>The break analysis changes.</td></tr>
+        <tr><td>Blank <code>.16</code> and <code>.18</code> in your test are zero values, not unset fields.</td><td>The script sets <code>.16</code> to 0 at line 553, and <code>.18</code> evaluates to 0.</td><td>If the fields were not calculated, the test proves less.</td></tr>
+        <tr><td><code>CX.LOANPROFIT.27</code> is calculated outside the script from the other profit fields and does not depend on the pool value.</td><td>The script only reads it (line 569). The formula was not available.</td><td>Profit could differ for pool-dependent reasons.</td></tr>
+        <tr><td>Encompass truncates a value to the field's maximum on assignment to <code>CX.MSR.POOL</code>.</td><td>Not verified. Matters for the Valon name that is 33 characters.</td><td>The assignment could error or be refused. The revenue result for Valon would still be 0.</td></tr>
+        <tr><td>The CRM sends the deal, paid-off number and flag in one request, and the order Encompass applies them in is unknown.</td><td>The test payload in MLD-10526.</td><td>Changes which value wins when the trigger fires.</td></tr>
+        <tr><td><code>CX.SOURCE.VALONOS</code> is set by something other than the CRM payload before the trigger evaluates.</td><td>It is absent from the test payload. Not verified.</td><td>If nothing sets it in time, the Valon exclusion does not work and the deal is overwritten.</td></tr>
+        <tr><td>The EDE <code>diprocess</code> writes <code>CX.MSR.DEAL</code> independently of the CRM.</td><td>Audit trail screenshot and comments in MLD-10526.</td><td>Another writer can replace the CRM value after import.</td></tr>
+        <tr><td>Encompass applies the CRM's fields in sequence and fires the trigger as each one changes.</td><td>Not verified. The field order analysis depends on it.</td><td>If the rule runs once after the whole update, order does not matter and the deal is overwritten whenever the paid-off number changed.</td></tr>
+        <tr><td>Field triggers may run on API writes.</td><td>Not verified.</td><td>If they do not, trigger issues 1 and 2 do not occur.</td></tr>
+        <tr><td>Valon loans are in the Banked - Retail or Banked - Wholesale channels.</td><td>Not verified. The trigger's channel filter assumes it.</td><td>Valon loans in other channels are unaffected by the rule either way.</td></tr>
+        <tr><td>The CRM always sends <code>CX.CMSPAIDOFFYESNO = "Y"</code> with a paid-off loan number.</td><td>One test payload. Not confirmed for every loan.</td><td>Where the flag is not <code>Y</code>, a blanked deal gets <code>All Others</code> revenue instead of <code>Unknown</code>.</td></tr>
+        <tr><td>Only two files were reviewed: the profitability script and the trigger rule.</td><td>The files provided.</td><td>Other rules or integrations may also write these fields.</td></tr>
+        <tr><td>One Valon loan was tested.</td><td>Your test.</td><td>Product, loan type and channel variants are untested.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  </div>
+</main>
+<script>
+(function () {
+  var views = { 'quick-summary': ['tab-quick', 'panel-quick'], 'full-review': ['tab-full', 'panel-full'] };
+  function show(v) {
+    if (!views[v]) v = 'quick-summary';
+    Object.keys(views).forEach(function (k) {
+      var on = k === v;
+      document.getElementById(views[k][0]).setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById(views[k][1]).hidden = !on;
+    });
+  }
+  document.querySelectorAll('[role="tab"]').forEach(function (t) {
+    t.addEventListener('click', function () {
+      var v = t.getAttribute('data-view');
+      show(v);
+      try { location.hash = v; } catch (e) {}
+    });
+  });
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>

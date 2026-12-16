@@ -1,0 +1,377 @@
+IgnoreValidationErrors
+
+'This rule will run once a day when the PC Condition(s) Scheduler has completed (currently 3AM PST as of 6/26/2025)
+[CX.PCC.CONDS.TRIGGER]=""
+
+Dim uwList As String
+Dim uw2List As String
+Dim uwctcList As String
+Dim uwddList As String
+Dim closerList As String
+Dim funderList As String
+Dim initcList As String
+Dim finalcList As String
+Dim cdList As String
+Dim endList As String
+Dim ldList As String
+Dim recList As String
+Dim assumList As String
+Dim ddvList As String
+Dim agencyList As String
+Dim nofaultList As String
+Dim amList As String
+Dim cprocList As String
+Dim subpList As String
+Dim loList As String
+Dim lsuList As String
+Dim cdspList As String
+Dim discList As String
+Dim piqList As String
+
+Dim uwCount As Integer = 0
+Dim uw2Count As Integer = 0
+Dim uwctcCount As Integer = 0
+Dim uwddCount As Integer = 0
+Dim closerCount As Integer = 0
+Dim funderCount As Integer = 0
+Dim initcCount As Integer = 0
+Dim finalcCount As Integer = 0
+Dim cdCount As Integer = 0
+Dim endCount As Integer = 0
+Dim ldCount As Integer = 0
+Dim recCount As Integer = 0
+Dim assumCount As Integer = 0
+Dim ddvCount As Integer = 0
+Dim agencyCount As Integer = 0
+Dim nofaultCount As Integer = 0
+Dim amCount As Integer = 0
+Dim cprocCount As Integer = 0
+Dim subpCount As Integer = 0
+Dim loCount As Integer = 0
+Dim lsuCount As Integer = 0
+Dim cdspCount As Integer = 0
+Dim discCount As Integer = 0
+Dim piqCount As Integer = 0
+
+'Parse raw conditions data from PCC.ALL
+Dim lines() As String = Split([PCC.ALL], vbCrLF)
+
+'Evaluate each condition from the parse
+For Each line As String In lines
+    Dim words As String() = line.Split(New Char() {"*"})
+    Dim data As String
+    For Each data In words
+        If data = "" Then
+            'Do Nothing
+        Else
+            'Grab only the Name of the condition from the condition row
+            Dim condName = data
+            Dim searchChar As String = "  -"
+            Dim pos = InStr(condName,searchChar)
+            Dim Result
+            If pos > 0 Then
+                Result = Left(condName, Pos - 1)
+
+                data = Result
+                Trim(data)
+                
+                'Build the virtual field ID using the Condition Name from above
+                Dim recipient As String = Fields("Enhanced.RDTL.Post-Closing." & data.ToString)
+
+                Dim arrLines() As String = Split(Fields("Enhanced.EDES.Post-Closing." & data.ToString),vbCrLf)
+                Dim desc = arrLines(0)
+                
+                'Parse raw conditions data from ENHCOND.ALL
+                Dim rows() As String = Split([ENHCOND.ALL], vbCrLF)
+
+                'Evaluate each condition from the parse
+                For Each row As String In rows
+                    Dim items As String() = row.Split(New Char() {"*"})
+                    Dim item As String
+                    For Each item In items
+                        If item = "" Then
+                            'Do Nothing
+                        Else
+                            'Grab only the Name of the condition from the condition row
+                            If item.Contains(desc) Then
+                                Dim condRow = item
+                                Dim searchChar2 As String = "    "            
+                                Dim pos2 = InStr(condRow,searchChar2)
+                                Dim Result2
+                                Dim countPCC As Integer
+                                If pos2 > 0 Then
+                                    Result2 = Left(condRow, pos2 - 1)
+                                    Result2 = Result2.Trim({"0"c, "1"c, "2"c, "3"c, "4"c, "5"c, "6"c, "7"c, "8"c, "9"c," "c})
+                                    item = Result2
+                                    'If item <> "Cleared" And item <> "Waived" Then
+                                        countPCC = countPCC + 1
+                                        Fields("CX.PCC.ECONDNAME." & countPCC.ToString) = data
+                                        Fields("CX.PCC.ECONDSTATUS." & countPCC.ToString) = item
+                                    'End If
+                                Else
+                                    'Do Nothing
+                                End If
+                            Else
+                                'Do Nothing
+                            End If
+                        End If
+                    Next
+                Next
+
+                'Create a list and count each condition per Condition Recipient
+                If recipient = "Underwriter" Then
+                    uwList = uwList & data & "<br>"
+                    uwCount =  uwCount+1
+                    
+                Else If recipient = "Underwriter- 2nd Sign" Then
+                    uw2List = uw2List & data & "<br>"
+                    uw2Count = uw2Count+1
+                    
+                Else If recipient = "Underwriter- CTC" Then
+                    uwctcList = uwctcList & data & "<br>"
+                    uwctcCount = uwctcCount+1
+                    
+                Else If recipient = "Underwriter - Due Diligence" Then
+                    uwddList = uwddList & data & "<br>"
+                    uwddCount = uwddCount+1
+                    
+                Else If recipient = "Closer" Then
+                    closerList = closerList & data & "<br>"
+                    closerCount = closerCount+1
+                    
+                Else If recipient = "Funder" Then
+                    funderList = funderList & data & "<br>"
+                    funderCount = funderCount+1
+                    
+                Else If recipient = "Initial Collateral" Then
+                    initcList = initcList & data & "<br>"
+                    initcCount = initcCount+1
+                    
+                Else If recipient = "Final Collateral" Then
+                    finalcList = finalcList & data & "<br>"
+                    finalcCount = finalcCount+1
+                    
+                Else If recipient = "CD" Then
+                    cdList = cdList & data & "<br>"
+                    cdCount = cdCount+1
+                    
+                Else If recipient = "Endorsement" Then
+                    endList = endList & data & "<br>"
+                    endCount = endCount+1
+                    
+                Else If recipient = "Loan Delivery" Then
+                    ldList = ldList & data & "<br>"
+                    ldCount = ldCount+1
+                    
+                Else If recipient = "Recording Fee" Then
+                    recList = recList & data & "<br>"
+                    recCount = recCount+1
+                    
+                Else If recipient = "Assumptions" Then
+                    assumList = assumList & data & "<br>"
+                    assumCount = assumCount+1
+                    
+                Else If recipient = "Due Dilligence Vendor" Then
+                    ddvList = ddvList & data & "<br>"
+                    ddvCount = ddvCount+1
+                    
+                Else If recipient = "Agency" Then
+                    agencyList = agencyList & data & "<br>"
+                    agencyCount = agencyCount+1
+                    
+                Else If recipient = "No Fault" Then
+                    nofaultList = nofaultList & data & "<br>"
+                    nofaultCount = nofaultCount+1
+                    
+                Else If recipient = "AM" Then
+                    amList = amList & data & "<br>"
+                    amCount = amCount+1
+                    
+                Else If recipient = "Closing Processor" Then
+                    cprocList = cprocList & data & "<br>"
+                    cprocCount = cprocCount+1
+                    
+                Else If recipient = "Sub Processor" Then
+                    subpList = subpList & data & "<br>"
+                    subpCount = subpCount+1
+                    
+                Else If recipient = "LO" Then
+                    loList = loList & data & "<br>"
+                    loCount = loCount+1
+                    
+                Else If recipient = "LSU" Then
+                    lsuList = lsuList & data & "<br>"
+                    lsuCount = lsuCount+1
+                    
+                Else If recipient = "CD Specialist" Then
+                    cdspList = cdspList & data & "<br>"
+                    cdspCount = cdspCount+1
+                    
+                Else If recipient = "Disclosure Specialist" Then
+                    discList = discList & data & "<br>"
+                    discCount = discCount+1
+                    
+                Else If recipient = "ProcessIQ Processors" Then
+                    piqList = piqList & data & "<br>"
+                    piqCount = piqCount+1
+                    
+                End If
+                
+            Else
+                'Do Nothing
+            End If
+            
+        End If
+    Next
+Next
+
+'[Enhanced.EDES.Post-Closing.Binder Condition: UCD103: FNMA]
+
+'Set the email flag to Yes if the count variable is > the last count
+If  uwCount > [#CX.PCC.UW.CNT] Then
+    [CX.PCC.UW.EML] = "Y"
+End If
+
+If  uw2Count > [#CX.PCC.2NDSIGNUW.CNT] Then
+    [CX.PCC.2NDSIGNUW.EML] = "Y"
+End If
+
+If  uwctcCount > [#CX.PCC.CTCUW.CNT] Then
+    [CX.PCC.CTCUW.EML] = "Y"
+End If
+
+If  uwddCount > [#CX.PCC.DDUW.CNT] Then
+    [CX.PCC.DDUW.EML] = "Y"
+End If
+
+If  closerCount > [#CX.PCC.CLOSER.CNT] Then
+    [CX.PCC.CLOSER.EML] = "Y"
+End If
+
+If  funderCount > [#CX.PCC.FUNDER.CNT] Then
+    [CX.PCC.FUNDER.EML] = "Y"
+End If
+
+If  initcCount > [#CX.PCC.INITIALCOLL.CNT] Then
+    [CX.PCC.INITIALCOLL.EML] = "Y"
+End If
+
+If  finalcCount > [#CX.PCC.FINALCOLL.CNT] Then
+    [CX.PCC.FINALCOLL.EML] = "Y"
+End If
+
+If  cdCount > [#CX.PCC.CD.CNT] Then
+    [CX.PCC.CD.EML] = "Y"
+End If
+
+If  endCount > [#CX.PCC.ENDORSE.CNT] Then
+    [CX.PCC.ENDORSE.EML] = "Y"
+End If
+
+If  ldCount > [#CX.PCC.LOANDEL.CNT] Then
+    [CX.PCC.LOANDEL.EML] = "Y"
+End If
+
+If  recCount > [#CX.PCC.RECFEE.CNT] Then
+    [CX.PCC.RECFEE.EML] = "Y"
+End If
+
+If  assumCount > [#CX.PCC.ASSUMPTIONS.CNT] Then
+    [CX.PCC.ASSUMPTIONS.EML] = "Y"
+End If
+
+If  ddvCount > [#CX.PCC.DDVENDOR.CNT] Then
+    [CX.PCC.DDVENDOR.EML] = "Y"
+End If
+
+If  agencyCount > [#CX.PCC.AGENCY.CNT] Then
+    [CX.PCC.AGENCY.EML] = "Y"
+End If
+
+If  nofaultCount > [#CX.PCC.NOFAULT.CNT] Then
+    [CX.PCC.NOFAULT.EML] = "Y"
+End If
+
+If  amCount > [#CX.PCC.AM.CNT] Then
+    [CX.PCC.AM.EML] = "Y"
+End If
+
+If  cprocCount > [#CX.PCC.CLOSPROC.CNT] Then
+    [CX.PCC.CLOSPROC.EML] = "Y"
+End If
+
+If  subpCount > [#CX.PCC.SUBPROC.CNT] Then
+    [CX.PCC.SUBPROC.EML] = "Y"
+End If
+
+If  loCount > [#CX.PCC.LO.CNT] Then
+    [CX.PCC.LO.EML] = "Y"
+End If
+
+If  lsuCount > [#CX.PCC.LSU.CNT] Then
+    [CX.PCC.LSU.EML] = "Y"
+End If
+
+If  cdspCount > [#CX.PCC.CDSPEC.CNT] Then
+    [CX.PCC.CDSPEC.EML] = "Y"
+End If
+
+If  discCount > [#CX.PCC.DISCSPEC.CNT] Then
+    [CX.PCC.DISCSPEC.EML] = "Y"
+End If
+
+If  piqCount > [#CX.PCC.PROCIQ.CNT] Then
+    [CX.PCC.PROCIQ.EML] = "Y"
+End If
+
+'Set custom list fields
+[CX.PCC.UW.LIST] = uwList
+[CX.PCC.2NDSIGNUW.LIST] = uw2List
+[CX.PCC.CTCUW.LIST] = uwctcList
+[CX.PCC.DDUW.LIST] = uwddList
+[CX.PCC.CLOSER.LIST] = closerList
+[CX.PCC.FUNDER.LIST] = funderList
+[CX.PCC.INITIALCOLL.LIST] = initcList
+[CX.PCC.FINALCOLL.LIST] = finalcList
+[CX.PCC.CD.LIST] = cdList
+[CX.PCC.ENDORSE.LIST] = endList
+[CX.PCC.LOANDEL.LIST] = ldList
+[CX.PCC.RECFEE.LIST] = recList
+[CX.PCC.ASSUMPTIONS.LIST] = assumList
+[CX.PCC.DDVENDOR.LIST] = ddvList
+[CX.PCC.AGENCY.LIST] = agencyList
+[CX.PCC.NOFAULT.LIST] = nofaultList
+[CX.PCC.AM.LIST] = amList
+[CX.PCC.CLOSPROC.LIST] = cprocList
+[CX.PCC.SUBPROC.LIST] = subpList
+[CX.PCC.LO.LIST] = loList
+[CX.PCC.LSU.LIST] = lsuList
+[CX.PCC.CDSPEC.LIST] = cdspList
+[CX.PCC.DISCSPEC.LIST] = discList
+[CX.PCC.PROCIQ.LIST] = piqList
+
+'Set custom counter fields
+[CX.PCC.UW.CNT] = uwCount
+[CX.PCC.2NDSIGNUW.CNT] = uw2Count
+[CX.PCC.CTCUW.CNT] = uwctcCount
+[CX.PCC.DDUW.CNT] = uwddCount
+[CX.PCC.CLOSER.CNT] = closerCount
+[CX.PCC.FUNDER.CNT] = funderCount
+[CX.PCC.INITIALCOLL.CNT] = initcCount
+[CX.PCC.FINALCOLL.CNT] = finalcCount
+[CX.PCC.CD.CNT] = cdCount
+[CX.PCC.ENDORSE.CNT] = endCount
+[CX.PCC.LOANDEL.CNT] = ldCount
+[CX.PCC.RECFEE.CNT] = recCount
+[CX.PCC.ASSUMPTIONS.CNT] = assumCount
+[CX.PCC.DDVENDOR.CNT] = ddvCount
+[CX.PCC.AGENCY.CNT] = agencyCount
+[CX.PCC.NOFAULT.CNT] = nofaultCount
+[CX.PCC.AM.CNT] = amCount
+[CX.PCC.CLOSPROC.CNT] = cprocCount
+[CX.PCC.SUBPROC.CNT] = subpCount
+[CX.PCC.LO.CNT] = loCount
+[CX.PCC.LSU.CNT] = lsuCount
+[CX.PCC.CDSPEC.CNT] = cdspCount
+[CX.PCC.DISCSPEC.CNT] = discCount
+[CX.PCC.PROCIQ.CNT] = piqCount

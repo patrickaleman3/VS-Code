@@ -1,0 +1,47 @@
+# pipelines/deploy.yml
+# Reusable deployment steps, used by both the Dev and Prod stages.
+# Prerequisite: the resource group already exists and the service connection has access to it.
+# 1) Deploys the Azure resources and app settings with Bicep.
+# 2) Deploys the built function app zip to the Function App that Bicep created.
+
+parameters:
+  - name: serviceConnection
+    type: string
+  - name: resourceGroup
+    type: string
+  - name: paramFile
+    type: string
+
+steps:
+  - download: current
+    artifact: drop
+
+  - task: AzureCLI@2
+    displayName: Deploy Azure resources (Bicep)
+    inputs:
+      azureSubscription: ${{ parameters.serviceConnection }}
+      scriptType: bash
+      scriptLocation: inlineScript
+      inlineScript: |
+        set -e
+        appName=$(az deployment group create \
+          -g ${{ parameters.resourceGroup }} \
+          -f $(Pipeline.Workspace)/drop/infra/main.bicep \
+          -p $(Pipeline.Workspace)/drop/infra/${{ parameters.paramFile }} \
+          --query properties.outputs.functionAppName.value -o tsv)
+        echo "Function App: $appName"
+        echo "##vso[task.setvariable variable=functionAppName]$appName"
+    env:
+      # Secret variables are NOT exposed to scripts automatically, so each one is mapped here.
+      ENCOMPASS_CLIENT_SECRET: $(EncompassClientSecret)
+      ENCOMPASS_API_USER_PASSWORD: $(EncompassApiUserPassword)
+      ENCOMPASS_WEBHOOK_SIGNING_KEY: $(EncompassWebhookSigningKey)
+
+  - task: AzureFunctionApp@2
+    displayName: Deploy function app code
+    inputs:
+      connectedServiceNameARM: ${{ parameters.serviceConnection }}
+      appType: functionAppLinux
+      isFlexConsumption: true
+      appName: $(functionAppName)
+      package: $(Pipeline.Workspace)/drop/app.zip

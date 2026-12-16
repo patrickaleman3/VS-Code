@@ -1,0 +1,257 @@
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.1] = [#454]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.2] = [#L228]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.3] = [#1621]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.4] = [#367]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.5] = [#439]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.6] = [#NEWHUD.X225]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.7] = [#155]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.8] = [#1625]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.9] = [#1839]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.10] = [#1842]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.11] = [#NEWHUD.X733]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.12] = [#NEWHUD.X1237]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.13] = [#NEWHUD.X1245]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.14] = [#NEWHUD.X1253]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.15] = [#NEWHUD.X1261]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.16] = [#NEWHUD.X1269]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.17] = [#NEWHUD.X1277]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.18] = [#NEWHUD.X1285]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.19] = [#NEWHUD2.X9]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.20] = [#641]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.21] = [#640]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.22] = [#336]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.23] = [#NEWHUD.X400]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.24] = [#NEWHUD.X136]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.25] = [#NEWHUD.X137]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.26] = [#NEWHUD.X138]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.27] = [#NEWHUD.X139]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.28] = [#NEWHUD.X140]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.29] = [#370]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.30] = [#372]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.31] = [#349]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.32] = [#932]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.33] = [#1009]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.34] = [#NEWHUD.X1293]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.35] = [#NEWHUD.X1301]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.36] = [#NEWHUD.X1309]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.37] = [#NEWHUD.X1317]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.38] = [#NEWHUD.X1325]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.39] = [#NEWHUD.X1333]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.40] = [#NEWHUD.X1341]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.41] = [#NEWHUD.X1349]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.42] = [#NEWHUD.X1357]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.43] = [#NEWHUD.X1365]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.44] = [#NEWHUD.X1373]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.45] = [#NEWHUD.X1381]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.46] = [#NEWHUD.X1389]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.47] = [#NEWHUD.X1397]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.48] = [#NEWHUD.X1405]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.49] = [#NEWHUD.X1413]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.50] = [#554]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.800.51] = [#NEWHUD.X657]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.1] = [#NEWHUD.X952]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.2] = [#NEWHUD.X961]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.3] = [#NEWHUD.X970]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.4] = [#NEWHUD.X979]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.5] = [#NEWHUD.X988]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.6] = [#NEWHUD.X997]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.7] = [#NEWHUD2.X11]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.8] = [#NEWHUD2.X14]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.9] = [#NEWHUD.X808]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.10] = [#NEWHUD.X810]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.11] = [#NEWHUD.X812]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.12] = [#NEWHUD.X814]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.13] = [#NEWHUD.X816]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.14] = [#NEWHUD.X818]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.15] = [#NEWHUD.X572]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.16] = [#NEWHUD.X639]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.17] = [#NEWHUD.X640]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.18] = [#NEWHUD.X641]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.19] = [#NEWHUD.X215]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.20] = [#NEWHUD.X216]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.21] = [#1763]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.22] = [#1768]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.23] = [#1773]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.24] = [#1778]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.25] = [#NEWHUD.X1604]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1100.26] = [#NEWHUD.X1612]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1200.1] = [#390]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1200.2] = [#NEWHUD.X731]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1200.3] = [#647]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1200.4] = [#648]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1200.5] = [#374]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1200.6] = [#1641]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1200.7] = [#1644]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1200.8] = [#NEWHUD.X1620]
+
+IgnoreValidationErrors
+[CX.CURRENTAMT.1200.9] = [#NEWHUD.X1627]

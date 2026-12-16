@@ -1,0 +1,149 @@
+IgnoreValidationErrors
+
+Dim pCode As String = [CX.PROMOCODE]
+Dim netAddlLC As Decimal = [#CX.ADDLENDERCREDTRID] - [#CX.PROMOTOLENDERCREDITAMT]
+Dim loanPurp As String = [19]
+Dim loanType As String = [1172]
+Dim sellerAgentCo As String = [VEND.X144]
+Dim buyerAgentCo As String = [VEND.X133]
+Dim vyllaPref As String = [CX.VYLLA.PREFERREDNETWORK]
+Dim prefixProd As String = Left([1401],1)
+Dim channel As String = [2626]
+Dim lPos As String = [420]
+Dim assume As String = [CX.ASSUMPTION]
+Dim promoamt1 As Decimal = 0
+Dim promoamt2 As Decimal = 0
+Dim promoamt3 As Decimal = 0
+Dim promoamt4 As Decimal = 0
+Dim promoamt5 As Decimal = 0
+Dim promocode1 As String = ""
+Dim promocode2 As String = ""
+Dim promocode3 As String = ""
+Dim promocode4 As String = ""
+Dim promocode5 As String = ""
+Dim promomaxindex As Integer = -1
+
+'Promo1 - Vylla Complete or Carrington Complete
+If channel = "Banked - Retail" And loanPurp = "Purchase" And [@3142] >= #2/9/2024# And [@3142] < #6/6/2024# And prefixProd <> "N" And lpos <> "SecondLien" And assume <> "Y" Then
+	If [CUST01FV] = "LO Vylla Agent Referral" And (buyerAgentCo.Contains("Vylla") Or sellerAgentCo.Contains("Vylla") Or vyllaPref = "Y") Then
+		promocode1 = "Vylla Complete"
+		promoamt1 = Min(MultAny([1109],.005), 5000)
+	ElseIf [CUST01FV] <> "LO Vylla Agent Referral" And (buyerAgentCo.Contains("Vylla") Or sellerAgentCo.Contains("Vylla") Or vyllaPref = "Y") Then
+		promocode1 = "Carrington Complete"
+		promoamt1 = 500
+	Else
+		promocode1 = ""
+		promoamt1 = 0
+	End If
+End If
+
+'Promo2
+If [1822] <> "" And loanPurp = "Purchase" And (Not IsEmpty([3977]) And [@3977] <= #06/24/2024#) Then
+    If loanType = "Conventional" And prefixProd <> "N" And prefixProd <> "S" Then
+        promocode2 = "Friends And Family"
+        promoamt2 = 400
+    ElseIf loanType = "FHA" Or loanType = "VA" Or loanType = "FarmersHomeAdministration" Then
+        promocode2 = "Friends And Family"
+        promoamt2 = 750
+    Else
+        promocode2 = ""
+        promoamt2 = 0
+    End If
+End If
+
+'Promo3
+If Not IsEmpty([Document.DateReceived.Marketing Promotion]) And loanPurp.Contains("Refinance") Then
+    If (loanType = "FHA" Or loanType = "VA" Or loanType = "FarmersHomeAdministration")  Then
+        promocode3 = "Credit Triggers"
+        promoamt3 = 1000
+    ElseIf loanType = "Conventional" And prefixProd <> "N" And prefixProd <> "S" Then
+        promocode3 = "Credit Triggers"
+        promoamt3 = 500
+    Else
+        promocode3 = ""
+        promoamt3 = 0
+    End If
+End If
+
+'Promo4 - Waterfall5 Promo
+If pCode = "Waterfall5" Then 
+	promocode4 = pCode
+	promoamt4 = Min(MultAny([1109],.05), 50000)
+End If
+
+'Promo5 - SmartBuy Promotion
+If channel = "Banked - Retail" And loanPurp = "Purchase" And assume <> "Y" And lPos <> "SecondLien" And [@3142] >= #12/5/2024# And [@3142] < #7/4/2025# Then
+	promocode5 = "SmartBuy"
+	promoamt5 = 500
+End If
+
+If promoamt1 = 0 And promoamt2 = 0 And promoamt3 = 0 And promoamt4 = 0 And promoamt5 = 0 And IsEmpty([3152]) Then
+    [CX.PROMOEXPDATE] = Nothing
+    [CX.PROMOCODE] = ""
+    [CX.PROMOAMOUNT] = 0
+    [CX.PROMOTOLENDERCREDIT] = "N"
+	[CX.ADDLENDERCREDTRID] = netAddlLC
+	[CX.SPECIALOFFERPRICEAMT] = 0
+	[CX.PROMOTOLENDERCREDITAMT] = 0
+	[CX.PROMOTOLENDERCREDITBY] = ""
+	[CX.PROMOTOLENDERCREDITDT] = Nothing
+ElseIf promoamt1 <> 0 Or promoamt2 <> 0 Or promoamt3 <> 0 Or promoamt4 <> 0 Or promoamt5 <> 0 Then
+    promomaxindex = Match(Max(promoamt1,promoamt2,promoamt3,promoamt4,promoamt5),promoamt1,promoamt2,promoamt3,promoamt4,promoamt5)
+	If promomaxindex = 0 Then
+		[CX.PROMOEXPDATE] = Nothing
+		[CX.PROMOCODE] = promocode1
+		[CX.PROMOAMOUNT] = promoamt1
+		[CX.SPECIALOFFERPRICEAMT] = 0
+		[CX.PROMOTOLENDERCREDIT] = "Y"
+		[CX.ADDLENDERCREDTRID] = netAddlLC + [#CX.PROMOAMOUNT]
+		[CX.PROMOTOLENDERCREDITAMT] = [CX.PROMOAMOUNT]
+		[CX.PROMOTOLENDERCREDITBY] = username
+		[CX.PROMOTOLENDERCREDITDT] = Today
+	ElseIf promomaxindex = 1 Then
+		[CX.PROMOEXPDATE] = Nothing
+		[CX.PROMOCODE] = promocode2
+		[CX.PROMOAMOUNT] = promoamt2
+		[CX.SPECIALOFFERPRICEAMT] = 0
+		[CX.PROMOTOLENDERCREDIT] = "Y"
+		[CX.ADDLENDERCREDTRID] = netAddlLC + [#CX.PROMOAMOUNT]
+		[CX.PROMOTOLENDERCREDITAMT] = [CX.PROMOAMOUNT]
+		[CX.PROMOTOLENDERCREDITBY] = username
+		[CX.PROMOTOLENDERCREDITDT] = Today
+	ElseIf promomaxindex = 2 Then
+		[CX.PROMOEXPDATE] = Nothing
+		[CX.PROMOCODE] = promocode3
+		[CX.PROMOAMOUNT] = promoamt3
+		[CX.SPECIALOFFERPRICEAMT] = 0
+		[CX.PROMOTOLENDERCREDIT] = "Y"
+		[CX.ADDLENDERCREDTRID] = netAddlLC + [#CX.PROMOAMOUNT]
+		[CX.PROMOTOLENDERCREDITAMT] = [CX.PROMOAMOUNT]
+		[CX.PROMOTOLENDERCREDITBY] = username
+		[CX.PROMOTOLENDERCREDITDT] = Today
+	ElseIf promomaxindex = 3 Then
+		[CX.PROMOEXPDATE] = Nothing
+		[CX.PROMOCODE] = promocode4
+		[CX.PROMOAMOUNT] = promoamt4
+		[CX.SPECIALOFFERPRICEAMT] = promoamt4
+		[CX.PROMOTOLENDERCREDIT] = ""
+		[CX.ADDLENDERCREDTRID] = netAddlLC
+		[CX.PROMOTOLENDERCREDITAMT] = 0
+		[CX.PROMOTOLENDERCREDITBY] = ""
+		[CX.PROMOTOLENDERCREDITDT] = Nothing
+	ElseIf promomaxindex = 4 Then
+		[CX.PROMOEXPDATE] = "07/04/2025"
+		[CX.PROMOCODE] = promocode5
+		[CX.PROMOAMOUNT] = promoamt5
+		[CX.SPECIALOFFERPRICEAMT] = 0
+		[CX.PROMOTOLENDERCREDIT] = "Y"
+		[CX.ADDLENDERCREDTRID] = netAddlLC + [#CX.PROMOAMOUNT]
+		[CX.PROMOTOLENDERCREDITAMT] = [CX.PROMOAMOUNT]
+		[CX.PROMOTOLENDERCREDITBY] = username
+		[CX.PROMOTOLENDERCREDITDT] = Today
+	End If
+Else
+	'Do Nothing    
+End If
+
+'Set AutoApprove trigger
+[CX.PROMO.AUTOAPPROVE]="Y"
+[CX.PROMO.AUTOAPPROVE]=""

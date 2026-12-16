@@ -1,0 +1,36 @@
+If Macro.Eval("[CX.CLDOCVALID.USERCERTIFY]=""Y""") then
+
+	If Macro.Eval("[CX.CLDOCVALID.LASTACTION]<>""Validate""") then
+		Macro.Alert("User Certification requires that the validation must be performed.")
+		Macro.SetField("CX.CLDOCVALID.USERCERTIFY", "")
+
+	ElseIf Macro.Eval("[CX.CLDOCVALID.REALTIMERESULT]<>""PASS""") then
+		Macro.Alert("User Certification requires that the validation must first PASS or be updated.")
+		Macro.SetField("CX.CLDOCVALID.USERCERTIFY", "")
+
+	Elseif Macro.Eval("NOT([1401].Contains(""INVADV"") or ([1401].Contains(""SR"") and [3659]=""Non-Credit Qualifying"") or [1401].Contains(""IRRRL"") or [1401]=""U30FP"") and [CX.CLDOCVALID.ADDTLDEBT]=""""") then
+		Macro.Alert("Please answer the question: Has the Signed Undisclosed Debt Acknowledgment been completed with additional debt?")
+		Macro.SetField("CX.CLDOCVALID.USERCERTIFY", "")
+
+	Elseif Macro.Eval("NOT([1401].Contains(""INVADV"") or ([1401].Contains(""SR"") and [3659]=""Non-Credit Qualifying"") or [1401].Contains(""IRRRL"") or [1401]=""U30FP"") and [CX.CLDOCVALID.ADDTLDEBT]=""Y"" and [CX.AUS.UNDISCLOSEDDEBT]<>""Y""") then
+		Macro.Alert("Undisclosed Debt requires Underwriter review and approval to proceed")
+		Macro.SetField("CX.CLDOCVALID.USERCERTIFY", "")
+
+		ElseIf Macro.Eval("([1401].StartsWith(""N"") and [1811] = ""Investor"" and ([2964]=""1 Year"" or [2964]=""2 Years"" or [2964]=""3 Years"")) OR [1401].contains(""INVADV"")") then
+
+			If Macro.Eval("[CX.BIZPURPOCCAFFIDAVITSIGNED]=""""") then
+				Macro.Alert("Business Purpose Affidavit question must be answered.")
+				Macro.SetField("CX.CLDOCVALID.USERCERTIFY", "")
+			Elseif Macro.Eval("[CX.BIZPURPOCCAFFIDAVITSIGNED]=""No""") then
+				Macro.Alert("Escalate to Manager - Business Purpose Occupancy Affidavit was not signed and notarized at consummation.")
+				BIZPURPAFFIDAVITPanel2.Visible = TRUE
+				Macro.SetField("CX.CLDOCVALID.USERCERTIFY", "")
+				End If
+				
+	Else Macro.SetFieldEval("CX.CLDOCVALID.USERCERTIFYBY", "username")
+	Macro.SetField("CX.CLDOCVALID.USERCERTIFYDT", Now)
+		End If
+
+	Else
+		Macro.SetField("CX.CLDOCVALID.USERCERTIFY", "")
+	End if

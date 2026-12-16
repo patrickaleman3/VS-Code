@@ -1,0 +1,70 @@
+IgnoreValidationErrors
+
+Dim channel As String = [2626]
+Dim current As String = [CX.LOAN.FOLDER.CURRENT]
+Dim employee As String = [CX.EMPLOYEELOAN]
+Dim assumption as String = [CX.ASSUMPTION]
+Dim loanStatus As String = [1393]
+Dim msStatus As String = [MS.STATUS]
+Dim preAppReq As String = [HMDA.X12]="Preapproval was requested"
+Dim appDate As Date = [@3142]
+Dim propSelected As String = [CX.PREAPPROVAL.PROPSELECTED]
+
+If Match(current, "(Archive)","Active in DataTrac","Adverse - To Archive","Adverse in DataTrac","Broker Submissions Rejected","Completed - To Archive","Completed in DataTrac","Correspondent Completed", _ 
+    "Correspondent Not Purchased","Incomplete Applications","My Pipeline","Training","(Trash)") < 0 Then
+
+    'Move to Employee Loans folder (once an employee loan, no folder moves)
+    If employee="Y" Then
+        [CX.LOAN.FOLDER.MOVE]="Employee Loans"
+    
+    'Move to Assumptions folder if loan is an active or funded assumption
+    Else If assumption="Y" And (loanStatus="" Or loanStatus="Loan Originated") Then
+        [CX.LOAN.FOLDER.MOVE]="Assumptions"
+
+    'Move to Completed folder (once completed milestone, no more folder moves)
+    Else If employee<>"Y" And msStatus="Completed" Then
+        [CX.LOAN.FOLDER.MOVE]="Completed"
+
+    'Move to Adverse folder - must have application date, and not be active/originated/purchased/employee loan
+    Else If appDate=DateTime.MinValue And employee<>"Y" And loanStatus<>"" And loanStatus<>"Loan Originated" And loanStatus<>"Loan purchased by your institution" Then
+        [CX.LOAN.FOLDER.MOVE]="Adverse"
+
+    '1393 Active Status Folders ---------------------------------------------------------
+
+    'Move to Active Preapproval (must be an application)
+    Else If loanStatus="" And Not appDate=DateTime.MinValue And preAppReq And propSelected<>"Y" Then
+        [CX.LOAN.FOLDER.MOVE]="Active PreApproval"
+
+    'Move preapprovals back to Active when property is selected (must be an application)
+    Else If loanStatus="" and Not appDate=DateTime.MinValue And preAppReq And propSelected="Y" Then
+        [CX.LOAN.FOLDER.MOVE]="Active"
+
+    'Move to Prospects folder (Retail non-applications)
+    Else If loanstatus="" and channel="Banked - Retail" And appDate=DateTime.MinValue And [CX.PROSPECT.MOVE]<>"X" Then
+        [CX.LOAN.FOLDER.MOVE]="Prospects"
+
+    'Move to Expired Inquiry-Lead folder (Retail non-applications)
+    Else If loanStatus="" and channel="Banked - Retail" And appDate=DateTime.MinValue And [CX.PROSPECT.MOVE]="X" Then
+        [CX.LOAN.FOLDER.MOVE]="Expired Inquiry-Lead"
+
+    'Move to Active folder (Retail applications)
+    Else If loanStatus="" and channel="Banked - Retail" And Not appDate=DateTime.MinValue Then
+        [CX.LOAN.FOLDER.MOVE]="Active"  
+
+    'Move to Broker/Correspondent Pre-Submission if no submission date (TPO non-subs)
+    Else If loanStatus="" and channel<>"Banked - Retail" And channel<>"" And Not appDate=DateTime.MinValue And [@TPO.X4]=DateTime.MinValue Then
+        [CX.LOAN.FOLDER.MOVE]=IIF(channel="Banked - Wholesale","Broker Pre-Submission","Correspondent Pre-Submission")
+
+    'Move to Broker Submissions Rejected or Correspondent Not Purchased folder if submission rejected (TPO Subs)
+    Else If loanStatus="" and channel<>"Banked - Retail" And channel<>"" And Not appDate=DateTime.MinValue And Not [@TPO.X4]=DateTime.MinValue And Not [@CX.DATE.SUBMISSION.REJECT]=DateTime.MinValue Then
+        [CX.LOAN.FOLDER.MOVE]= IIF(channel="Banked - Wholesale","Broker Submissions Rejected","Correspondent Not Purchased")
+
+    'Move to Active (TPO Subs)
+    Else If loanStatus="" and channel<>"Banked - Retail" And channel<>"" And Not appDate=DateTime.MinValue And Not [@TPO.X4]=DateTime.MinValue Then
+        [CX.LOAN.FOLDER.MOVE]="Active"
+    
+    'Do Nothing if there is no result
+    Else
+        'Don't change the Loan Folder Move value
+    End If
+End If

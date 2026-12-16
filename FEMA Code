@@ -1,0 +1,104 @@
+IgnoreValidationErrors
+
+'Disaster Area Re-Inspection Required logic
+Dim loanType As String = [1172]
+Dim appReq As String = [CX.APPRAISALREQD]
+Dim apprPrior As String = [CX.FEMA.APPRAISEDPRIOR]
+Dim apprDate As DateTime = [@2353]
+Dim declareDate As DateTime = [@CX.FEMA.DECLARED]
+Dim beginDate As DateTime = [@CX.FEMA.INCIDENTBEGINDATE]
+Dim endDate As DateTime = [@CX.FEMA.INCIDENTEND]
+Dim inspDate As DateTime = [@CX.FEMA.INSPECTIONDATE]
+Dim signDate As DateTime = [@1887]
+
+'Initialize as No
+[CX.FEMA.REINSPECTIONREQUIRED]="N"
+
+'Set Conventional Reinspections
+If loanType="Conventional" Then
+    'If Date Securitized and Purchase Advice Date are populated then no reinspection required
+	If Not IsEmpty([CX.DD.DATESECURITIZED]) And Not IsEmpty([2370]) Then
+	    [CX.FEMA.REINSPECTIONREQUIRED]="N"
+    'Reinspection required if original appraisal date was prior to Incident End Date
+	Else If appReq="Y" And inspDate = Nothing And endDate <> Nothing And apprDate <= endDate Then
+	    [CX.FEMA.REINSPECTIONREQUIRED]="Y"
+    'Reinspection required if appraisal required and completed, incident end date is NOT present, incident declared on is present and appraisal completed prior to or on incident declared date
+	Else If appReq="Y" And apprDate <> Nothing And endDate = Nothing And declareDate <> Nothing And apprDate <= declareDate Then
+		[CX.FEMA.REINSPECTIONREQUIRED]="Y"
+    'Reinspection required if appraisal required and NOT completed and incident declared date is present
+	Else If appReq="Y" And apprDate = Nothing And declareDate <> Nothing Then
+		[CX.FEMA.REINSPECTIONREQUIRED]="Y"
+    'Reinspection required if appraisal is NOT required and incident declared date is present
+	Else If appReq <> "Y" and declareDate <> Nothing Then
+		[CX.FEMA.REINSPECTIONREQUIRED]="Y"
+	End If
+	
+'Set VA Reinspections
+Else If loanType="VA" Then
+    'If Loan Guarantee Cert received and Prurchase Advice Date are populated then no reinspection required
+	If Not IsEmpty([VASUMM.X84]) And Not IsEmpty([2370]) Then
+	    [CX.FEMA.REINSPECTIONREQUIRED]="N"
+    'If docs signed is prior to disaster date then no reinspection required
+    Else If signDate <> Nothing And declareDate <> Nothing And signDate < beginDate Then
+        [CX.FEMA.REINSPECTIONREQUIRED]="N"
+    'Reinspection required if original appraisal date was prior to Incident End Date
+	Else If appReq="Y" And inspDate = Nothing And endDate <> Nothing And apprDate <= endDate Then
+	    [CX.FEMA.REINSPECTIONREQUIRED]="Y"
+    'Reinspection required if appraisal required and completed prior to disaster declared date and not closed by prior to that date
+	Else If appReq="Y" And apprPrior="Y" And endDate = Nothing And declareDate <> Nothing And signDate <> Nothing Then
+		If inspDate < declareDate And signDate > declareDate Then
+		    [CX.FEMA.REINSPECTIONREQUIRED]="Y"
+		End If
+    'Reinspection required if appraisal required and completed prior to disaster declared date and loan has not closed
+	Else If appReq="Y" And apprPrior="Y" And declareDate <> Nothing And endDate = Nothing And signDate = Nothing Then
+		[CX.FEMA.REINSPECTIONREQUIRED]="Y"
+    'Reinspection required on IRRRL If the loan was not closed (signed) prior to the Incident Period Begin Date
+	Else If appReq<>"Y" And declareDate <> Nothing Then
+		If (signDate = Nothing And [CX.FEMA.EXPIRED] <> "Y") Or (signDate <> Nothing And signDate > beginDate) Then
+		    [CX.FEMA.REINSPECTIONREQUIRED]="Y"
+		End If
+	End If
+
+'Set FHA Reinspections		
+Else If loanType="FHA" Then
+    'If MIC Received Date and Purchase Advice Date are populated then Reinspection is not required
+	If Not IsEmpty([3089]) And Not IsEmpty([2370]) Then
+	    [CX.FEMA.REINSPECTIONREQUIRED]="N"
+    'Reinspection required if appraisal required and completed prior to disaster, inspection date is NOT present and incident start date is present
+	Else if appReq="Y" And apprPrior="Y" And inspDate = Nothing And beginDate <> Nothing Then
+	    [CX.FEMA.REINSPECTIONREQUIRED]="Y"
+    'Reinspection required if appraisal required and inspection date < 14 days from incident start date if no incident end date is present
+	Else if appReq="Y" And inspDate <> Nothing And beginDate <> Nothing And endDate = Nothing Then
+	 	If inspDate < DateAdd("d",14,beginDate) Then
+		    [CX.FEMA.REINSPECTIONREQUIRED]="Y"
+		End If	
+    'Reinspection required if appraisal required and inspection date < 14 days from incident start date	
+	Else if appReq="Y" And inspDate <> Nothing And beginDate <> Nothing And endDate <> Nothing Then
+		If inspDate < DateAdd("d",14,beginDate) Then
+		    [CX.FEMA.REINSPECTIONREQUIRED]="Y"
+		End If
+	End If
+
+'Set USDA Reinspections	
+Else If loanType="FarmersHomeAdministration" Then
+    'If Note Guarantee Req Received date and Purchase Advice Date are populated then Reinspection is not required
+	If Not IsEmpty([USDA.X157]) And Not IsEmpty([2370]) Then
+	    [CX.FEMA.REINSPECTIONREQUIRED]="N"
+    'Reinspection required if original appraisal date was prior to Incident End Date
+	Else If appReq="Y" And inspDate = Nothing And endDate <> Nothing And apprDate <= endDate Then
+	    [CX.FEMA.REINSPECTIONREQUIRED]="Y"
+    'Reinspection required if appraisal required and appraisal date is prior to incident declaration date
+	Else If appReq="Y" And apprDate <> Nothing And declareDate <> Nothing And apprDate < declareDate Then
+	    [CX.FEMA.REINSPECTIONREQUIRED]="Y"
+    'Reinspection required if appraisal required and appraisal date is NOT present where disaster declared date is present
+	Else If appReq="Y" And apprDate = Nothing And declareDate <> Nothing Then
+	    [CX.FEMA.REINSPECTIONREQUIRED]="Y"
+    'Reinspection required if appraisal NOT required and today is prior to or on 90 days after disaster declared date
+	Else If appReq <> "Y" And declareDate <> Nothing And DateAdd("d",90,declareDate) >= Today Then
+	    [CX.FEMA.REINSPECTIONREQUIRED]="Y"
+	End If
+End If
+
+If Not IsEmpty([CX.FEMA.FHAWAIVERDATE]) And inspDate <> Nothing And [@CX.FEMA.FHAWAIVERDATE] > inspDate
+    [CX.FEMA.REINSPECTIONREQUIRED]="Y"
+End If
